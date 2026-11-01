@@ -87,7 +87,7 @@
             <span class="nav-count" id="count-unassigned">0</span>
           </button>
           <button class="nav-item" data-view="history" id="navHistoryBtn">
-            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg></span>
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline><polyline points="12 7 12 12 15.5 14"></polyline></svg></span>
             <span class="nav-label" data-i18n="view_history">History</span>
             <span class="nav-count" id="count-history">0</span>
           </button>
@@ -361,7 +361,7 @@
         <div class="history-stats-grid" id="historyStatsGrid">
           <div class="history-stat-card stat-total">
             <div class="history-stat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
             </div>
             <div class="history-stat-info">
               <span class="history-stat-value" id="historyStatTotal">0</span>
@@ -370,7 +370,7 @@
           </div>
           <div class="history-stat-card stat-added">
             <div class="history-stat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
             </div>
             <div class="history-stat-info">
               <span class="history-stat-value" id="historyStatAdded">0</span>
@@ -379,7 +379,7 @@
           </div>
           <div class="history-stat-card stat-completed">
             <div class="history-stat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="m8.5 12.5 2.5 2.5 5-5.5"></path></svg>
             </div>
             <div class="history-stat-info">
               <span class="history-stat-value" id="historyStatCompleted">0</span>
@@ -391,9 +391,18 @@
         <!-- History Filter & Actions Bar -->
         <div class="history-controls-bar">
           <div class="view-mode-toggle history-filter-tabs" id="historyFilterTabs">
-            <button type="button" class="view-btn active" data-history-filter="all" data-i18n="history_all">All Activity</button>
-            <button type="button" class="view-btn" data-history-filter="added" data-i18n="history_added">Added</button>
-            <button type="button" class="view-btn" data-history-filter="completed" data-i18n="history_completed">Completed</button>
+            <button type="button" class="view-btn active" data-history-filter="all">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              <span data-i18n="history_all">All Activity</span>
+            </button>
+            <button type="button" class="view-btn" data-history-filter="added">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              <span data-i18n="history_added">Added</span>
+            </button>
+            <button type="button" class="view-btn" data-history-filter="completed">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span data-i18n="history_completed">Completed</span>
+            </button>
           </div>
 
           <div class="history-controls-right">
@@ -401,7 +410,7 @@
               <option value="" data-i18n="history_all_folders">All Folders & Projects</option>
             </select>
             <button type="button" class="secondary-btn history-clear-btn" id="clearHistoryBtn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
               <span data-i18n="history_clear">Clear History</span>
             </button>
           </div>
@@ -415,7 +424,7 @@
         <!-- Empty state when no history events match -->
         <div class="empty-state" id="historyEmptyState" style="display: none;">
           <div class="empty-icon-wrap">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline><polyline points="12 7 12 12 15.5 14"></polyline></svg>
           </div>
           <h3 class="empty-title" data-i18n="history_empty_title">No activity recorded yet</h3>
           <p class="empty-desc" data-i18n="history_empty_desc">Tasks you add and complete will appear here in chronological order.</p>
@@ -708,7 +717,27 @@
           </div>
         </div>
 
-        <!-- 3. Backup & Storage Section -->
+        <!-- 3. Activity History Section -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <span class="settings-section-icon settings-history-svg-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><polyline points="3 3 3 8 8 8"></polyline><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+            </span>
+            <div class="settings-section-meta">
+              <h3 class="settings-section-title" data-i18n="sec_history">Activity History</h3>
+              <p class="settings-section-desc" data-i18n="sec_history_desc">Clear your recorded timeline of added and completed tasks</p>
+            </div>
+          </div>
+          <div class="settings-control-wrap settings-history-actions-row">
+            <span class="settings-history-count-pill" id="settingsHistoryCountLabel">0 events recorded</span>
+            <button type="button" class="danger-btn settings-clear-history-btn" id="settingsClearHistoryBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              <span data-i18n="btn_clear_history">Clear Activity History</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Backup & Storage Section -->
         <div class="settings-section">
           <div class="settings-section-header">
             <span class="settings-section-icon">💾</span>

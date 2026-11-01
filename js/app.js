@@ -39,6 +39,10 @@
       history_empty_title: 'No activity recorded yet',
       history_empty_desc: 'Tasks you add and complete will appear here in chronological order.',
       toast_history_cleared: 'Activity history cleared',
+      sec_history: 'Activity History',
+      sec_history_desc: 'Clear your recorded timeline of added and completed tasks',
+      btn_clear_history: 'Clear Activity History',
+      history_events_recorded: 'events recorded',
       projects_categories: 'Projects & Categories',
       btn_new_category: '+ Category',
       btn_new_folder: '+ Folder',
@@ -144,6 +148,10 @@
       history_empty_title: 'Aún no hay actividad registrada',
       history_empty_desc: 'Las tareas que añadas y completes aparecerán aquí en orden cronológico.',
       toast_history_cleared: 'Historial de actividad borrado',
+      sec_history: 'Historial de Actividad',
+      sec_history_desc: 'Borra el registro cronológico de tareas añadidas y completadas',
+      btn_clear_history: 'Borrar Historial de Actividad',
+      history_events_recorded: 'eventos registrados',
       projects_categories: 'Proyectos y Categorías',
       btn_new_category: '+ Categoría',
       btn_new_folder: '+ Carpeta',
@@ -249,6 +257,10 @@
       history_empty_title: 'Aucune activité enregistrée',
       history_empty_desc: 'Les tâches ajoutées et terminées apparaîtront ici par ordre chronologique.',
       toast_history_cleared: "Historique d'activité effacé",
+      sec_history: "Historique d'Activité",
+      sec_history_desc: 'Effacez la chronologie des tâches ajoutées et terminées',
+      btn_clear_history: "Effacer l'Historique d'Activité",
+      history_events_recorded: 'événements enregistrés',
       projects_categories: 'Projets & Catégories',
       btn_new_category: '+ Catégorie',
       btn_new_folder: '+ Dossier',
@@ -354,6 +366,10 @@
       history_empty_title: 'Noch keine Aktivität erfasst',
       history_empty_desc: 'Hinzugefügte und erledigte Aufgaben erscheinen hier in chronologischer Reihenfolge.',
       toast_history_cleared: 'Aktivitätsverlauf gelöscht',
+      sec_history: 'Aktivitätsverlauf',
+      sec_history_desc: 'Lösche den aufgezeichneten Verlauf hinzugefügter und erledigter Aufgaben',
+      btn_clear_history: 'Aktivitätsverlauf löschen',
+      history_events_recorded: 'Ereignisse erfasst',
       projects_categories: 'Projekte & Kategorien',
       btn_new_category: '+ Kategorie',
       btn_new_folder: '+ Ordner',
@@ -459,6 +475,10 @@
       history_empty_title: 'アクティビティ履歴はありません',
       history_empty_desc: 'タスクを追加・完了すると、ここに時系列で記録されます。',
       toast_history_cleared: '履歴をクリアしました',
+      sec_history: 'アクティビティ履歴',
+      sec_history_desc: '追加および完了したタスクの履歴ログを消去します',
+      btn_clear_history: 'アクティビティ履歴をクリア',
+      history_events_recorded: '件の履歴',
       projects_categories: 'プロジェクトとカテゴリ',
       btn_new_category: '+ カテゴリ',
       btn_new_folder: '+ フォルダ',
@@ -564,6 +584,10 @@
       history_empty_title: '暂无活动记录',
       history_empty_desc: '您添加和完成的任务将按时间顺序显示在这里。',
       toast_history_cleared: '历史记录已清空',
+      sec_history: '活动历史记录',
+      sec_history_desc: '清空已记录的任务添加与完成时间线',
+      btn_clear_history: '清空活动历史记录',
+      history_events_recorded: '条记录',
       projects_categories: '项目与分类',
       btn_new_category: '+ 分类',
       btn_new_folder: '+ 文件夹',
@@ -669,6 +693,10 @@
       history_empty_title: 'Nenhuma atividade registrada ainda',
       history_empty_desc: 'As tarefas adicionadas e concluídas aparecerão aqui em ordem cronológica.',
       toast_history_cleared: 'Histórico de atividades limpo',
+      sec_history: 'Histórico de Atividades',
+      sec_history_desc: 'Limpe o registro cronológico de tarefas adicionadas e concluídas',
+      btn_clear_history: 'Limpar Histórico de Atividades',
+      history_events_recorded: 'eventos registrados',
       projects_categories: 'Projetos e Categorias',
       btn_new_category: '+ Categoria',
       btn_new_folder: '+ Pasta',
@@ -1561,6 +1589,8 @@
     settingsSoundToggle: document.getElementById('settingsSoundToggle'),
     settingsSoundStatusLabel: document.getElementById('settingsSoundStatusLabel'),
     settingsSoundIcon: document.getElementById('settingsSoundIcon'),
+    settingsHistoryCountLabel: document.getElementById('settingsHistoryCountLabel'),
+    settingsClearHistoryBtn: document.getElementById('settingsClearHistoryBtn'),
     exportDataBtn: document.getElementById('exportDataBtn'),
     importDataFileInput: document.getElementById('importDataFileInput'),
     resetDemoDataBtn: document.getElementById('resetDemoDataBtn'),
@@ -1810,8 +1840,19 @@
     });
   }
 
+  function updateSettingsHistoryStatus() {
+    const count = Array.isArray(state.history) ? state.history.length : 0;
+    if (dom.settingsHistoryCountLabel) {
+      dom.settingsHistoryCountLabel.textContent = `${count} ${t('history_events_recorded')}`;
+    }
+    if (dom.settingsClearHistoryBtn) {
+      dom.settingsClearHistoryBtn.disabled = count === 0;
+    }
+  }
+
   function clearHistory() {
     if (!Array.isArray(state.history) || state.history.length === 0) {
+      updateSettingsHistoryStatus();
       showToast(t('toast_history_cleared'), 'info');
       return;
     }
@@ -1819,6 +1860,7 @@
     state.historyClearedAt = Date.now();
     saveState();
     SoundFX.delete();
+    updateSettingsHistoryStatus();
     showToast(t('toast_history_cleared'), 'info');
     renderAll();
   }
@@ -1992,7 +2034,10 @@
       const headerEl = document.createElement('div');
       headerEl.className = 'history-date-header';
       headerEl.innerHTML = `
-        <span class="history-date-pill">📅 ${escapeHtml(formatHistoryDateHeader(group.dateKey))}</span>
+        <span class="history-date-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>${escapeHtml(formatHistoryDateHeader(group.dateKey))}</span>
+        </span>
         <span class="history-date-line"></span>
         <span class="history-date-count">${group.entries.length} ${group.entries.length === 1 ? 'event' : 'events'}</span>
       `;
@@ -2030,30 +2075,44 @@
         }
 
         const iconSvg = isCompleted
-          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
-          : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+          ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>'
+          : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>';
+
+        const actionMiniSvg = isCompleted
+          ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+          : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
 
         const actionLabel = isCompleted ? t('history_action_completed') : t('history_action_added');
 
         let metaChipsHtml = '';
         if (folderName) {
-          metaChipsHtml += `<span class="history-meta-chip" style="border-color: ${folderColor}44; color: ${folderColor};">${escapeHtml(folderIcon)} ${escapeHtml(folderName)}</span>`;
+          const folderVisual = folderIcon === '📁'
+            ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>'
+            : `<span>${escapeHtml(folderIcon)}</span>`;
+          metaChipsHtml += `<span class="history-meta-chip" style="border-color: ${folderColor}44; color: ${folderColor};">${folderVisual} <span>${escapeHtml(folderName)}</span></span>`;
         }
         if (catName) {
-          metaChipsHtml += `<span class="history-meta-chip" style="border-color: ${catColor}44;"><span style="width:7px;height:7px;border-radius:50%;background:${catColor};display:inline-block;"></span> ${escapeHtml(catIcon)} ${escapeHtml(catName)}</span>`;
+          const catVisual = catIcon === '🏷️'
+            ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="${catColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>`
+            : `<span style="width:7px;height:7px;border-radius:50%;background:${catColor};display:inline-block;"></span> <span>${escapeHtml(catIcon)}</span>`;
+          metaChipsHtml += `<span class="history-meta-chip" style="border-color: ${catColor}44;">${catVisual} <span>${escapeHtml(catName)}</span></span>`;
         }
         if (priority === 'high') {
-          metaChipsHtml += `<span class="history-meta-chip prio-high">🔥 ${escapeHtml(t('prio_urgent'))}</span>`;
+          metaChipsHtml += `<span class="history-meta-chip prio-high"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> <span>${escapeHtml(t('prio_urgent'))}</span></span>`;
         }
 
-        // Actor attribution badge (shown for collaborative teammates or named users)
+        // Actor attribution badge (crisp vector user SVG instead of dark bitmap emoji)
         const rawActor = entry.actorName || '';
         const isDefaultPlaceholder = ['host', 'user', 'Host (You)'].includes(rawActor) &&
           (!entry.actorEmail || entry.actorEmail === 'host@taskerup.io' || entry.actorEmail === 'user@taskerup.io');
         if (rawActor && (!isDefaultPlaceholder || entry.actorRole === 'member')) {
           const isMemberRole = entry.actorRole === 'member';
-          metaChipsHtml += `<span class="history-meta-chip actor-chip ${isMemberRole ? 'is-member' : ''}">${isMemberRole ? '🔵' : '👤'} ${escapeHtml(rawActor)}</span>`;
+          const userSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
+          metaChipsHtml += `<span class="history-meta-chip actor-chip ${isMemberRole ? 'is-member' : ''}">${userSvg} <span>${escapeHtml(rawActor)}</span></span>`;
         }
+
+        const removedSvg = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>';
+        const clockSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
 
         card.innerHTML = `
           <div class="history-icon-badge ${isCompleted ? 'completed' : 'added'}">
@@ -2062,11 +2121,11 @@
           <div class="history-item-body">
             <div class="history-item-top">
               <div class="history-title-row">
-                <span class="history-action-pill ${isCompleted ? 'completed' : 'added'}">${escapeHtml(actionLabel)}</span>
+                <span class="history-action-pill ${isCompleted ? 'completed' : 'added'}">${actionMiniSvg}<span>${escapeHtml(actionLabel)}</span></span>
                 <span class="history-task-title">${escapeHtml(displayTitle)}</span>
-                ${!liveTask ? `<span class="history-removed-tag">${escapeHtml(t('history_removed_badge'))}</span>` : ''}
+                ${!liveTask ? `<span class="history-removed-tag">${removedSvg}<span>${escapeHtml(t('history_removed_badge'))}</span></span>` : ''}
               </div>
-              <span class="history-time-stamp" title="${escapeHtml(formatFullDateTime(entry.timestamp))}">${escapeHtml(formatHistoryTime(entry.timestamp))}</span>
+              <span class="history-time-stamp" title="${escapeHtml(formatFullDateTime(entry.timestamp))}">${clockSvg}<span>${escapeHtml(formatHistoryTime(entry.timestamp))}</span></span>
             </div>
             ${metaChipsHtml ? `<div class="history-meta-row">${metaChipsHtml}</div>` : ''}
           </div>
@@ -2124,6 +2183,7 @@
     if (dom.countHistory) {
       dom.countHistory.textContent = Array.isArray(state.history) ? state.history.length : 0;
     }
+    updateSettingsHistoryStatus();
 
     // Header progress arc & ratio
     const completionPercent = total === 0 ? 0 : Math.round((completed / total) * 100);
@@ -5283,6 +5343,7 @@
     if (dom.settingsSoundIcon) {
       dom.settingsSoundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
     }
+    updateSettingsHistoryStatus();
     if (dom.settingsModal) {
       dom.settingsModal.classList.add('open');
     }
@@ -5680,6 +5741,9 @@
     }
     if (dom.resetDemoDataBtn) {
       dom.resetDemoDataBtn.addEventListener('click', addSampleTasks);
+    }
+    if (dom.settingsClearHistoryBtn) {
+      dom.settingsClearHistoryBtn.addEventListener('click', clearHistory);
     }
 
     // Search bar
