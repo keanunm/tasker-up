@@ -386,6 +386,15 @@
               <span class="history-stat-label" data-i18n="history_stat_completed">Tasks Completed</span>
             </div>
           </div>
+          <div class="history-stat-card stat-changes">
+            <div class="history-stat-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <div class="history-stat-info">
+              <span class="history-stat-value" id="historyStatChanges">0</span>
+              <span class="history-stat-label" data-i18n="history_stat_changes">Project &amp; Team</span>
+            </div>
+          </div>
         </div>
 
         <!-- History Filter & Actions Bar -->
@@ -402,6 +411,14 @@
             <button type="button" class="view-btn" data-history-filter="completed">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
               <span data-i18n="history_completed">Completed</span>
+            </button>
+            <button type="button" class="view-btn" data-history-filter="organization">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+              <span data-i18n="history_filter_org">Folders &amp; Categories</span>
+            </button>
+            <button type="button" class="view-btn" data-history-filter="collaborators">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span data-i18n="history_filter_collab">Collaborators</span>
             </button>
           </div>
 

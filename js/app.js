@@ -24,20 +24,31 @@
       view_unassigned: 'No Folder',
       view_history: 'History',
       history_badge: 'Activity Log',
-      history_desc: 'Chronological timeline of tasks added and completed across your projects',
+      history_desc: 'Chronological timeline of tasks, folders, categories, and collaborator activity',
       history_stat_total: 'Total Activity',
       history_stat_added: 'Tasks Added',
       history_stat_completed: 'Tasks Completed',
+      history_stat_changes: 'Project & Team',
       history_all: 'All Activity',
       history_added: 'Added',
       history_completed: 'Completed',
+      history_filter_org: 'Folders & Categories',
+      history_filter_collab: 'Collaborators',
       history_all_folders: 'All Folders & Projects',
       history_clear: 'Clear History',
       history_action_added: 'Added',
       history_action_completed: 'Completed',
+      history_action_cat_created: 'Category Created',
+      history_action_cat_moved: 'Category Moved',
+      history_action_cat_removed: 'Category Removed',
+      history_action_folder_created: 'Folder Created',
+      history_action_folder_removed: 'Folder Removed',
+      history_action_collab_joined: 'Collaborator Joined',
+      history_action_collab_kicked: 'Collaborator Kicked',
+      history_action_collab_left: 'Collaborator Left',
       history_removed_badge: 'Removed',
       history_empty_title: 'No activity recorded yet',
-      history_empty_desc: 'Tasks you add and complete will appear here in chronological order.',
+      history_empty_desc: 'Tasks, folders, categories, and collaborator events will appear here in chronological order.',
       toast_history_cleared: 'Activity history cleared',
       sec_history: 'Activity History',
       sec_history_desc: 'Clear your recorded timeline of added and completed tasks',
@@ -133,20 +144,31 @@
       view_unassigned: 'Sin carpeta',
       view_history: 'Historial',
       history_badge: 'Registro de Actividad',
-      history_desc: 'Cronología de las tareas añadidas y completadas en tus proyectos',
+      history_desc: 'Cronología de tareas, carpetas, categorías y colaboradores en tus proyectos',
       history_stat_total: 'Actividad Total',
       history_stat_added: 'Tareas Añadidas',
       history_stat_completed: 'Tareas Completadas',
+      history_stat_changes: 'Proyecto y Equipo',
       history_all: 'Toda la Actividad',
       history_added: 'Añadidas',
       history_completed: 'Completadas',
+      history_filter_org: 'Carpetas y Categorías',
+      history_filter_collab: 'Colaboradores',
       history_all_folders: 'Todas las Carpetas y Proyectos',
       history_clear: 'Borrar Historial',
       history_action_added: 'Añadida',
       history_action_completed: 'Completada',
+      history_action_cat_created: 'Categoría Creada',
+      history_action_cat_moved: 'Categoría Movida',
+      history_action_cat_removed: 'Categoría Eliminada',
+      history_action_folder_created: 'Carpeta Creada',
+      history_action_folder_removed: 'Carpeta Eliminada',
+      history_action_collab_joined: 'Colaborador Unido',
+      history_action_collab_kicked: 'Colaborador Expulsado',
+      history_action_collab_left: 'Colaborador Salió',
       history_removed_badge: 'Eliminada',
       history_empty_title: 'Aún no hay actividad registrada',
-      history_empty_desc: 'Las tareas que añadas y completes aparecerán aquí en orden cronológico.',
+      history_empty_desc: 'Las tareas, carpetas, categorías y colaboradores aparecerán aquí en orden cronológico.',
       toast_history_cleared: 'Historial de actividad borrado',
       sec_history: 'Historial de Actividad',
       sec_history_desc: 'Borra el registro cronológico de tareas añadidas y completadas',
@@ -242,20 +264,31 @@
       view_unassigned: 'Sans dossier',
       view_history: 'Historique',
       history_badge: "Journal d'Activité",
-      history_desc: 'Chronologie des tâches ajoutées et terminées dans vos projets',
+      history_desc: 'Chronologie des tâches, dossiers, catégories et collaborateurs dans vos projets',
       history_stat_total: 'Activité Totale',
       history_stat_added: 'Tâches Ajoutées',
       history_stat_completed: 'Tâches Terminées',
+      history_stat_changes: 'Projet & Équipe',
       history_all: "Toute l'Activité",
       history_added: 'Ajoutées',
       history_completed: 'Terminées',
+      history_filter_org: 'Dossiers & Catégories',
+      history_filter_collab: 'Collaborateurs',
       history_all_folders: 'Tous les Dossiers & Projets',
       history_clear: "Effacer l'Historique",
       history_action_added: 'Ajoutée',
       history_action_completed: 'Terminée',
+      history_action_cat_created: 'Catégorie Créée',
+      history_action_cat_moved: 'Catégorie Déplacée',
+      history_action_cat_removed: 'Catégorie Supprimée',
+      history_action_folder_created: 'Dossier Créé',
+      history_action_folder_removed: 'Dossier Supprimé',
+      history_action_collab_joined: 'Collaborateur Rejoint',
+      history_action_collab_kicked: 'Collaborateur Exclu',
+      history_action_collab_left: 'Collaborateur Parti',
       history_removed_badge: 'Supprimée',
       history_empty_title: 'Aucune activité enregistrée',
-      history_empty_desc: 'Les tâches ajoutées et terminées apparaîtront ici par ordre chronologique.',
+      history_empty_desc: 'Les tâches, dossiers, catégories et événements collaborateurs apparaîtront ici.',
       toast_history_cleared: "Historique d'activité effacé",
       sec_history: "Historique d'Activité",
       sec_history_desc: 'Effacez la chronologie des tâches ajoutées et terminées',
@@ -351,20 +384,31 @@
       view_unassigned: 'Kein Ordner',
       view_history: 'Verlauf',
       history_badge: 'Aktivitätsprotokoll',
-      history_desc: 'Chronologischer Verlauf aller hinzugefügten und erledigten Aufgaben',
+      history_desc: 'Chronologischer Verlauf von Aufgaben, Ordnern, Kategorien und Mitarbeitern',
       history_stat_total: 'Gesamtaktivität',
       history_stat_added: 'Hinzugefügt',
       history_stat_completed: 'Erledigt',
+      history_stat_changes: 'Projekt & Team',
       history_all: 'Alle Aktivitäten',
       history_added: 'Hinzugefügt',
       history_completed: 'Erledigt',
+      history_filter_org: 'Ordner & Kategorien',
+      history_filter_collab: 'Mitarbeiter',
       history_all_folders: 'Alle Ordner & Projekte',
       history_clear: 'Verlauf löschen',
       history_action_added: 'Hinzugefügt',
       history_action_completed: 'Erledigt',
+      history_action_cat_created: 'Kategorie Erstellt',
+      history_action_cat_moved: 'Kategorie Verschoben',
+      history_action_cat_removed: 'Kategorie Gelöscht',
+      history_action_folder_created: 'Ordner Erstellt',
+      history_action_folder_removed: 'Ordner Gelöscht',
+      history_action_collab_joined: 'Mitarbeiter Beigetreten',
+      history_action_collab_kicked: 'Mitarbeiter Entfernt',
+      history_action_collab_left: 'Mitarbeiter Verlassen',
       history_removed_badge: 'Gelöscht',
       history_empty_title: 'Noch keine Aktivität erfasst',
-      history_empty_desc: 'Hinzugefügte und erledigte Aufgaben erscheinen hier in chronologischer Reihenfolge.',
+      history_empty_desc: 'Aufgaben, Ordner, Kategorien und Team-Aktivitäten erscheinen hier chronologisch.',
       toast_history_cleared: 'Aktivitätsverlauf gelöscht',
       sec_history: 'Aktivitätsverlauf',
       sec_history_desc: 'Lösche den aufgezeichneten Verlauf hinzugefügter und erledigter Aufgaben',
@@ -460,20 +504,31 @@
       view_unassigned: 'フォルダなし',
       view_history: '履歴',
       history_badge: 'アクティビティ履歴',
-      history_desc: '追加および完了したタスクの時系列タイムライン',
+      history_desc: 'タスク、フォルダ、カテゴリ、メンバー活動の時系列タイムライン',
       history_stat_total: '総アクティビティ',
       history_stat_added: '追加したタスク',
       history_stat_completed: '完了したタスク',
+      history_stat_changes: 'プロジェクト・チーム',
       history_all: 'すべて',
       history_added: '追加',
       history_completed: '完了',
+      history_filter_org: 'フォルダ・カテゴリ',
+      history_filter_collab: 'メンバー',
       history_all_folders: 'すべてのフォルダ・プロジェクト',
       history_clear: '履歴をクリア',
       history_action_added: '追加',
       history_action_completed: '完了',
+      history_action_cat_created: 'カテゴリ作成',
+      history_action_cat_moved: 'カテゴリ移動',
+      history_action_cat_removed: 'カテゴリ削除',
+      history_action_folder_created: 'フォルダ作成',
+      history_action_folder_removed: 'フォルダ削除',
+      history_action_collab_joined: 'メンバー参加',
+      history_action_collab_kicked: 'メンバー除名',
+      history_action_collab_left: 'メンバー退出',
       history_removed_badge: '削除済み',
       history_empty_title: 'アクティビティ履歴はありません',
-      history_empty_desc: 'タスクを追加・完了すると、ここに時系列で記録されます。',
+      history_empty_desc: 'タスク、フォルダ、カテゴリ、メンバーの活動が時系列で記録されます。',
       toast_history_cleared: '履歴をクリアしました',
       sec_history: 'アクティビティ履歴',
       sec_history_desc: '追加および完了したタスクの履歴ログを消去します',
@@ -569,20 +624,31 @@
       view_unassigned: '无文件夹',
       view_history: '历史记录',
       history_badge: '活动日志',
-      history_desc: '按时间顺序查看所有已添加和已完成的任务记录',
+      history_desc: '按时间顺序查看任务、文件夹、分类及协作成员活动记录',
       history_stat_total: '总活动数',
       history_stat_added: '已添加任务',
       history_stat_completed: '已完成任务',
+      history_stat_changes: '项目与团队',
       history_all: '全部活动',
       history_added: '已添加',
       history_completed: '已完成',
+      history_filter_org: '文件夹与分类',
+      history_filter_collab: '协作成员',
       history_all_folders: '所有文件夹与项目',
       history_clear: '清空历史',
       history_action_added: '已添加',
       history_action_completed: '已完成',
+      history_action_cat_created: '新建分类',
+      history_action_cat_moved: '移动分类',
+      history_action_cat_removed: '删除分类',
+      history_action_folder_created: '新建文件夹',
+      history_action_folder_removed: '删除文件夹',
+      history_action_collab_joined: '成员加入',
+      history_action_collab_kicked: '成员被移出',
+      history_action_collab_left: '成员离开',
       history_removed_badge: '已删除',
       history_empty_title: '暂无活动记录',
-      history_empty_desc: '您添加和完成的任务将按时间顺序显示在这里。',
+      history_empty_desc: '任务、文件夹、分类和协作成员动态将按时间顺序显示在这里。',
       toast_history_cleared: '历史记录已清空',
       sec_history: '活动历史记录',
       sec_history_desc: '清空已记录的任务添加与完成时间线',
@@ -678,20 +744,31 @@
       view_unassigned: 'Sem Pasta',
       view_history: 'Histórico',
       history_badge: 'Registro de Atividades',
-      history_desc: 'Linha do tempo cronológica de tarefas adicionadas e concluídas',
+      history_desc: 'Linha do tempo cronológica de tarefas, pastas, categorias e colaboradores',
       history_stat_total: 'Atividade Total',
       history_stat_added: 'Tarefas Adicionadas',
       history_stat_completed: 'Tarefas Concluídas',
+      history_stat_changes: 'Projeto e Equipe',
       history_all: 'Toda a Atividade',
       history_added: 'Adicionadas',
       history_completed: 'Concluídas',
+      history_filter_org: 'Pastas e Categorias',
+      history_filter_collab: 'Colaboradores',
       history_all_folders: 'Todas as Pastas e Projetos',
       history_clear: 'Limpar Histórico',
       history_action_added: 'Adicionada',
       history_action_completed: 'Concluída',
+      history_action_cat_created: 'Categoria Criada',
+      history_action_cat_moved: 'Categoria Movida',
+      history_action_cat_removed: 'Categoria Removida',
+      history_action_folder_created: 'Pasta Criada',
+      history_action_folder_removed: 'Pasta Removida',
+      history_action_collab_joined: 'Colaborador Entrou',
+      history_action_collab_kicked: 'Colaborador Removido',
+      history_action_collab_left: 'Colaborador Saiu',
       history_removed_badge: 'Removida',
       history_empty_title: 'Nenhuma atividade registrada ainda',
-      history_empty_desc: 'As tarefas adicionadas e concluídas aparecerão aqui em ordem cronológica.',
+      history_empty_desc: 'Tarefas, pastas, categorias e eventos de colaboradores aparecerão aqui em ordem cronológica.',
       toast_history_cleared: 'Histórico de atividades limpo',
       sec_history: 'Histórico de Atividades',
       sec_history_desc: 'Limpe o registro cronológico de tarefas adicionadas e concluídas',
@@ -1529,6 +1606,7 @@
     historyStatTotal: document.getElementById('historyStatTotal'),
     historyStatAdded: document.getElementById('historyStatAdded'),
     historyStatCompleted: document.getElementById('historyStatCompleted'),
+    historyStatChanges: document.getElementById('historyStatChanges'),
     historyFilterTabs: document.getElementById('historyFilterTabs'),
     historyFolderFilter: document.getElementById('historyFolderFilter'),
     clearHistoryBtn: document.getElementById('clearHistoryBtn'),
@@ -1775,6 +1853,97 @@
     });
   }
 
+  const SYSTEM_HISTORY_ACTIONS = [
+    'category_created',
+    'category_moved',
+    'category_removed',
+    'folder_created',
+    'folder_removed',
+    'collaborator_joined',
+    'collaborator_left'
+  ];
+
+  function getHistoryEntryKey(h) {
+    if (!h || !h.action) return null;
+    if (h.dedupeKey) return h.dedupeKey;
+    if (h.taskId && (h.action === 'added' || h.action === 'completed')) {
+      return h.taskId + ':' + h.action;
+    }
+    return h.id || null;
+  }
+
+  function recordSystemHistoryEvent(action, opts = {}) {
+    if (!SYSTEM_HISTORY_ACTIONS.includes(action)) return;
+    if (!Array.isArray(state.history)) state.history = [];
+
+    const ts = toEpochMs(opts.timestamp) || Date.now();
+    if (opts.timestamp && state.historyClearedAt && ts <= state.historyClearedAt) {
+      return;
+    }
+
+    if (opts.dedupeKey) {
+      const existing = state.history.find(h => h && h.dedupeKey === opts.dedupeKey);
+      if (existing) return;
+    }
+
+    const folder = opts.folder || (opts.folderId ? state.folders.find(f => f && f.id === opts.folderId) : null);
+    const cat = opts.category || (opts.categoryId ? state.categories.find(c => c && c.id === opts.categoryId) : null);
+    const fromFolder = opts.fromFolder || (opts.fromFolderId ? state.folders.find(f => f && f.id === opts.fromFolderId) : null);
+    const toFolder = opts.toFolder || (opts.toFolderId ? state.folders.find(f => f && f.id === opts.toFolderId) : null);
+    const actor = (opts.actor !== undefined) ? opts.actor : (getCurrentUserIdentity(folder || toFolder || fromFolder || null) || null);
+
+    let primaryTitle = opts.title || '';
+    if (!primaryTitle) {
+      if (action.startsWith('category_')) {
+        primaryTitle = (cat && cat.name) || opts.categoryName || 'Untitled Category';
+      } else if (action.startsWith('folder_')) {
+        primaryTitle = (folder && folder.name) || opts.folderName || 'Untitled Folder';
+      } else if (action.startsWith('collaborator_')) {
+        primaryTitle = opts.memberName || opts.memberEmail || 'Collaborator';
+      }
+    }
+
+    const resolveFolderColor = (f, fallback) => {
+      if (!f) return fallback || null;
+      return isFolderCollaborative(f) ? COLLAB_PROJECT_COLOR : (f.color || '#6366f1');
+    };
+
+    const entry = {
+      id: 'hist-' + ts + '-' + Math.random().toString(36).substr(2, 5),
+      action,
+      dedupeKey: opts.dedupeKey || null,
+      taskId: null,
+      taskTitle: primaryTitle,
+      folderId: (folder ? folder.id : opts.folderId) || null,
+      folderName: (folder ? folder.name : opts.folderName) || null,
+      folderIcon: (folder ? (folder.icon || '📁') : opts.folderIcon) || null,
+      folderColor: resolveFolderColor(folder, opts.folderColor),
+      categoryId: (cat ? cat.id : opts.categoryId) || null,
+      categoryName: (cat ? cat.name : opts.categoryName) || null,
+      categoryIcon: (cat ? (cat.icon || '🏷️') : opts.categoryIcon) || null,
+      categoryColor: (cat ? (cat.color || '#6366f1') : opts.categoryColor) || null,
+      fromFolderId: (fromFolder ? fromFolder.id : opts.fromFolderId) || null,
+      fromFolderName: (fromFolder ? fromFolder.name : opts.fromFolderName) || null,
+      fromFolderIcon: (fromFolder ? (fromFolder.icon || '📁') : opts.fromFolderIcon) || null,
+      fromFolderColor: resolveFolderColor(fromFolder, opts.fromFolderColor),
+      toFolderId: (toFolder ? toFolder.id : opts.toFolderId) || null,
+      toFolderName: (toFolder ? toFolder.name : opts.toFolderName) || null,
+      toFolderIcon: (toFolder ? (toFolder.icon || '📁') : opts.toFolderIcon) || null,
+      toFolderColor: resolveFolderColor(toFolder, opts.toFolderColor),
+      memberName: opts.memberName || null,
+      memberEmail: opts.memberEmail || null,
+      memberRole: opts.memberRole || null,
+      leaveReason: opts.leaveReason || null,
+      actorName: actor ? (actor.name || null) : null,
+      actorEmail: actor ? (actor.email || null) : null,
+      actorRole: actor ? (actor.role || null) : null,
+      timestamp: ts,
+      recordedAt: Date.now()
+    };
+
+    state.history.unshift(entry);
+  }
+
   function mergeHistoryEntries(incomingHistory) {
     if (!Array.isArray(incomingHistory)) return;
     if (!Array.isArray(state.history)) state.history = [];
@@ -1782,17 +1951,18 @@
 
     const map = new Map();
     state.history.forEach(h => {
-      if (!h || !h.taskId || !h.action) return;
+      const key = getHistoryEntryKey(h);
+      if (!key) return;
       const effTime = Math.max(toEpochMs(h.timestamp), toEpochMs(h.recordedAt));
       if (clearedAt && effTime <= clearedAt) return;
-      map.set(h.taskId + ':' + h.action, h);
+      map.set(key, h);
     });
 
     incomingHistory.forEach(h => {
-      if (!h || !h.taskId || !h.action) return;
+      const key = getHistoryEntryKey(h);
+      if (!key) return;
       const effTime = Math.max(toEpochMs(h.timestamp), toEpochMs(h.recordedAt));
       if (clearedAt && effTime <= clearedAt) return;
-      const key = h.taskId + ':' + h.action;
       if (!map.has(key)) {
         map.set(key, h);
       } else {
@@ -1812,11 +1982,11 @@
 
     const clearedAt = state.historyClearedAt || 0;
 
-    // Deduplicate existing history entries by taskId + action
+    // Deduplicate existing history entries while preserving non-task workspace & collaborator events
     const seen = new Set();
     state.history = state.history.filter(h => {
-      if (!h || !h.taskId || !h.action) return false;
-      const key = h.taskId + ':' + h.action;
+      const key = getHistoryEntryKey(h);
+      if (!key) return false;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
@@ -1902,10 +2072,12 @@
     const totalEvents = state.history.length;
     const addedEvents = state.history.filter(h => h && h.action === 'added').length;
     const completedEvents = state.history.filter(h => h && h.action === 'completed').length;
+    const changesEvents = state.history.filter(h => h && h.action !== 'added' && h.action !== 'completed').length;
 
     if (dom.historyStatTotal) dom.historyStatTotal.textContent = totalEvents;
     if (dom.historyStatAdded) dom.historyStatAdded.textContent = addedEvents;
     if (dom.historyStatCompleted) dom.historyStatCompleted.textContent = completedEvents;
+    if (dom.historyStatChanges) dom.historyStatChanges.textContent = changesEvents;
 
     // 2. Sync filter tab active state
     if (dom.historyFilterTabs) {
@@ -1928,8 +2100,15 @@
         }
       });
       state.history.forEach(h => {
-        if (h && h.folderId && !folderMap.has(h.folderId) && h.folderName) {
+        if (!h) return;
+        if (h.folderId && !folderMap.has(h.folderId) && h.folderName) {
           folderMap.set(h.folderId, (h.folderIcon || '📁') + ' ' + h.folderName);
+        }
+        if (h.fromFolderId && !folderMap.has(h.fromFolderId) && h.fromFolderName) {
+          folderMap.set(h.fromFolderId, (h.fromFolderIcon || '📁') + ' ' + h.fromFolderName);
+        }
+        if (h.toFolderId && !folderMap.has(h.toFolderId) && h.toFolderName) {
+          folderMap.set(h.toFolderId, (h.toFolderIcon || '📁') + ' ' + h.toFolderName);
         }
       });
 
@@ -1970,12 +2149,21 @@
       items = items.filter(h => h && h.action === 'added');
     } else if (state.historyFilter === 'completed') {
       items = items.filter(h => h && h.action === 'completed');
+    } else if (state.historyFilter === 'organization') {
+      items = items.filter(h => h && ['category_created', 'category_moved', 'category_removed', 'folder_created', 'folder_removed'].includes(h.action));
+    } else if (state.historyFilter === 'collaborators') {
+      items = items.filter(h => h && ['collaborator_joined', 'collaborator_left'].includes(h.action));
     }
 
     if (state.historyFolderId === '__unassigned__') {
-      items = items.filter(h => h && !h.folderId);
+      items = items.filter(h => {
+        if (!h) return false;
+        if (h.action === 'category_moved') return !h.fromFolderId || !h.toFolderId;
+        return !h.folderId;
+      });
     } else if (state.historyFolderId) {
-      items = items.filter(h => h && h.folderId === state.historyFolderId);
+      const fid = state.historyFolderId;
+      items = items.filter(h => h && (h.folderId === fid || h.fromFolderId === fid || h.toFolderId === fid));
     }
 
     if (state.searchQuery) {
@@ -1985,22 +2173,33 @@
         const liveFolder = h.folderId ? state.folders.find(f => f.id === h.folderId) : null;
         const liveCat = h.categoryId ? state.categories.find(c => c.id === h.categoryId) : null;
         const fName = (liveFolder ? liveFolder.name : h.folderName) || '';
+        const fromF = h.fromFolderName || '';
+        const toF = h.toFolderName || '';
         const cName = (liveCat ? liveCat.name : h.categoryName) || '';
+        const mName = h.memberName || '';
+        const mEmail = h.memberEmail || '';
         const aName = h.actorName || '';
         return (
           (h.taskTitle && h.taskTitle.toLowerCase().includes(q)) ||
           fName.toLowerCase().includes(q) ||
+          fromF.toLowerCase().includes(q) ||
+          toF.toLowerCase().includes(q) ||
           cName.toLowerCase().includes(q) ||
+          mName.toLowerCase().includes(q) ||
+          mEmail.toLowerCase().includes(q) ||
           aName.toLowerCase().includes(q)
         );
       });
     }
 
-    // 5. Sort newest first (if exact same millisecond, place 'completed' above 'added')
+    // 5. Sort newest first (if exact same millisecond, place 'completed' above 'added', and task events above auto-created folder/cat)
     items.sort((a, b) => {
       const diff = toEpochMs(b.timestamp) - toEpochMs(a.timestamp);
       if (diff !== 0) return diff;
-      if (a.action !== b.action) return a.action === 'completed' ? -1 : 1;
+      if (a.action !== b.action) {
+        if (a.action === 'completed') return -1;
+        if (b.action === 'completed') return 1;
+      }
       return 0;
     });
 
@@ -2027,6 +2226,13 @@
       groupMap.get(dateKey).entries.push(item);
     });
 
+    const folderVecSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>';
+    const miniPlusSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+    const miniCheckSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    const miniXSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+    const miniMoveArrowSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+    const miniExitSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>';
+
     groups.forEach(group => {
       const groupEl = document.createElement('div');
       groupEl.className = 'history-date-group';
@@ -2047,12 +2253,12 @@
       listEl.className = 'history-group-list';
 
       group.entries.forEach(entry => {
-        const isCompleted = entry.action === 'completed';
-        const liveTask = state.tasks.find(t => t && t.id === entry.taskId);
+        const action = entry.action || 'added';
+        const isTaskEvent = (action === 'added' || action === 'completed');
+        const liveTask = (isTaskEvent && entry.taskId) ? state.tasks.find(t => t && t.id === entry.taskId) : null;
         const liveFolder = entry.folderId ? state.folders.find(f => f && f.id === entry.folderId) : null;
         const liveCat = entry.categoryId ? state.categories.find(c => c && c.id === entry.categoryId) : null;
 
-        const displayTitle = liveTask ? liveTask.title : (entry.taskTitle || 'Untitled Task');
         const folderName = liveFolder ? liveFolder.name : entry.folderName;
         const folderIcon = liveFolder ? (liveFolder.icon || '📁') : (entry.folderIcon || '📁');
         const folderColor = liveFolder
@@ -2063,49 +2269,162 @@
         const catIcon = liveCat ? (liveCat.icon || '🏷️') : (entry.categoryIcon || '🏷️');
         const catColor = liveCat ? (liveCat.color || '#6366f1') : (entry.categoryColor || '#6366f1');
 
-        const priority = liveTask ? liveTask.priority : (entry.priority || 'medium');
+        let displayTitle = entry.taskTitle || 'Untitled';
+        if (isTaskEvent) {
+          displayTitle = liveTask ? liveTask.title : (entry.taskTitle || 'Untitled Task');
+        } else if (action.startsWith('category_')) {
+          displayTitle = catName || entry.taskTitle || 'Untitled Category';
+        } else if (action.startsWith('folder_')) {
+          displayTitle = folderName || entry.taskTitle || 'Untitled Folder';
+        } else if (action.startsWith('collaborator_')) {
+          displayTitle = entry.memberName || entry.memberEmail || entry.taskTitle || 'Collaborator';
+        }
+
+        // Resolve visual variant, SVG icon, and translated action label
+        let variant = 'added';
+        let iconSvg = '';
+        let actionMiniSvg = miniPlusSvg;
+        let actionLabel = t('history_action_added');
+
+        if (action === 'completed') {
+          variant = 'completed';
+          iconSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+          actionMiniSvg = miniCheckSvg;
+          actionLabel = t('history_action_completed');
+        } else if (action === 'added') {
+          variant = 'added';
+          iconSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>';
+          actionMiniSvg = miniPlusSvg;
+          actionLabel = t('history_action_added');
+        } else if (action === 'category_created') {
+          variant = 'cat-created';
+          iconSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>';
+          actionMiniSvg = miniPlusSvg;
+          actionLabel = t('history_action_cat_created');
+        } else if (action === 'category_moved') {
+          variant = 'cat-moved';
+          iconSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>';
+          actionMiniSvg = miniMoveArrowSvg;
+          actionLabel = t('history_action_cat_moved');
+        } else if (action === 'category_removed') {
+          variant = 'cat-removed';
+          iconSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="10" y1="10" x2="14" y2="14"></line><line x1="14" y1="10" x2="10" y2="14"></line></svg>';
+          actionMiniSvg = miniXSvg;
+          actionLabel = t('history_action_cat_removed');
+        } else if (action === 'folder_created') {
+          variant = 'folder-created';
+          iconSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="12" y1="11" x2="12" y2="17"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>';
+          actionMiniSvg = miniPlusSvg;
+          actionLabel = t('history_action_folder_created');
+        } else if (action === 'folder_removed') {
+          variant = 'folder-removed';
+          iconSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><line x1="9" y1="14" x2="15" y2="14"></line></svg>';
+          actionMiniSvg = miniXSvg;
+          actionLabel = t('history_action_folder_removed');
+        } else if (action === 'collaborator_joined') {
+          variant = 'collab-joined';
+          iconSvg = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>';
+          actionMiniSvg = miniPlusSvg;
+          actionLabel = t('history_action_collab_joined');
+        } else if (action === 'collaborator_left') {
+          const isKicked = entry.leaveReason === 'kicked';
+          variant = isKicked ? 'collab-kicked' : 'collab-left';
+          iconSvg = isKicked
+            ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="23" y1="8" x2="18" y2="13"></line></svg>'
+            : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="23" y1="11" x2="17" y2="11"></line></svg>';
+          actionMiniSvg = isKicked ? miniXSvg : miniExitSvg;
+          actionLabel = isKicked ? t('history_action_collab_kicked') : t('history_action_collab_left');
+        }
+
+        // Determine click navigation target
+        let clickTargetFn = null;
+        let clickHint = '';
+        if (isTaskEvent && liveTask) {
+          clickTargetFn = () => openTaskEditModal(liveTask);
+          clickHint = 'Click to view or edit task details';
+        } else if ((action === 'category_created' || action === 'category_moved') && liveCat) {
+          clickTargetFn = () => {
+            state.activeView = { type: 'category', id: liveCat.id };
+            state.entry.categoryId = liveCat.id;
+            if (liveCat.folderId) state.entry.folderId = liveCat.folderId;
+            renderAll();
+            SoundFX.click();
+          };
+          clickHint = 'Click to open category';
+        } else if ((action === 'folder_created' || action === 'collaborator_joined' || action === 'collaborator_left') && liveFolder) {
+          clickTargetFn = () => {
+            state.activeView = { type: 'folder', id: liveFolder.id };
+            state.entry.folderId = liveFolder.id;
+            renderAll();
+            SoundFX.folderSwitch();
+          };
+          clickHint = 'Click to open project folder';
+        }
 
         const card = document.createElement('div');
-        card.className = `history-item ${isCompleted ? 'is-completed' : 'is-added'} ${liveTask ? 'is-clickable' : 'is-removed'}`;
-        if (liveTask) {
-          card.title = 'Click to view or edit task details';
-          card.addEventListener('click', () => {
-            openTaskEditModal(liveTask);
-          });
+        const removedTaskClass = (isTaskEvent && !liveTask) ? 'is-removed' : '';
+        card.className = `history-item is-${variant} ${clickTargetFn ? 'is-clickable' : ''} ${removedTaskClass}`.trim();
+        if (clickTargetFn) {
+          card.title = clickHint;
+          card.addEventListener('click', clickTargetFn);
         }
 
-        const iconSvg = isCompleted
-          ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>'
-          : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>';
-
-        const actionMiniSvg = isCompleted
-          ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
-          : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
-
-        const actionLabel = isCompleted ? t('history_action_completed') : t('history_action_added');
-
+        // Build contextual metadata chips
         let metaChipsHtml = '';
-        if (folderName) {
-          const folderVisual = folderIcon === '📁'
-            ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>'
-            : `<span>${escapeHtml(folderIcon)}</span>`;
-          metaChipsHtml += `<span class="history-meta-chip" style="border-color: ${folderColor}44; color: ${folderColor};">${folderVisual} <span>${escapeHtml(folderName)}</span></span>`;
-        }
-        if (catName) {
-          const catVisual = catIcon === '🏷️'
-            ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="${catColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>`
-            : `<span style="width:7px;height:7px;border-radius:50%;background:${catColor};display:inline-block;"></span> <span>${escapeHtml(catIcon)}</span>`;
-          metaChipsHtml += `<span class="history-meta-chip" style="border-color: ${catColor}44;">${catVisual} <span>${escapeHtml(catName)}</span></span>`;
-        }
-        if (priority === 'high') {
-          metaChipsHtml += `<span class="history-meta-chip prio-high"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> <span>${escapeHtml(t('prio_urgent'))}</span></span>`;
+
+        const renderFolderChip = (fName, fIcon, fColor) => {
+          const vis = (!fIcon || fIcon === '📁') ? folderVecSvg : `<span>${escapeHtml(fIcon)}</span>`;
+          const col = fColor || '#6366f1';
+          return `<span class="history-meta-chip" style="border-color: ${col}44; color: ${col};">${vis} <span>${escapeHtml(fName)}</span></span>`;
+        };
+
+        const renderCatChip = (cName, cIcon, cColor) => {
+          const col = cColor || '#6366f1';
+          const vis = (!cIcon || cIcon === '🏷️')
+            ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>`
+            : `<span style="width:7px;height:7px;border-radius:50%;background:${col};display:inline-block;"></span> <span>${escapeHtml(cIcon)}</span>`;
+          return `<span class="history-meta-chip" style="border-color: ${col}44;">${vis} <span>${escapeHtml(cName)}</span></span>`;
+        };
+
+        if (action === 'category_moved') {
+          if (catName) metaChipsHtml += renderCatChip(catName, catIcon, catColor);
+          const liveFrom = entry.fromFolderId ? state.folders.find(f => f && f.id === entry.fromFolderId) : null;
+          const liveTo = entry.toFolderId ? state.folders.find(f => f && f.id === entry.toFolderId) : null;
+          const fromLabel = liveFrom ? liveFrom.name : (entry.fromFolderName || t('no_folder'));
+          const toLabel = liveTo ? liveTo.name : (entry.toFolderName || t('no_folder'));
+          const routeArrow = '<svg class="route-arrow-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>';
+          metaChipsHtml += `<span class="history-meta-chip move-route-chip">${folderVecSvg} <span>${escapeHtml(fromLabel)}</span> ${routeArrow} <span>${escapeHtml(toLabel)}</span></span>`;
+        } else if (action.startsWith('collaborator_')) {
+          if (folderName) metaChipsHtml += renderFolderChip(folderName, folderIcon, folderColor);
+          if (entry.memberEmail && entry.memberName && entry.memberEmail.toLowerCase() !== entry.memberName.toLowerCase()) {
+            const mailSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>';
+            metaChipsHtml += `<span class="history-meta-chip">${mailSvg} <span>${escapeHtml(entry.memberEmail)}</span></span>`;
+          }
+          if (entry.memberRole) {
+            const shieldSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>';
+            metaChipsHtml += `<span class="history-meta-chip collab-role-chip">${shieldSvg} <span>${escapeHtml(entry.memberRole)}</span></span>`;
+          }
+        } else {
+          if (folderName) metaChipsHtml += renderFolderChip(folderName, folderIcon, folderColor);
+          else if (action === 'category_created' && !entry.folderId) {
+            metaChipsHtml += `<span class="history-meta-chip">${folderVecSvg} <span>${escapeHtml(t('no_folder'))}</span></span>`;
+          }
+          if (catName) metaChipsHtml += renderCatChip(catName, catIcon, catColor);
+          if (isTaskEvent) {
+            const priority = liveTask ? liveTask.priority : (entry.priority || 'medium');
+            if (priority === 'high') {
+              metaChipsHtml += `<span class="history-meta-chip prio-high"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> <span>${escapeHtml(t('prio_urgent'))}</span></span>`;
+            }
+          }
         }
 
-        // Actor attribution badge (crisp vector user SVG instead of dark bitmap emoji)
+        // Actor attribution badge (crisp vector user SVG)
         const rawActor = entry.actorName || '';
         const isDefaultPlaceholder = ['host', 'user', 'Host (You)'].includes(rawActor) &&
           (!entry.actorEmail || entry.actorEmail === 'host@taskerup.io' || entry.actorEmail === 'user@taskerup.io');
-        if (rawActor && (!isDefaultPlaceholder || entry.actorRole === 'member')) {
+        const isRedundantSelfJoin = (action === 'collaborator_joined' || (action === 'collaborator_left' && entry.leaveReason === 'left')) &&
+          rawActor && entry.memberName && rawActor.toLowerCase() === entry.memberName.toLowerCase();
+        if (rawActor && !isRedundantSelfJoin && (!isDefaultPlaceholder || entry.actorRole === 'member')) {
           const isMemberRole = entry.actorRole === 'member';
           const userSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>';
           metaChipsHtml += `<span class="history-meta-chip actor-chip ${isMemberRole ? 'is-member' : ''}">${userSvg} <span>${escapeHtml(rawActor)}</span></span>`;
@@ -2115,15 +2434,15 @@
         const clockSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
 
         card.innerHTML = `
-          <div class="history-icon-badge ${isCompleted ? 'completed' : 'added'}">
+          <div class="history-icon-badge ${variant}">
             ${iconSvg}
           </div>
           <div class="history-item-body">
             <div class="history-item-top">
               <div class="history-title-row">
-                <span class="history-action-pill ${isCompleted ? 'completed' : 'added'}">${actionMiniSvg}<span>${escapeHtml(actionLabel)}</span></span>
+                <span class="history-action-pill ${variant}">${actionMiniSvg}<span>${escapeHtml(actionLabel)}</span></span>
                 <span class="history-task-title">${escapeHtml(displayTitle)}</span>
-                ${!liveTask ? `<span class="history-removed-tag">${removedSvg}<span>${escapeHtml(t('history_removed_badge'))}</span></span>` : ''}
+                ${(isTaskEvent && !liveTask) ? `<span class="history-removed-tag">${removedSvg}<span>${escapeHtml(t('history_removed_badge'))}</span></span>` : ''}
               </div>
               <span class="history-time-stamp" title="${escapeHtml(formatFullDateTime(entry.timestamp))}">${clockSvg}<span>${escapeHtml(formatHistoryTime(entry.timestamp))}</span></span>
             </div>
@@ -3054,6 +3373,10 @@
           };
           state.folders.push(newFolder);
           targetFolderId = newFolder.id;
+          recordSystemHistoryEvent('folder_created', {
+            folder: newFolder,
+            dedupeKey: 'folder-created:' + newFolder.id
+          });
           showToast(`Created new Project folder: "${parsed.folderName}"`, 'info');
         }
       }
@@ -3093,6 +3416,11 @@
           };
           state.categories.push(newCat);
           targetCategoryId = newCat.id;
+          recordSystemHistoryEvent('category_created', {
+            category: newCat,
+            folder: targetFolderId ? state.folders.find(f => f && f.id === targetFolderId) : null,
+            dedupeKey: 'cat-created:' + newCat.id
+          });
           showToast(`Created new Category: "${parsed.categoryName}"`, 'info');
         }
       }
@@ -3343,10 +3671,24 @@
       // Edit
       const cat = state.categories.find(c => c.id === editId);
       if (cat) {
+        const prevFolderId = cat.folderId || null;
+        const nextFolderId = selectedFolderId || null;
+        const prevFolder = prevFolderId ? state.folders.find(f => f && f.id === prevFolderId) : null;
+        const nextFolder = nextFolderId ? state.folders.find(f => f && f.id === nextFolderId) : null;
+
         cat.name = name;
         cat.color = selectedModalColor;
         cat.icon = selectedModalIcon;
-        cat.folderId = selectedFolderId;
+        cat.folderId = nextFolderId;
+
+        if (prevFolderId !== nextFolderId) {
+          recordSystemHistoryEvent('category_moved', {
+            category: cat,
+            folder: nextFolder || prevFolder || null,
+            fromFolder: prevFolder,
+            toFolder: nextFolder
+          });
+        }
         showToast(`Category "${name}" updated`, 'success');
       }
     } else {
@@ -3359,6 +3701,12 @@
         folderId: selectedFolderId
       };
       state.categories.push(newCat);
+      const parentFolder = selectedFolderId ? state.folders.find(f => f && f.id === selectedFolderId) : null;
+      recordSystemHistoryEvent('category_created', {
+        category: newCat,
+        folder: parentFolder,
+        dedupeKey: 'cat-created:' + newCat.id
+      });
       state.entry.categoryId = newCat.id; // Switch quick-add chip to this new category
       if (selectedFolderId) {
         state.entry.folderId = selectedFolderId;
@@ -3379,6 +3727,11 @@
       : `Delete category "${cat.name}"?`;
 
     if (confirm(msg)) {
+      const parentFolder = cat.folderId ? state.folders.find(f => f && f.id === cat.folderId) : null;
+      recordSystemHistoryEvent('category_removed', {
+        category: cat,
+        folder: parentFolder
+      });
       state.categories = state.categories.filter(c => c.id !== cat.id);
       // Detach tasks rather than forcing a fallback
       state.tasks.forEach(t => {
@@ -3567,6 +3920,18 @@
           ensureFolderCollaboration(folder);
         } else if (wasCollab) {
           // UNCHECKED COLLABORATION IN MODAL: KICK EVERYONE OUT!
+          const ejectedMembers = (folder.members || []).filter(m => m && m.role !== 'host');
+          const hostActor = getCurrentUserIdentity(folder);
+          ejectedMembers.forEach(m => {
+            recordSystemHistoryEvent('collaborator_left', {
+              folder,
+              memberName: m.name || m.email || 'Collaborator',
+              memberEmail: m.email || null,
+              memberRole: m.role || 'member',
+              leaveReason: 'kicked',
+              actor: hostActor
+            });
+          });
           folder.members = (folder.members || []).filter(m => m.role === 'host');
           folder.kickedEmails = [];
           if (window.CloudSync && typeof window.CloudSync.unshareCollaborativeProject === 'function') {
@@ -3595,6 +3960,10 @@
       if (isCollab) ensureFolderCollaboration(newFolder);
       unmarkFolderAsDeleted(newFolder.id);
       state.folders.push(newFolder);
+      recordSystemHistoryEvent('folder_created', {
+        folder: newFolder,
+        dedupeKey: 'folder-created:' + newFolder.id
+      });
       state.entry.folderId = newFolder.id; // Set current quick-add folder
       state.activeView = { type: 'folder', id: newFolder.id }; // Switch view to new project
       showToast(`Created project folder "${name}"`, 'success');
@@ -3615,11 +3984,51 @@
       : `Are you sure you want to delete folder "${folder.name}"? ${count} tasks and ${catCount} categories in it will be unassigned.`;
 
     if (confirm(msg)) {
-      markFolderAsDeleted(folder.id);
+      const user = getCurrentUserIdentity(folder);
+      const isLeavingJoined = !!(folder.isJoined && user && user.role !== 'host');
 
-      // ALWAYS delete collaborative project from cloud (even if collab was turned off right before)
-      if (window.CloudSync && typeof window.CloudSync.deleteCollaborativeProject === 'function') {
-        window.CloudSync.deleteCollaborativeProject(folder.id, folder.name);
+      if (isLeavingJoined) {
+        recordSystemHistoryEvent('collaborator_left', {
+          folder,
+          memberName: user.name || user.email || 'Collaborator',
+          memberEmail: user.email || null,
+          memberRole: user.role || 'member',
+          leaveReason: 'left',
+          actor: user
+        });
+        const myCleanEmail = (user.email || '').toLowerCase().trim();
+        if (Array.isArray(folder.members) && myCleanEmail) {
+          folder.members = folder.members.filter(m => (m.email || '').toLowerCase().trim() !== myCleanEmail);
+        }
+        const leaveMsg = {
+          id: 'msg-leave-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
+          isSystem: true,
+          text: `👋 ${user.name || user.email} left the project`,
+          createdAt: Date.now()
+        };
+        if (!Array.isArray(folder.chat)) folder.chat = [];
+        folder.chat.push(leaveMsg);
+        if (window.CloudSync) {
+          if (typeof window.CloudSync.syncCollaborativeProject === 'function') {
+            const fTasks = state.tasks.filter(t => t && t.folderId === folder.id);
+            const fCats = state.categories.filter(c => c && c.folderId === folder.id);
+            window.CloudSync.syncCollaborativeProject(folder, fTasks, fCats);
+          }
+          if (typeof window.CloudSync.stopListeningToCollaborativeProject === 'function') {
+            window.CloudSync.stopListeningToCollaborativeProject(folder.id);
+          }
+        }
+        markFolderAsDeleted(folder.id);
+      } else {
+        recordSystemHistoryEvent('folder_removed', {
+          folder
+        });
+        markFolderAsDeleted(folder.id);
+
+        // Delete collaborative project owned by Host from cloud
+        if (window.CloudSync && typeof window.CloudSync.deleteCollaborativeProject === 'function') {
+          window.CloudSync.deleteCollaborativeProject(folder.id, folder.name);
+        }
       }
 
       state.folders = state.folders.filter(f => f.id !== folder.id);
@@ -4022,6 +4431,18 @@
       state.isChatOpen = false;
 
       // UNCHECKED COLLABORATION: KICK EVERYONE OUT!
+      const ejectedMembers = (folder.members || []).filter(m => m && m.role !== 'host');
+      const hostActor = getCurrentUserIdentity(folder);
+      ejectedMembers.forEach(m => {
+        recordSystemHistoryEvent('collaborator_left', {
+          folder,
+          memberName: m.name || m.email || 'Collaborator',
+          memberEmail: m.email || null,
+          memberRole: m.role || 'member',
+          leaveReason: 'kicked',
+          actor: hostActor
+        });
+      });
       folder.members = (folder.members || []).filter(m => m.role === 'host');
       folder.kickedEmails = [];
 
@@ -4304,6 +4725,13 @@
     const confirmed = window.confirm(`Remove "${email}" from this project's whitelist?\nThey will lose access to the project.`);
     if (!confirmed) return;
 
+    const existingMem = Array.isArray(folder.members)
+      ? folder.members.find(m => (m.email || '').toLowerCase().trim() === email)
+      : null;
+    const existingWl = Array.isArray(folder.whitelist)
+      ? folder.whitelist.find(w => (w.email || '').toLowerCase().trim() === email)
+      : null;
+
     if (Array.isArray(folder.whitelist)) {
       folder.whitelist = folder.whitelist.filter(w => (w.email || '').toLowerCase().trim() !== email);
     }
@@ -4311,6 +4739,16 @@
     if (Array.isArray(folder.members)) {
       folder.members = folder.members.filter(m => (m.email || '').toLowerCase().trim() !== email);
     }
+
+    const actingUser = getCurrentUserIdentity(folder);
+    recordSystemHistoryEvent('collaborator_left', {
+      folder,
+      memberName: (existingMem && existingMem.name) ? existingMem.name : email,
+      memberEmail: email,
+      memberRole: (existingMem && existingMem.role) || (existingWl && existingWl.role) || 'member',
+      leaveReason: 'kicked',
+      actor: actingUser
+    });
 
     if (!Array.isArray(folder.kickedEmails)) folder.kickedEmails = [];
     if (!folder.kickedEmails.includes(email)) {
@@ -4366,6 +4804,14 @@
 
     // Add kicked message in project chat
     const kickedName = mem ? (mem.name || (mem.email ? mem.email.split('@')[0] : 'Member')) : 'Member';
+    recordSystemHistoryEvent('collaborator_left', {
+      folder,
+      memberName: kickedName,
+      memberEmail: memEmail || null,
+      memberRole: mem.role || 'member',
+      leaveReason: 'kicked',
+      actor: getCurrentUserIdentity(folder)
+    });
     folder.chat.push({
       id: 'msg-' + Date.now(),
       isSystem: true,
@@ -4848,6 +5294,16 @@
         };
         folder.members.push(memberObj);
 
+        recordSystemHistoryEvent('collaborator_joined', {
+          folder,
+          memberName: userName,
+          memberEmail: userEmail,
+          memberRole: assignedRole,
+          actor: { name: userName, email: userEmail, role: assignedRole },
+          timestamp: memberObj.joinedAt,
+          dedupeKey: 'collab-join:' + folder.id + ':' + userEmail.toLowerCase().trim() + ':' + memberObj.joinedAt
+        });
+
         // System join announcement
         const joinMsg = {
           id: 'msg-join-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
@@ -5041,6 +5497,17 @@
     // Completely remove the folder, its tasks, and its categories from local state
     const targetFolder = state.folders.find(f => f.id === folderId);
     const folderName = targetFolder ? targetFolder.name : fallbackName;
+    if (targetFolder) {
+      const me = getCurrentUserIdentity(targetFolder);
+      recordSystemHistoryEvent('collaborator_left', {
+        folder: targetFolder,
+        memberName: (me && me.name) || 'Collaborator',
+        memberEmail: (me && me.email) || null,
+        memberRole: (me && me.role) || 'member',
+        leaveReason: 'kicked',
+        actor: null
+      });
+    }
 
     state.folders = state.folders.filter(f => f.id !== folderId);
     state.tasks = state.tasks.filter(t => t && t.folderId !== folderId);
@@ -5170,12 +5637,22 @@
 
       // If user is whitelisted, add them to members automatically if not present
       if (myEmail && !folder.members.some(m => m.email && m.email.toLowerCase().trim() === myEmail)) {
+        const joinedTs = Date.now();
         folder.members.push({
-          id: 'mem-' + Date.now(),
+          id: 'mem-' + joinedTs,
           name: myName,
           email: myEmail,
           role: myRole,
-          joinedAt: Date.now()
+          joinedAt: joinedTs
+        });
+        recordSystemHistoryEvent('collaborator_joined', {
+          folder,
+          memberName: myName,
+          memberEmail: myEmail,
+          memberRole: myRole,
+          actor: { name: myName, email: myEmail, role: myRole },
+          timestamp: joinedTs,
+          dedupeKey: 'collab-join:' + folder.id + ':' + myEmail + ':' + joinedTs
         });
 
         // Chat notification: [name] has joined the [name of project] project
@@ -5203,17 +5680,54 @@
       if (cloudData.folder.name) folder.name = cloudData.folder.name;
       if (cloudData.folder.desc !== undefined) folder.desc = cloudData.folder.desc;
       if (cloudData.folder.icon) folder.icon = cloudData.folder.icon;
-      if (cloudData.folder.members) {
-        const memMap = new Map();
-        (cloudData.folder.members || []).forEach(m => {
-          if (m && m.email) memMap.set(m.email.toLowerCase().trim(), m);
-        });
-        (folder.members || []).forEach(m => {
-          if (m && m.email && !memMap.has(m.email.toLowerCase().trim())) {
-            memMap.set(m.email.toLowerCase().trim(), m);
+      if (Array.isArray(cloudData.folder.members)) {
+        const prevMemberEmails = new Set(
+          (folder.members || [])
+            .filter(m => m && m.email)
+            .map(m => m.email.toLowerCase().trim())
+        );
+        const incomingWhitelistSet = new Set(
+          whitelist
+            .map(w => (typeof w === 'string' ? w : (w && w.email ? w.email : '')).toLowerCase().trim())
+            .filter(Boolean)
+        );
+        const remoteMemMap = new Map();
+        cloudData.folder.members.forEach(m => {
+          if (!m || !m.email) return;
+          const em = m.email.toLowerCase().trim();
+          remoteMemMap.set(em, m);
+          if (m.role !== 'host' && !prevMemberEmails.has(em)) {
+            recordSystemHistoryEvent('collaborator_joined', {
+              folder,
+              memberName: m.name || em,
+              memberEmail: em,
+              memberRole: m.role || 'member',
+              actor: { name: m.name || em, email: em, role: m.role || 'member' },
+              timestamp: m.joinedAt || Date.now(),
+              dedupeKey: 'collab-join:' + folder.id + ':' + em + ':' + (m.joinedAt || '1')
+            });
           }
         });
-        folder.members = Array.from(memMap.values());
+        (folder.members || []).forEach(m => {
+          if (!m || !m.email) return;
+          const em = m.email.toLowerCase().trim();
+          if (!remoteMemMap.has(em)) {
+            if (m.role === 'host' || (em === myEmail && isMemberNow)) {
+              remoteMemMap.set(em, m);
+            } else if (cloudData.folder.members.length > 0) {
+              const wasKicked = kickedEmails.includes(em) || !incomingWhitelistSet.has(em);
+              recordSystemHistoryEvent('collaborator_left', {
+                folder,
+                memberName: m.name || em,
+                memberEmail: em,
+                memberRole: m.role || 'member',
+                leaveReason: wasKicked ? 'kicked' : 'left',
+                actor: null
+              });
+            }
+          }
+        });
+        folder.members = Array.from(remoteMemMap.values());
       }
       if (cloudData.folder.whitelist) folder.whitelist = cloudData.folder.whitelist;
       else if (cloudData.whitelist) folder.whitelist = cloudData.whitelist;
@@ -5295,6 +5809,23 @@
         const localCat = state.categories.find(c => c.id === remoteCat.id);
         if (!localCat) {
           state.categories.push(remoteCat);
+          if (!isNew) {
+            recordSystemHistoryEvent('category_created', {
+              category: remoteCat,
+              folder,
+              dedupeKey: 'cat-created:' + remoteCat.id
+            });
+          }
+        } else if ((localCat.folderId || null) !== (remoteCat.folderId || null)) {
+          const prevF = localCat.folderId ? state.folders.find(f => f && f.id === localCat.folderId) : null;
+          const nextF = remoteCat.folderId ? state.folders.find(f => f && f.id === remoteCat.folderId) : null;
+          localCat.folderId = remoteCat.folderId || null;
+          recordSystemHistoryEvent('category_moved', {
+            category: localCat,
+            folder: nextF || prevF || folder,
+            fromFolder: prevF,
+            toFolder: nextF
+          });
         }
       });
     }
