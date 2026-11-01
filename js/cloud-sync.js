@@ -145,7 +145,7 @@
 
         if (doc.exists) {
           const cloudData = doc.data();
-          if (cloudData && (cloudData.tasks || cloudData.folders || cloudData.categories)) {
+          if (cloudData && (cloudData.tasks || cloudData.folders || cloudData.categories || cloudData.history)) {
             lastSyncedTimestamp = cloudData.updatedAt ? cloudData.updatedAt.toMillis() : Date.now();
             updateUIStatus('synced', 'Synced with Google Cloud');
 
@@ -156,6 +156,8 @@
                   tasks: cloudData.tasks || [],
                   folders: cloudData.folders || [],
                   categories: cloudData.categories || [],
+                  history: Array.isArray(cloudData.history) ? cloudData.history : undefined,
+                  historyClearedAt: cloudData.historyClearedAt || 0,
                   lastSynced: lastSyncedTimestamp
                 }
               })
@@ -254,11 +256,15 @@
       const rawTasks = payload.tasks || [];
       const rawFolders = payload.folders || [];
       const rawCategories = payload.categories || [];
+      const rawHistory = payload.history || [];
+      const rawHistoryClearedAt = payload.historyClearedAt || 0;
 
       const docData = sanitizeForFirestore({
         tasks: rawTasks,
         folders: rawFolders,
         categories: rawCategories,
+        history: rawHistory,
+        historyClearedAt: rawHistoryClearedAt,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
         deviceInfo: (navigator && navigator.userAgent) ? navigator.userAgent : 'web'
       });

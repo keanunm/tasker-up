@@ -22,6 +22,23 @@
       view_important: 'Important',
       view_completed: 'Completed',
       view_unassigned: 'No Folder',
+      view_history: 'History',
+      history_badge: 'Activity Log',
+      history_desc: 'Chronological timeline of tasks added and completed across your projects',
+      history_stat_total: 'Total Activity',
+      history_stat_added: 'Tasks Added',
+      history_stat_completed: 'Tasks Completed',
+      history_all: 'All Activity',
+      history_added: 'Added',
+      history_completed: 'Completed',
+      history_all_folders: 'All Folders & Projects',
+      history_clear: 'Clear History',
+      history_action_added: 'Added',
+      history_action_completed: 'Completed',
+      history_removed_badge: 'Removed',
+      history_empty_title: 'No activity recorded yet',
+      history_empty_desc: 'Tasks you add and complete will appear here in chronological order.',
+      toast_history_cleared: 'Activity history cleared',
       projects_categories: 'Projects & Categories',
       btn_new_category: '+ Category',
       btn_new_folder: '+ Folder',
@@ -110,6 +127,23 @@
       view_important: 'Importante',
       view_completed: 'Completadas',
       view_unassigned: 'Sin carpeta',
+      view_history: 'Historial',
+      history_badge: 'Registro de Actividad',
+      history_desc: 'Cronología de las tareas añadidas y completadas en tus proyectos',
+      history_stat_total: 'Actividad Total',
+      history_stat_added: 'Tareas Añadidas',
+      history_stat_completed: 'Tareas Completadas',
+      history_all: 'Toda la Actividad',
+      history_added: 'Añadidas',
+      history_completed: 'Completadas',
+      history_all_folders: 'Todas las Carpetas y Proyectos',
+      history_clear: 'Borrar Historial',
+      history_action_added: 'Añadida',
+      history_action_completed: 'Completada',
+      history_removed_badge: 'Eliminada',
+      history_empty_title: 'Aún no hay actividad registrada',
+      history_empty_desc: 'Las tareas que añadas y completes aparecerán aquí en orden cronológico.',
+      toast_history_cleared: 'Historial de actividad borrado',
       projects_categories: 'Proyectos y Categorías',
       btn_new_category: '+ Categoría',
       btn_new_folder: '+ Carpeta',
@@ -198,6 +232,23 @@
       view_important: 'Important',
       view_completed: 'Terminées',
       view_unassigned: 'Sans dossier',
+      view_history: 'Historique',
+      history_badge: "Journal d'Activité",
+      history_desc: 'Chronologie des tâches ajoutées et terminées dans vos projets',
+      history_stat_total: 'Activité Totale',
+      history_stat_added: 'Tâches Ajoutées',
+      history_stat_completed: 'Tâches Terminées',
+      history_all: "Toute l'Activité",
+      history_added: 'Ajoutées',
+      history_completed: 'Terminées',
+      history_all_folders: 'Tous les Dossiers & Projets',
+      history_clear: "Effacer l'Historique",
+      history_action_added: 'Ajoutée',
+      history_action_completed: 'Terminée',
+      history_removed_badge: 'Supprimée',
+      history_empty_title: 'Aucune activité enregistrée',
+      history_empty_desc: 'Les tâches ajoutées et terminées apparaîtront ici par ordre chronologique.',
+      toast_history_cleared: "Historique d'activité effacé",
       projects_categories: 'Projets & Catégories',
       btn_new_category: '+ Catégorie',
       btn_new_folder: '+ Dossier',
@@ -286,6 +337,23 @@
       view_important: 'Wichtig',
       view_completed: 'Erledigt',
       view_unassigned: 'Kein Ordner',
+      view_history: 'Verlauf',
+      history_badge: 'Aktivitätsprotokoll',
+      history_desc: 'Chronologischer Verlauf aller hinzugefügten und erledigten Aufgaben',
+      history_stat_total: 'Gesamtaktivität',
+      history_stat_added: 'Hinzugefügt',
+      history_stat_completed: 'Erledigt',
+      history_all: 'Alle Aktivitäten',
+      history_added: 'Hinzugefügt',
+      history_completed: 'Erledigt',
+      history_all_folders: 'Alle Ordner & Projekte',
+      history_clear: 'Verlauf löschen',
+      history_action_added: 'Hinzugefügt',
+      history_action_completed: 'Erledigt',
+      history_removed_badge: 'Gelöscht',
+      history_empty_title: 'Noch keine Aktivität erfasst',
+      history_empty_desc: 'Hinzugefügte und erledigte Aufgaben erscheinen hier in chronologischer Reihenfolge.',
+      toast_history_cleared: 'Aktivitätsverlauf gelöscht',
       projects_categories: 'Projekte & Kategorien',
       btn_new_category: '+ Kategorie',
       btn_new_folder: '+ Ordner',
@@ -374,6 +442,23 @@
       view_important: '重要',
       view_completed: '完了済み',
       view_unassigned: 'フォルダなし',
+      view_history: '履歴',
+      history_badge: 'アクティビティ履歴',
+      history_desc: '追加および完了したタスクの時系列タイムライン',
+      history_stat_total: '総アクティビティ',
+      history_stat_added: '追加したタスク',
+      history_stat_completed: '完了したタスク',
+      history_all: 'すべて',
+      history_added: '追加',
+      history_completed: '完了',
+      history_all_folders: 'すべてのフォルダ・プロジェクト',
+      history_clear: '履歴をクリア',
+      history_action_added: '追加',
+      history_action_completed: '完了',
+      history_removed_badge: '削除済み',
+      history_empty_title: 'アクティビティ履歴はありません',
+      history_empty_desc: 'タスクを追加・完了すると、ここに時系列で記録されます。',
+      toast_history_cleared: '履歴をクリアしました',
       projects_categories: 'プロジェクトとカテゴリ',
       btn_new_category: '+ カテゴリ',
       btn_new_folder: '+ フォルダ',
@@ -462,6 +547,23 @@
       view_important: '重要',
       view_completed: '已完成',
       view_unassigned: '无文件夹',
+      view_history: '历史记录',
+      history_badge: '活动日志',
+      history_desc: '按时间顺序查看所有已添加和已完成的任务记录',
+      history_stat_total: '总活动数',
+      history_stat_added: '已添加任务',
+      history_stat_completed: '已完成任务',
+      history_all: '全部活动',
+      history_added: '已添加',
+      history_completed: '已完成',
+      history_all_folders: '所有文件夹与项目',
+      history_clear: '清空历史',
+      history_action_added: '已添加',
+      history_action_completed: '已完成',
+      history_removed_badge: '已删除',
+      history_empty_title: '暂无活动记录',
+      history_empty_desc: '您添加和完成的任务将按时间顺序显示在这里。',
+      toast_history_cleared: '历史记录已清空',
       projects_categories: '项目与分类',
       btn_new_category: '+ 分类',
       btn_new_folder: '+ 文件夹',
@@ -550,6 +652,23 @@
       view_important: 'Importante',
       view_completed: 'Concluídas',
       view_unassigned: 'Sem Pasta',
+      view_history: 'Histórico',
+      history_badge: 'Registro de Atividades',
+      history_desc: 'Linha do tempo cronológica de tarefas adicionadas e concluídas',
+      history_stat_total: 'Atividade Total',
+      history_stat_added: 'Tarefas Adicionadas',
+      history_stat_completed: 'Tarefas Concluídas',
+      history_all: 'Toda a Atividade',
+      history_added: 'Adicionadas',
+      history_completed: 'Concluídas',
+      history_all_folders: 'Todas as Pastas e Projetos',
+      history_clear: 'Limpar Histórico',
+      history_action_added: 'Adicionada',
+      history_action_completed: 'Concluída',
+      history_removed_badge: 'Removida',
+      history_empty_title: 'Nenhuma atividade registrada ainda',
+      history_empty_desc: 'As tarefas adicionadas e concluídas aparecerão aqui em ordem cronológica.',
+      toast_history_cleared: 'Histórico de atividades limpo',
       projects_categories: 'Projetos e Categorias',
       btn_new_category: '+ Categoria',
       btn_new_folder: '+ Pasta',
@@ -843,6 +962,10 @@
     folders: [],
     categories: [],
     tasks: [],
+    history: [],
+    historyClearedAt: 0,
+    historyFilter: 'all', // 'all' | 'added' | 'completed'
+    historyFolderId: '',
     collapsedFolders: {},
     activeView: { type: 'all', id: null }, // type: 'all' | 'today' | 'important' | 'completed' | 'unassigned' | 'folder' | 'category'
     filterState: 'all', // 'all' | 'active' | 'completed'
@@ -1040,6 +1163,8 @@
           : DEFAULT_FOLDERS.filter(f => !isFolderDeleted(f.id));
         state.categories = Array.isArray(parsed.categories) ? parsed.categories : DEFAULT_CATEGORIES;
         state.tasks = Array.isArray(parsed.tasks) ? parsed.tasks : [];
+        state.historyClearedAt = typeof parsed.historyClearedAt === 'number' ? parsed.historyClearedAt : 0;
+        state.history = Array.isArray(parsed.history) ? parsed.history : [];
 
         // Ensure categories have folderId property assigned
         state.categories.forEach(c => {
@@ -1109,6 +1234,8 @@
     if (state.entry.categoryId && !state.categories.some(c => c.id === state.entry.categoryId)) {
       state.entry.categoryId = '';
     }
+
+    syncHistoryFromTasks();
   }
 
   function saveState(skipCloud = false, immediateCloud = false) {
@@ -1116,7 +1243,9 @@
       const payload = {
         folders: state.folders,
         categories: state.categories,
-        tasks: state.tasks
+        tasks: state.tasks,
+        history: state.history,
+        historyClearedAt: state.historyClearedAt || 0
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
 
@@ -1291,6 +1420,7 @@
     countImportant: document.getElementById('count-important'),
     countCompleted: document.getElementById('count-completed'),
     countUnassigned: document.getElementById('count-unassigned'),
+    countHistory: document.getElementById('count-history'),
 
     // Sidebar buttons
     openNewFolderModalBtn: document.getElementById('openNewFolderModalBtn'),
@@ -1358,10 +1488,24 @@
     viewActiveStateBtn: document.getElementById('viewActiveStateBtn'),
     viewCompletedStateBtn: document.getElementById('viewCompletedStateBtn'),
 
-    // Task List Container
+    // Task List Container & Main Sections
+    quickEntrySection: document.getElementById('quickEntrySection'),
+    taskControlsStrip: document.getElementById('taskControlsStrip'),
+    taskListSection: document.getElementById('taskListSection'),
     taskListContainer: document.getElementById('taskListContainer'),
     emptyState: document.getElementById('emptyState'),
     emptyStateAddBtn: document.getElementById('emptyStateAddBtn'),
+
+    // Activity History View
+    historySection: document.getElementById('historySection'),
+    historyStatTotal: document.getElementById('historyStatTotal'),
+    historyStatAdded: document.getElementById('historyStatAdded'),
+    historyStatCompleted: document.getElementById('historyStatCompleted'),
+    historyFilterTabs: document.getElementById('historyFilterTabs'),
+    historyFolderFilter: document.getElementById('historyFolderFilter'),
+    clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+    historyTimelineContainer: document.getElementById('historyTimelineContainer'),
+    historyEmptyState: document.getElementById('historyEmptyState'),
 
     // Category Modal
     categoryModal: document.getElementById('categoryModal'),
@@ -1506,16 +1650,457 @@
   }
 
   // ==========================================
+  // 7B. ACTIVITY HISTORY ENGINE
+  // ==========================================
+
+  function toEpochMs(val) {
+    if (!val) return 0;
+    if (typeof val === 'number') return val;
+    if (typeof val.toMillis === 'function') return val.toMillis();
+    const num = new Date(val).getTime();
+    return isNaN(num) ? 0 : num;
+  }
+
+  function recordHistoryEvent(action, task, actorOverride = null, timestampOverride = null) {
+    if (!task || !task.id || (action !== 'added' && action !== 'completed')) return;
+    if (!Array.isArray(state.history)) state.history = [];
+
+    const folder = task.folderId ? state.folders.find(f => f && f.id === task.folderId) : null;
+    const cat = task.categoryId ? state.categories.find(c => c && c.id === task.categoryId) : null;
+    const actor = actorOverride || (action === 'completed' ? task.completedBy : task.createdBy) || null;
+    const ts = toEpochMs(timestampOverride) ||
+               (action === 'completed' ? toEpochMs(task.completedAt) : toEpochMs(task.createdAt)) ||
+               Date.now();
+
+    const existing = state.history.find(h => h && h.taskId === task.id && h.action === action);
+    if (existing) {
+      existing.taskTitle = task.title || existing.taskTitle;
+      existing.folderId = task.folderId || null;
+      existing.folderName = folder ? folder.name : existing.folderName;
+      existing.folderIcon = folder ? folder.icon : existing.folderIcon;
+      existing.folderColor = folder ? (isFolderCollaborative(folder) ? COLLAB_PROJECT_COLOR : folder.color) : existing.folderColor;
+      existing.categoryId = task.categoryId || null;
+      existing.categoryName = cat ? cat.name : existing.categoryName;
+      existing.categoryIcon = cat ? cat.icon : existing.categoryIcon;
+      existing.categoryColor = cat ? cat.color : existing.categoryColor;
+      existing.priority = task.priority || existing.priority || 'medium';
+      if (action === 'completed') {
+        existing.timestamp = ts;
+        if (actor) {
+          existing.actorName = actor.name || existing.actorName;
+          existing.actorEmail = actor.email || existing.actorEmail;
+          existing.actorRole = actor.role || existing.actorRole;
+        }
+      }
+      return;
+    }
+
+    const entry = {
+      id: 'hist-' + ts + '-' + Math.random().toString(36).substr(2, 5),
+      action,
+      taskId: task.id,
+      taskTitle: task.title || 'Untitled Task',
+      folderId: task.folderId || null,
+      folderName: folder ? folder.name : null,
+      folderIcon: folder ? (folder.icon || '📁') : null,
+      folderColor: folder ? (isFolderCollaborative(folder) ? COLLAB_PROJECT_COLOR : (folder.color || '#6366f1')) : null,
+      categoryId: task.categoryId || null,
+      categoryName: cat ? cat.name : null,
+      categoryIcon: cat ? (cat.icon || '🏷️') : null,
+      categoryColor: cat ? (cat.color || '#6366f1') : null,
+      priority: task.priority || 'medium',
+      actorName: actor ? (actor.name || null) : null,
+      actorEmail: actor ? (actor.email || null) : null,
+      actorRole: actor ? (actor.role || null) : null,
+      timestamp: ts,
+      recordedAt: Date.now()
+    };
+
+    state.history.unshift(entry);
+  }
+
+  function removeCompletionHistoryForTask(taskId) {
+    if (!taskId || !Array.isArray(state.history)) return;
+    state.history = state.history.filter(h => !(h && h.taskId === taskId && h.action === 'completed'));
+  }
+
+  function updateHistoryTaskMetadata(task) {
+    if (!task || !task.id || !Array.isArray(state.history)) return;
+    const folder = task.folderId ? state.folders.find(f => f && f.id === task.folderId) : null;
+    const cat = task.categoryId ? state.categories.find(c => c && c.id === task.categoryId) : null;
+
+    state.history.forEach(h => {
+      if (h && h.taskId === task.id) {
+        h.taskTitle = task.title || h.taskTitle;
+        h.folderId = task.folderId || null;
+        h.folderName = folder ? folder.name : null;
+        h.folderIcon = folder ? (folder.icon || '📁') : null;
+        h.folderColor = folder ? (isFolderCollaborative(folder) ? COLLAB_PROJECT_COLOR : (folder.color || '#6366f1')) : null;
+        h.categoryId = task.categoryId || null;
+        h.categoryName = cat ? cat.name : null;
+        h.categoryIcon = cat ? (cat.icon || '🏷️') : null;
+        h.categoryColor = cat ? (cat.color || '#6366f1') : null;
+        h.priority = task.priority || h.priority || 'medium';
+      }
+    });
+  }
+
+  function mergeHistoryEntries(incomingHistory) {
+    if (!Array.isArray(incomingHistory)) return;
+    if (!Array.isArray(state.history)) state.history = [];
+    const clearedAt = state.historyClearedAt || 0;
+
+    const map = new Map();
+    state.history.forEach(h => {
+      if (!h || !h.taskId || !h.action) return;
+      const effTime = Math.max(toEpochMs(h.timestamp), toEpochMs(h.recordedAt));
+      if (clearedAt && effTime <= clearedAt) return;
+      map.set(h.taskId + ':' + h.action, h);
+    });
+
+    incomingHistory.forEach(h => {
+      if (!h || !h.taskId || !h.action) return;
+      const effTime = Math.max(toEpochMs(h.timestamp), toEpochMs(h.recordedAt));
+      if (clearedAt && effTime <= clearedAt) return;
+      const key = h.taskId + ':' + h.action;
+      if (!map.has(key)) {
+        map.set(key, h);
+      } else {
+        const cur = map.get(key);
+        if (toEpochMs(h.timestamp) > toEpochMs(cur.timestamp)) {
+          map.set(key, h);
+        }
+      }
+    });
+
+    state.history = Array.from(map.values()).sort((a, b) => toEpochMs(b.timestamp) - toEpochMs(a.timestamp));
+  }
+
+  function syncHistoryFromTasks() {
+    if (!Array.isArray(state.history)) state.history = [];
+    if (!Array.isArray(state.tasks)) return;
+
+    const clearedAt = state.historyClearedAt || 0;
+
+    // Deduplicate existing history entries by taskId + action
+    const seen = new Set();
+    state.history = state.history.filter(h => {
+      if (!h || !h.taskId || !h.action) return false;
+      const key = h.taskId + ':' + h.action;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    state.tasks.forEach(task => {
+      if (!task || !task.id) return;
+      const createdTs = toEpochMs(task.createdAt) || Date.now();
+      if (createdTs > clearedAt && !seen.has(task.id + ':added')) {
+        recordHistoryEvent('added', task, task.createdBy || null, createdTs);
+        seen.add(task.id + ':added');
+      }
+
+      if (task.completed) {
+        const completedTs = toEpochMs(task.completedAt) || createdTs || Date.now();
+        if (completedTs > clearedAt && !seen.has(task.id + ':completed')) {
+          recordHistoryEvent('completed', task, task.completedBy || null, completedTs);
+          seen.add(task.id + ':completed');
+        }
+      }
+    });
+  }
+
+  function clearHistory() {
+    if (!Array.isArray(state.history) || state.history.length === 0) {
+      showToast(t('toast_history_cleared'), 'info');
+      return;
+    }
+    state.history = [];
+    state.historyClearedAt = Date.now();
+    saveState();
+    SoundFX.delete();
+    showToast(t('toast_history_cleared'), 'info');
+    renderAll();
+  }
+
+  function formatHistoryDateHeader(dateKey) {
+    if (!dateKey) return '';
+    const todayStr = getLocalDateString();
+    if (dateKey === todayStr) return t('date_today');
+    const yestStr = getOffsetDateString(-1);
+    if (dateKey === yestStr) return t('date_yesterday');
+
+    const parts = dateKey.split('-');
+    if (parts.length !== 3) return dateKey;
+    const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    const locale = state.language || 'en';
+    try {
+      return d.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    } catch (e) {
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    }
+  }
+
+  function formatHistoryTime(timestamp) {
+    if (!timestamp) return '';
+    const d = new Date(toEpochMs(timestamp));
+    const locale = state.language || 'en';
+    try {
+      return d.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
+    } catch (e) {
+      return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    }
+  }
+
+  function renderHistoryView() {
+    if (!dom.historySection) return;
+    if (!Array.isArray(state.history)) state.history = [];
+
+    // 1. Update summary stats (reflecting overall history)
+    const totalEvents = state.history.length;
+    const addedEvents = state.history.filter(h => h && h.action === 'added').length;
+    const completedEvents = state.history.filter(h => h && h.action === 'completed').length;
+
+    if (dom.historyStatTotal) dom.historyStatTotal.textContent = totalEvents;
+    if (dom.historyStatAdded) dom.historyStatAdded.textContent = addedEvents;
+    if (dom.historyStatCompleted) dom.historyStatCompleted.textContent = completedEvents;
+
+    // 2. Sync filter tab active state
+    if (dom.historyFilterTabs) {
+      dom.historyFilterTabs.querySelectorAll('.view-btn').forEach(btn => {
+        if (btn.dataset.historyFilter === state.historyFilter) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // 3. Populate folder filter select while preserving current selection
+    if (dom.historyFolderFilter) {
+      const currentVal = state.historyFolderId || '';
+      const folderMap = new Map();
+      state.folders.forEach(f => {
+        if (f && f.id) {
+          folderMap.set(f.id, (f.icon || '📁') + ' ' + f.name);
+        }
+      });
+      state.history.forEach(h => {
+        if (h && h.folderId && !folderMap.has(h.folderId) && h.folderName) {
+          folderMap.set(h.folderId, (h.folderIcon || '📁') + ' ' + h.folderName);
+        }
+      });
+
+      dom.historyFolderFilter.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = '';
+      allOpt.textContent = t('history_all_folders');
+      dom.historyFolderFilter.appendChild(allOpt);
+
+      const noFolderOpt = document.createElement('option');
+      noFolderOpt.value = '__unassigned__';
+      noFolderOpt.textContent = '📂 ' + t('no_folder');
+      dom.historyFolderFilter.appendChild(noFolderOpt);
+
+      folderMap.forEach((label, id) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = label;
+        dom.historyFolderFilter.appendChild(opt);
+      });
+
+      if (currentVal && (currentVal === '__unassigned__' || folderMap.has(currentVal))) {
+        dom.historyFolderFilter.value = currentVal;
+      } else {
+        state.historyFolderId = '';
+        dom.historyFolderFilter.value = '';
+      }
+    }
+
+    if (dom.clearHistoryBtn) {
+      dom.clearHistoryBtn.style.display = totalEvents > 0 ? 'inline-flex' : 'none';
+    }
+
+    // 4. Filter entries
+    let items = state.history.slice();
+
+    if (state.historyFilter === 'added') {
+      items = items.filter(h => h && h.action === 'added');
+    } else if (state.historyFilter === 'completed') {
+      items = items.filter(h => h && h.action === 'completed');
+    }
+
+    if (state.historyFolderId === '__unassigned__') {
+      items = items.filter(h => h && !h.folderId);
+    } else if (state.historyFolderId) {
+      items = items.filter(h => h && h.folderId === state.historyFolderId);
+    }
+
+    if (state.searchQuery) {
+      const q = state.searchQuery.toLowerCase();
+      items = items.filter(h => {
+        if (!h) return false;
+        const liveFolder = h.folderId ? state.folders.find(f => f.id === h.folderId) : null;
+        const liveCat = h.categoryId ? state.categories.find(c => c.id === h.categoryId) : null;
+        const fName = (liveFolder ? liveFolder.name : h.folderName) || '';
+        const cName = (liveCat ? liveCat.name : h.categoryName) || '';
+        const aName = h.actorName || '';
+        return (
+          (h.taskTitle && h.taskTitle.toLowerCase().includes(q)) ||
+          fName.toLowerCase().includes(q) ||
+          cName.toLowerCase().includes(q) ||
+          aName.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    // 5. Sort newest first (if exact same millisecond, place 'completed' above 'added')
+    items.sort((a, b) => {
+      const diff = toEpochMs(b.timestamp) - toEpochMs(a.timestamp);
+      if (diff !== 0) return diff;
+      if (a.action !== b.action) return a.action === 'completed' ? -1 : 1;
+      return 0;
+    });
+
+    if (!dom.historyTimelineContainer) return;
+    dom.historyTimelineContainer.innerHTML = '';
+
+    if (items.length === 0) {
+      if (dom.historyEmptyState) dom.historyEmptyState.style.display = 'block';
+      return;
+    }
+    if (dom.historyEmptyState) dom.historyEmptyState.style.display = 'none';
+
+    // 6. Group chronologically by local calendar date
+    const groups = [];
+    const groupMap = new Map();
+    items.forEach(item => {
+      const dateObj = new Date(toEpochMs(item.timestamp) || Date.now());
+      const dateKey = getLocalDateString(dateObj);
+      if (!groupMap.has(dateKey)) {
+        const g = { dateKey, entries: [] };
+        groupMap.set(dateKey, g);
+        groups.push(g);
+      }
+      groupMap.get(dateKey).entries.push(item);
+    });
+
+    groups.forEach(group => {
+      const groupEl = document.createElement('div');
+      groupEl.className = 'history-date-group';
+
+      const headerEl = document.createElement('div');
+      headerEl.className = 'history-date-header';
+      headerEl.innerHTML = `
+        <span class="history-date-pill">📅 ${escapeHtml(formatHistoryDateHeader(group.dateKey))}</span>
+        <span class="history-date-line"></span>
+        <span class="history-date-count">${group.entries.length} ${group.entries.length === 1 ? 'event' : 'events'}</span>
+      `;
+      groupEl.appendChild(headerEl);
+
+      const listEl = document.createElement('div');
+      listEl.className = 'history-group-list';
+
+      group.entries.forEach(entry => {
+        const isCompleted = entry.action === 'completed';
+        const liveTask = state.tasks.find(t => t && t.id === entry.taskId);
+        const liveFolder = entry.folderId ? state.folders.find(f => f && f.id === entry.folderId) : null;
+        const liveCat = entry.categoryId ? state.categories.find(c => c && c.id === entry.categoryId) : null;
+
+        const displayTitle = liveTask ? liveTask.title : (entry.taskTitle || 'Untitled Task');
+        const folderName = liveFolder ? liveFolder.name : entry.folderName;
+        const folderIcon = liveFolder ? (liveFolder.icon || '📁') : (entry.folderIcon || '📁');
+        const folderColor = liveFolder
+          ? (isFolderCollaborative(liveFolder) ? COLLAB_PROJECT_COLOR : (liveFolder.color || '#6366f1'))
+          : (entry.folderColor || '#6366f1');
+
+        const catName = liveCat ? liveCat.name : entry.categoryName;
+        const catIcon = liveCat ? (liveCat.icon || '🏷️') : (entry.categoryIcon || '🏷️');
+        const catColor = liveCat ? (liveCat.color || '#6366f1') : (entry.categoryColor || '#6366f1');
+
+        const priority = liveTask ? liveTask.priority : (entry.priority || 'medium');
+
+        const card = document.createElement('div');
+        card.className = `history-item ${isCompleted ? 'is-completed' : 'is-added'} ${liveTask ? 'is-clickable' : 'is-removed'}`;
+        if (liveTask) {
+          card.title = 'Click to view or edit task details';
+          card.addEventListener('click', () => {
+            openTaskEditModal(liveTask);
+          });
+        }
+
+        const iconSvg = isCompleted
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+          : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+
+        const actionLabel = isCompleted ? t('history_action_completed') : t('history_action_added');
+
+        let metaChipsHtml = '';
+        if (folderName) {
+          metaChipsHtml += `<span class="history-meta-chip" style="border-color: ${folderColor}44; color: ${folderColor};">${escapeHtml(folderIcon)} ${escapeHtml(folderName)}</span>`;
+        }
+        if (catName) {
+          metaChipsHtml += `<span class="history-meta-chip" style="border-color: ${catColor}44;"><span style="width:7px;height:7px;border-radius:50%;background:${catColor};display:inline-block;"></span> ${escapeHtml(catIcon)} ${escapeHtml(catName)}</span>`;
+        }
+        if (priority === 'high') {
+          metaChipsHtml += `<span class="history-meta-chip prio-high">🔥 ${escapeHtml(t('prio_urgent'))}</span>`;
+        }
+
+        // Actor attribution badge (shown for collaborative teammates or named users)
+        const rawActor = entry.actorName || '';
+        const isDefaultPlaceholder = ['host', 'user', 'Host (You)'].includes(rawActor) &&
+          (!entry.actorEmail || entry.actorEmail === 'host@taskerup.io' || entry.actorEmail === 'user@taskerup.io');
+        if (rawActor && (!isDefaultPlaceholder || entry.actorRole === 'member')) {
+          const isMemberRole = entry.actorRole === 'member';
+          metaChipsHtml += `<span class="history-meta-chip actor-chip ${isMemberRole ? 'is-member' : ''}">${isMemberRole ? '🔵' : '👤'} ${escapeHtml(rawActor)}</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="history-icon-badge ${isCompleted ? 'completed' : 'added'}">
+            ${iconSvg}
+          </div>
+          <div class="history-item-body">
+            <div class="history-item-top">
+              <div class="history-title-row">
+                <span class="history-action-pill ${isCompleted ? 'completed' : 'added'}">${escapeHtml(actionLabel)}</span>
+                <span class="history-task-title">${escapeHtml(displayTitle)}</span>
+                ${!liveTask ? `<span class="history-removed-tag">${escapeHtml(t('history_removed_badge'))}</span>` : ''}
+              </div>
+              <span class="history-time-stamp" title="${escapeHtml(formatFullDateTime(entry.timestamp))}">${escapeHtml(formatHistoryTime(entry.timestamp))}</span>
+            </div>
+            ${metaChipsHtml ? `<div class="history-meta-row">${metaChipsHtml}</div>` : ''}
+          </div>
+        `;
+
+        listEl.appendChild(card);
+      });
+
+      groupEl.appendChild(listEl);
+      dom.historyTimelineContainer.appendChild(groupEl);
+    });
+  }
+
+  // ==========================================
   // 8. RENDER & UI SYNC METHODS
   // ==========================================
 
   function renderAll() {
+    const isHistoryView = state.activeView && state.activeView.type === 'history';
+    if (dom.quickEntrySection) dom.quickEntrySection.style.display = isHistoryView ? 'none' : '';
+    if (dom.taskControlsStrip) dom.taskControlsStrip.style.display = isHistoryView ? 'none' : '';
+    if (dom.taskListSection) dom.taskListSection.style.display = isHistoryView ? 'none' : '';
+    if (dom.historySection) dom.historySection.style.display = isHistoryView ? 'flex' : 'none';
+
     try { renderSidebarCounts(); } catch (err) { console.error('renderSidebarCounts error:', err); }
     try { renderFoldersList(); } catch (err) { console.error('renderFoldersList error:', err); }
     try { renderCategoriesList(); } catch (err) { console.error('renderCategoriesList error:', err); }
     try { renderTopHeader(); } catch (err) { console.error('renderTopHeader error:', err); }
     try { renderEntryChips(); } catch (err) { console.error('renderEntryChips error:', err); }
-    try { renderTasks(); } catch (err) { console.error('renderTasks error:', err); }
+    if (isHistoryView) {
+      try { renderHistoryView(); } catch (err) { console.error('renderHistoryView error:', err); }
+    } else {
+      try { renderTasks(); } catch (err) { console.error('renderTasks error:', err); }
+    }
   }
 
   /**
@@ -1535,6 +2120,9 @@
     dom.countCompleted.textContent = completed;
     if (dom.countUnassigned) {
       dom.countUnassigned.textContent = unassignedCount;
+    }
+    if (dom.countHistory) {
+      dom.countHistory.textContent = Array.isArray(state.history) ? state.history.length : 0;
     }
 
     // Header progress arc & ratio
@@ -1809,6 +2397,10 @@
       badge = 'Inbox';
       title = t('view_unassigned');
       desc = 'Tasks not organized into any folder or project';
+    } else if (state.activeView.type === 'history') {
+      badge = t('history_badge');
+      title = t('view_history');
+      desc = t('history_desc');
     } else if (state.activeView.type === 'folder') {
       const folder = state.folders.find(f => f.id === state.activeView.id);
       if (folder) {
@@ -1882,7 +2474,8 @@
       if (dom.projectCollabHeaderActions) {
         dom.projectCollabHeaderActions.style.display = 'none';
       }
-    } else if (state.activeView.type === 'category') {
+    }
+    if (state.activeView.type === 'category') {
       const cat = state.categories.find(c => c.id === state.activeView.id);
       if (cat) {
         const parentFolder = state.folders.find(f => f.id === cat.folderId);
@@ -2451,6 +3044,9 @@
     // Determine Due Date:
     const targetDueDate = parsed.dueDate || state.entry.dueDate || '';
 
+    const targetFolderObj = targetFolderId ? state.folders.find(f => f.id === targetFolderId) : null;
+    const creator = getCurrentUserIdentity(targetFolderObj);
+
     const newTask = {
       id: 'task-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
       title: parsed.title,
@@ -2461,11 +3057,13 @@
       dueDate: targetDueDate,
       completed: false,
       completedAt: null,
+      createdBy: creator ? { name: creator.name, email: creator.email, role: creator.role } : null,
       starred: targetPriority === 'high',
       createdAt: Date.now()
     };
 
     state.tasks.unshift(newTask);
+    recordHistoryEvent('added', newTask, newTask.createdBy, newTask.createdAt);
     saveState();
 
     // Reset entry message input & clear the entry due date so next task doesn't inherit it
@@ -2520,10 +3118,12 @@
         SoundFX.complete();
         showToast(`Completed: "${task.title.substring(0, 24)}..."`, 'success');
       }
+      recordHistoryEvent('completed', task, task.completedBy, task.completedAt);
     } else {
       task.completedAt = null;
       task.completedBy = null;
       task.memberCompleted = false;
+      removeCompletionHistoryForTask(task.id);
       SoundFX.uncomplete();
     }
 
@@ -3070,6 +3670,7 @@
     const task = state.tasks.find(t => t.id === taskId);
     if (!task) return;
 
+    const wasCompleted = !!task.completed;
     task.title = dom.editTaskTitleInput.value.trim();
     task.notes = dom.editTaskNotesInput.value.trim();
     task.folderId = dom.editTaskFolderSelect.value || null;
@@ -3085,9 +3686,29 @@
         } else if (!task.completedAt) {
           task.completedAt = Date.now();
         }
+        if (!wasCompleted || !task.completedBy) {
+          const folder = task.folderId ? state.folders.find(f => f.id === task.folderId) : null;
+          const user = getCurrentUserIdentity(folder);
+          task.completedBy = {
+            email: user ? user.email : 'host@taskerup.io',
+            name: user ? user.name : 'Host (You)',
+            role: user ? user.role : 'host',
+            at: task.completedAt
+          };
+          task.memberCompleted = !!(user && user.role === 'member');
+        }
       } else {
         task.completedAt = null;
+        task.completedBy = null;
+        task.memberCompleted = false;
       }
+    }
+
+    updateHistoryTaskMetadata(task);
+    if (task.completed) {
+      recordHistoryEvent('completed', task, task.completedBy, task.completedAt);
+    } else if (wasCompleted && !task.completed) {
+      removeCompletionHistoryForTask(task.id);
     }
 
     saveState();
@@ -4145,9 +4766,12 @@
         } else {
           existingTask.folderId = folder.id;
           existingTask.completed = !!t.completed;
+          existingTask.completedAt = t.completedAt || existingTask.completedAt;
+          existingTask.completedBy = t.completedBy || existingTask.completedBy;
           existingTask.memberCompleted = !!t.memberCompleted;
         }
       });
+      syncHistoryFromTasks();
 
       // Register or update member in folder
       let memberObj = folder.members.find(m => m.email && m.email.toLowerCase() === userEmail.toLowerCase());
@@ -4589,15 +5213,21 @@
       cloudData.tasks.forEach(remoteTask => {
         const localTask = state.tasks.find(t => t.id === remoteTask.id);
         if (localTask) {
+          const wasCompleted = !!localTask.completed;
           localTask.title = remoteTask.title;
           localTask.completed = !!remoteTask.completed;
           localTask.completedAt = remoteTask.completedAt;
           localTask.completedBy = remoteTask.completedBy;
+          localTask.createdBy = remoteTask.createdBy || localTask.createdBy;
           localTask.memberCompleted = !!remoteTask.memberCompleted;
+          if (wasCompleted && !localTask.completed) {
+            removeCompletionHistoryForTask(localTask.id);
+          }
         } else {
           state.tasks.push(remoteTask);
         }
       });
+      syncHistoryFromTasks();
     }
 
     if (Array.isArray(cloudData.categories)) {
@@ -4729,7 +5359,9 @@
       exportDate: new Date().toISOString(),
       folders: state.folders,
       categories: state.categories,
-      tasks: state.tasks
+      tasks: state.tasks,
+      history: state.history,
+      historyClearedAt: state.historyClearedAt || 0
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -4751,6 +5383,13 @@
           state.folders = parsed.folders;
           state.categories = parsed.categories;
           state.tasks = parsed.tasks;
+          if (typeof parsed.historyClearedAt === 'number') {
+            state.historyClearedAt = parsed.historyClearedAt;
+          }
+          if (Array.isArray(parsed.history)) {
+            state.history = parsed.history;
+          }
+          syncHistoryFromTasks();
           saveState();
           if (dom.settingsModal) dom.settingsModal.classList.remove('open');
           showToast('Workspace imported successfully!', 'success');
@@ -4792,6 +5431,9 @@
 
     // Append sample tasks without wiping existing user tasks
     state.tasks.push(...newSampleTasks);
+    newSampleTasks.forEach(sampleTask => {
+      recordHistoryEvent('added', sampleTask, null, sampleTask.createdAt);
+    });
 
     SoundFX.add();
     saveState();
@@ -5081,6 +5723,29 @@
       dom.taskMessageInput.focus();
     });
 
+    // Activity History View Controls
+    if (dom.historyFilterTabs) {
+      dom.historyFilterTabs.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.historyFilter = btn.dataset.historyFilter || 'all';
+          SoundFX.chipSelect();
+          renderHistoryView();
+        });
+      });
+    }
+    if (dom.historyFolderFilter) {
+      dom.historyFolderFilter.addEventListener('change', (e) => {
+        state.historyFolderId = e.target.value || '';
+        SoundFX.chipSelect();
+        renderHistoryView();
+      });
+    }
+    if (dom.clearHistoryBtn) {
+      dom.clearHistoryBtn.addEventListener('click', () => {
+        clearHistory();
+      });
+    }
+
     // Collaboration & Invite Modal Listeners
     if (dom.toggleCollabBtn) {
       dom.toggleCollabBtn.addEventListener('click', () => {
@@ -5234,7 +5899,9 @@
       e.detail.data = {
         folders: JSON.parse(JSON.stringify(state.folders || [])),
         categories: JSON.parse(JSON.stringify(state.categories || [])),
-        tasks: JSON.parse(JSON.stringify(state.tasks || []))
+        tasks: JSON.parse(JSON.stringify(state.tasks || [])),
+        history: JSON.parse(JSON.stringify(state.history || [])),
+        historyClearedAt: state.historyClearedAt || 0
       };
     });
 
@@ -5265,7 +5932,10 @@
     });
 
     window.addEventListener('tasker:remote-update', (e) => {
-      const { folders, categories, tasks } = e.detail;
+      const { folders, categories, tasks, history, historyClearedAt } = e.detail;
+      if (typeof historyClearedAt === 'number' && historyClearedAt > (state.historyClearedAt || 0)) {
+        state.historyClearedAt = historyClearedAt;
+      }
       if (folders && Array.isArray(folders)) {
         // Filter out any folders the user deleted locally!
         const validRemoteFolders = folders.filter(f => f && !isFolderDeleted(f.id));
@@ -5336,6 +6006,10 @@
         });
         state.tasks = mergedTasks.filter(t => t && !isFolderDeleted(t.folderId));
       }
+      if (Array.isArray(history)) {
+        mergeHistoryEntries(history);
+      }
+      syncHistoryFromTasks();
       saveState(true);
       renderAll();
     });
@@ -5445,6 +6119,8 @@
   window.TaskerApp = {
     getState: () => state,
     addSampleTasks,
+    clearHistory,
+    syncHistoryFromTasks,
     handleSharedProjectIncomingSync,
     checkUrlJoinInvitation,
     generateProjectInviteLink,

@@ -86,6 +86,11 @@
             <span class="nav-label" data-i18n="view_unassigned">No Folder</span>
             <span class="nav-count" id="count-unassigned">0</span>
           </button>
+          <button class="nav-item" data-view="history" id="navHistoryBtn">
+            <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg></span>
+            <span class="nav-label" data-i18n="view_history">History</span>
+            <span class="nav-count" id="count-history">0</span>
+          </button>
         </nav>
       </div>
 
@@ -212,7 +217,7 @@
       </header>
 
       <!-- CONVERSATIONAL QUICK-ENTRY CARD -->
-      <section class="quick-entry-section">
+      <section class="quick-entry-section" id="quickEntrySection">
         <div class="quick-entry-card" id="quickEntryCard">
           <div class="entry-header">
             <div class="entry-prompt-badge">
@@ -309,7 +314,7 @@
       </section>
 
       <!-- ACTIVE FILTER & CONTROL STRIP -->
-      <section class="task-controls-strip">
+      <section class="task-controls-strip" id="taskControlsStrip">
         <div class="active-filters" id="activeFilterTags">
           <!-- Active filter pills appear here -->
         </div>
@@ -335,7 +340,7 @@
       </section>
 
       <!-- TASK LIST VIEW -->
-      <section class="task-list-section">
+      <section class="task-list-section" id="taskListSection">
         <div class="task-list" id="taskListContainer">
           <!-- Rendered dynamically -->
         </div>
@@ -348,6 +353,72 @@
           <h3 class="empty-title" data-i18n="empty_title">No tasks found</h3>
           <p class="empty-desc" data-i18n="empty_desc">Type a message above or switch folders to see your tasks.</p>
           <button class="primary-btn" id="emptyStateAddBtn" data-i18n="btn_write_task">Write a Task</button>
+        </div>
+      </section>
+      <!-- ACTIVITY HISTORY VIEW -->
+      <section class="history-section" id="historySection" style="display: none;">
+        <!-- Summary Stats Strip -->
+        <div class="history-stats-grid" id="historyStatsGrid">
+          <div class="history-stat-card stat-total">
+            <div class="history-stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+            </div>
+            <div class="history-stat-info">
+              <span class="history-stat-value" id="historyStatTotal">0</span>
+              <span class="history-stat-label" data-i18n="history_stat_total">Total Activity</span>
+            </div>
+          </div>
+          <div class="history-stat-card stat-added">
+            <div class="history-stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            </div>
+            <div class="history-stat-info">
+              <span class="history-stat-value" id="historyStatAdded">0</span>
+              <span class="history-stat-label" data-i18n="history_stat_added">Tasks Added</span>
+            </div>
+          </div>
+          <div class="history-stat-card stat-completed">
+            <div class="history-stat-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="history-stat-info">
+              <span class="history-stat-value" id="historyStatCompleted">0</span>
+              <span class="history-stat-label" data-i18n="history_stat_completed">Tasks Completed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Filter & Actions Bar -->
+        <div class="history-controls-bar">
+          <div class="view-mode-toggle history-filter-tabs" id="historyFilterTabs">
+            <button type="button" class="view-btn active" data-history-filter="all" data-i18n="history_all">All Activity</button>
+            <button type="button" class="view-btn" data-history-filter="added" data-i18n="history_added">Added</button>
+            <button type="button" class="view-btn" data-history-filter="completed" data-i18n="history_completed">Completed</button>
+          </div>
+
+          <div class="history-controls-right">
+            <select id="historyFolderFilter" class="custom-select history-folder-select" aria-label="Filter history by folder">
+              <option value="" data-i18n="history_all_folders">All Folders & Projects</option>
+            </select>
+            <button type="button" class="secondary-btn history-clear-btn" id="clearHistoryBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+              <span data-i18n="history_clear">Clear History</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grouped Chronological Timeline -->
+        <div class="history-timeline" id="historyTimelineContainer">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Empty state when no history events match -->
+        <div class="empty-state" id="historyEmptyState" style="display: none;">
+          <div class="empty-icon-wrap">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+          </div>
+          <h3 class="empty-title" data-i18n="history_empty_title">No activity recorded yet</h3>
+          <p class="empty-desc" data-i18n="history_empty_desc">Tasks you add and complete will appear here in chronological order.</p>
         </div>
       </section>
     </main>
