@@ -141,8 +141,17 @@
       toast_file_too_large: 'File exceeds the 10 MB limit:',
       btn_add_ai_project: 'Add AI',
       btn_ai_active: 'AI Active',
-      sec_ai_title: 'AI Assistant & Agent Integrations',
-      sec_ai_desc: 'Connect Gemini, Claude, or Antigravity to execute tasks automatically and chat with you',
+      sec_ai_title: 'AI Assistant',
+      sec_ai_desc: 'Pick an AI, paste 1 key, and click Connect — no coding or terminal setup needed',
+      ai_free_badge: 'Free',
+      ai_paste_gemini_key: '1. Paste your Gemini API Key',
+      ai_paste_claude_key: '1. Paste your Claude API Key',
+      ai_paste_antigravity_key: '1. Paste your Gemini API Key (runs Antigravity in browser)',
+      ai_get_free_key: 'Get Free Key',
+      ai_get_api_key: 'Get API Key',
+      btn_connect_ai: 'Connect',
+      ai_model_option: 'Model (auto-selected)',
+      ai_advanced_mcp_summary: 'Advanced: Connect External Desktop / CLI Agents (Optional)',
       ai_interact_toggle: 'Enable AI Interaction (Auto-do tasks & AI Chat)',
       ai_autocomplete_toggle: 'Mark tasks completed automatically when AI finishes them',
       ai_working: 'AI Working...',
@@ -275,8 +284,17 @@
       toast_file_too_large: 'El archivo supera el límite de 10 MB:',
       btn_add_ai_project: 'Añadir IA',
       btn_ai_active: 'IA Activa',
-      sec_ai_title: 'Asistente IA e Integraciones',
-      sec_ai_desc: 'Conecta Gemini, Claude o Antigravity para ejecutar tareas y chatear contigo',
+      sec_ai_title: 'Asistente IA',
+      sec_ai_desc: 'Elige una IA, pega 1 clave y pulsa Conectar — sin código ni terminal',
+      ai_free_badge: 'Gratis',
+      ai_paste_gemini_key: '1. Pega tu clave API de Gemini',
+      ai_paste_claude_key: '1. Pega tu clave API de Claude',
+      ai_paste_antigravity_key: '1. Pega tu clave API de Gemini (ejecuta Antigravity en el navegador)',
+      ai_get_free_key: 'Obtener clave gratis',
+      ai_get_api_key: 'Obtener clave API',
+      btn_connect_ai: 'Conectar',
+      ai_model_option: 'Modelo (selección automática)',
+      ai_advanced_mcp_summary: 'Avanzado: Conectar agentes externos de escritorio / CLI (Opcional)',
       ai_interact_toggle: 'Activar interacción IA (Hacer tareas y chat)',
       ai_autocomplete_toggle: 'Completar tareas automáticamente al terminar la IA',
       ai_working: 'IA trabajando...',
@@ -409,8 +427,17 @@
       toast_file_too_large: 'Le fichier dépasse la limite de 10 Mo :',
       btn_add_ai_project: 'Ajouter IA',
       btn_ai_active: 'IA Active',
-      sec_ai_title: 'Assistant IA & Intégrations',
-      sec_ai_desc: 'Connectez Gemini, Claude ou Antigravity pour exécuter vos tâches et discuter',
+      sec_ai_title: 'Assistant IA',
+      sec_ai_desc: 'Choisissez une IA, collez 1 clé et cliquez sur Connecter — sans code ni terminal',
+      ai_free_badge: 'Gratuit',
+      ai_paste_gemini_key: '1. Collez votre clé API Gemini',
+      ai_paste_claude_key: '1. Collez votre clé API Claude',
+      ai_paste_antigravity_key: '1. Collez votre clé API Gemini (Antigravity dans le navigateur)',
+      ai_get_free_key: 'Clé gratuite',
+      ai_get_api_key: 'Obtenir une clé',
+      btn_connect_ai: 'Connecter',
+      ai_model_option: 'Modèle (sélection auto)',
+      ai_advanced_mcp_summary: 'Avancé : Connecter des agents bureau / CLI externes (Optionnel)',
       ai_interact_toggle: "Activer l'interaction IA (Tâches auto & chat)",
       ai_autocomplete_toggle: "Marquer les tâches terminées quand l'IA a fini",
       ai_working: 'IA en cours...',
@@ -543,8 +570,17 @@
       toast_file_too_large: 'Datei überschreitet das 10-MB-Limit:',
       btn_add_ai_project: 'KI hinzufügen',
       btn_ai_active: 'KI aktiv',
-      sec_ai_title: 'KI-Assistent & Integrationen',
-      sec_ai_desc: 'Verbinde Gemini, Claude oder Antigravity für automatische Aufgaben und Chat',
+      sec_ai_title: 'KI-Assistent',
+      sec_ai_desc: 'KI wählen, 1 Schlüssel einfügen & Verbinden — ohne Code oder Terminal',
+      ai_free_badge: 'Gratis',
+      ai_paste_gemini_key: '1. Gemini-API-Schlüssel einfügen',
+      ai_paste_claude_key: '1. Claude-API-Schlüssel einfügen',
+      ai_paste_antigravity_key: '1. Gemini-API-Schlüssel einfügen (Antigravity im Browser)',
+      ai_get_free_key: 'Gratis-Schlüssel',
+      ai_get_api_key: 'API-Schlüssel holen',
+      btn_connect_ai: 'Verbinden',
+      ai_model_option: 'Modell (automatisch)',
+      ai_advanced_mcp_summary: 'Erweitert: Externe Desktop-/CLI-Agenten verbinden (Optional)',
       ai_interact_toggle: 'KI-Interaktion aktivieren (Auto-Aufgaben & Chat)',
       ai_autocomplete_toggle: 'Aufgaben automatisch abschließen, wenn die KI fertig ist',
       ai_working: 'KI arbeitet...',
@@ -677,8 +713,17 @@
       toast_file_too_large: 'ファイルが10MBの上限を超えています:',
       btn_add_ai_project: 'AIを追加',
       btn_ai_active: 'AI有効',
-      sec_ai_title: 'AIアシスタント & エージェント連携',
-      sec_ai_desc: 'Gemini・Claude・Antigravityを接続してタスク実行やチャットを利用',
+      sec_ai_title: 'AIアシスタント',
+      sec_ai_desc: 'AIを選び、キーを1つ貼り付けて「接続」するだけ（コマンド不要）',
+      ai_free_badge: '無料',
+      ai_paste_gemini_key: '1. Gemini APIキーを貼り付け',
+      ai_paste_claude_key: '1. Claude APIキーを貼り付け',
+      ai_paste_antigravity_key: '1. Gemini APIキーを貼り付け（ブラウザでAntigravityを実行）',
+      ai_get_free_key: '無料キーを取得',
+      ai_get_api_key: 'APIキーを取得',
+      btn_connect_ai: '接続',
+      ai_model_option: 'モデル（自動選択）',
+      ai_advanced_mcp_summary: '詳細設定：外部デスクトップ / CLIエージェント連携（任意）',
       ai_interact_toggle: 'AI連携を有効にする（タスク自動実行・チャット）',
       ai_autocomplete_toggle: 'AIの完了時にタスクを自動で完了にする',
       ai_working: 'AI処理中...',
@@ -811,8 +856,17 @@
       toast_file_too_large: '文件超过 10 MB 限制：',
       btn_add_ai_project: '添加 AI',
       btn_ai_active: 'AI 已启用',
-      sec_ai_title: 'AI 助手与代理集成',
-      sec_ai_desc: '连接 Gemini、Claude 或 Antigravity 自动执行任务并与你对话',
+      sec_ai_title: 'AI 助手',
+      sec_ai_desc: '选择 AI，粘贴 1 个密钥并点击连接 — 无需代码或终端',
+      ai_free_badge: '免费',
+      ai_paste_gemini_key: '1. 粘贴您的 Gemini API 密钥',
+      ai_paste_claude_key: '1. 粘贴您的 Claude API 密钥',
+      ai_paste_antigravity_key: '1. 粘贴您的 Gemini API 密钥（在浏览器中运行 Antigravity）',
+      ai_get_free_key: '获取免费密钥',
+      ai_get_api_key: '获取 API 密钥',
+      btn_connect_ai: '连接',
+      ai_model_option: '模型（自动选择）',
+      ai_advanced_mcp_summary: '高级：连接外部桌面 / CLI 代理（可选）',
       ai_interact_toggle: '启用 AI 交互（自动执行任务与 AI 聊天）',
       ai_autocomplete_toggle: 'AI 完成后自动将任务标记为已完成',
       ai_working: 'AI 处理中...',
@@ -945,8 +999,17 @@
       toast_file_too_large: 'Arquivo excede o limite de 10 MB:',
       btn_add_ai_project: 'Adicionar IA',
       btn_ai_active: 'IA Ativa',
-      sec_ai_title: 'Assistente de IA e Integrações',
-      sec_ai_desc: 'Conecte Gemini, Claude ou Antigravity para executar tarefas e conversar',
+      sec_ai_title: 'Assistente de IA',
+      sec_ai_desc: 'Escolha uma IA, cole 1 chave e clique em Conectar — sem código nem terminal',
+      ai_free_badge: 'Grátis',
+      ai_paste_gemini_key: '1. Cole sua chave de API do Gemini',
+      ai_paste_claude_key: '1. Cole sua chave de API do Claude',
+      ai_paste_antigravity_key: '1. Cole sua chave de API do Gemini (Antigravity no navegador)',
+      ai_get_free_key: 'Obter chave grátis',
+      ai_get_api_key: 'Obter chave de API',
+      btn_connect_ai: 'Conectar',
+      ai_model_option: 'Modelo (automático)',
+      ai_advanced_mcp_summary: 'Avançado: Conectar agentes externos desktop / CLI (Opcional)',
       ai_interact_toggle: 'Ativar interação com IA (Tarefas e Chat)',
       ai_autocomplete_toggle: 'Concluir tarefas automaticamente quando a IA terminar',
       ai_working: 'IA trabalhando...',
@@ -1804,6 +1867,8 @@
     settingsAiInteractToggle: document.getElementById('settingsAiInteractToggle'),
     settingsAiStatusLabel: document.getElementById('settingsAiStatusLabel'),
     settingsAiAutoCompleteToggle: document.getElementById('settingsAiAutoCompleteToggle'),
+    aiConnectionStatusPill: document.getElementById('aiConnectionStatusPill'),
+    aiProviderPills: document.getElementById('aiProviderPills'),
     settingsAiProviderSelect: document.getElementById('settingsAiProviderSelect'),
     aiPanelGemini: document.getElementById('aiPanelGemini'),
     aiPanelClaude: document.getElementById('aiPanelClaude'),
@@ -1814,10 +1879,14 @@
     settingsClaudeKeyInput: document.getElementById('settingsClaudeKeyInput'),
     settingsClaudeModelInput: document.getElementById('settingsClaudeModelInput'),
     testClaudeKeyBtn: document.getElementById('testClaudeKeyBtn'),
+    settingsAntigravityKeyInput: document.getElementById('settingsAntigravityKeyInput'),
+    connectAntigravityBrowserBtn: document.getElementById('connectAntigravityBrowserBtn'),
+    antigravityBridgeDetails: document.getElementById('antigravityBridgeDetails'),
     settingsAntigravityUrlInput: document.getElementById('settingsAntigravityUrlInput'),
     settingsAntigravityTokenInput: document.getElementById('settingsAntigravityTokenInput'),
     testAntigravityBtn: document.getElementById('testAntigravityBtn'),
     settingsAiTestResult: document.getElementById('settingsAiTestResult'),
+    mcpAdvancedDetails: document.getElementById('mcpAdvancedDetails'),
     generateMcpKeyBtn: document.getElementById('generateMcpKeyBtn'),
     revokeMcpKeyBtn: document.getElementById('revokeMcpKeyBtn'),
     mcpKeyDisplayRow: document.getElementById('mcpKeyDisplayRow'),
@@ -2826,7 +2895,10 @@
 
     if (!forceRun && !cfg.interactiveEnabled) return;
     if (!window.TaskerAI.isProviderReady(provider)) {
-      if (forceRun || (folder && folder.aiEnabled)) {
+      if (forceRun) {
+        showToast(`Paste your ${aiName} API key to get started!`, 'warning');
+        openAiSettingsPrompt(provider);
+      } else if (folder && folder.aiEnabled) {
         showToast(`Configure your ${aiName} API key in Settings → AI Assistant to run AI.`, 'warning');
       }
       return;
@@ -3151,24 +3223,72 @@
     dom.mcpConfigPreview.textContent = window.TaskerAI.getMcpConfigSnippet(activeMcpClient);
   }
 
+  function openAiSettingsPrompt(provider = null) {
+    if (!dom.settingsModal) return;
+    if (provider && window.TaskerAI) {
+      window.TaskerAI.saveConfig({ provider });
+    }
+    syncAiSettingsUI();
+    dom.settingsModal.classList.add('open');
+    const secEl = document.getElementById('settingsAiSection');
+    if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+      const activeP = provider || (window.TaskerAI ? window.TaskerAI.getConfig().provider : 'gemini');
+      const targetInput = activeP === 'claude'
+        ? dom.settingsClaudeKeyInput
+        : activeP === 'antigravity'
+          ? dom.settingsAntigravityKeyInput
+          : dom.settingsGeminiKeyInput;
+      if (targetInput) targetInput.focus();
+    }, 120);
+  }
+
   function syncAiSettingsUI() {
     if (!window.TaskerAI) return;
     const cfg = window.TaskerAI.getConfig();
     const sec = window.TaskerAI.getSecrets();
+    const p = cfg.provider || 'gemini';
+
     if (dom.settingsAiInteractToggle) dom.settingsAiInteractToggle.checked = !!cfg.interactiveEnabled;
     if (dom.settingsAiAutoCompleteToggle) dom.settingsAiAutoCompleteToggle.checked = cfg.autoCompleteTasks !== false;
-    if (dom.settingsAiProviderSelect) dom.settingsAiProviderSelect.value = cfg.provider || 'gemini';
-    if (dom.settingsGeminiKeyInput) dom.settingsGeminiKeyInput.value = sec.geminiKey || '';
+    if (dom.settingsAiProviderSelect) dom.settingsAiProviderSelect.value = p;
+    if (dom.settingsGeminiKeyInput && dom.settingsGeminiKeyInput.value !== (sec.geminiKey || '')) {
+      dom.settingsGeminiKeyInput.value = sec.geminiKey || '';
+    }
+    if (dom.settingsAntigravityKeyInput && dom.settingsAntigravityKeyInput.value !== (sec.geminiKey || '')) {
+      dom.settingsAntigravityKeyInput.value = sec.geminiKey || '';
+    }
     if (dom.settingsGeminiModelInput) dom.settingsGeminiModelInput.value = cfg.geminiModel || 'gemini-2.5-flash';
-    if (dom.settingsClaudeKeyInput) dom.settingsClaudeKeyInput.value = sec.claudeKey || '';
+    if (dom.settingsClaudeKeyInput && dom.settingsClaudeKeyInput.value !== (sec.claudeKey || '')) {
+      dom.settingsClaudeKeyInput.value = sec.claudeKey || '';
+    }
     if (dom.settingsClaudeModelInput) dom.settingsClaudeModelInput.value = cfg.claudeModel || 'claude-sonnet-5-6';
     if (dom.settingsAntigravityUrlInput) dom.settingsAntigravityUrlInput.value = cfg.antigravityUrl || 'http://127.0.0.1:8765';
     if (dom.settingsAntigravityTokenInput) dom.settingsAntigravityTokenInput.value = sec.antigravityToken || '';
 
-    const p = cfg.provider || 'gemini';
+    if (dom.aiProviderPills) {
+      dom.aiProviderPills.querySelectorAll('[data-ai-provider]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.aiProvider === p);
+      });
+    }
+
     if (dom.aiPanelGemini) dom.aiPanelGemini.style.display = p === 'gemini' ? 'flex' : 'none';
     if (dom.aiPanelClaude) dom.aiPanelClaude.style.display = p === 'claude' ? 'flex' : 'none';
     if (dom.aiPanelAntigravity) dom.aiPanelAntigravity.style.display = p === 'antigravity' ? 'flex' : 'none';
+
+    if (dom.aiConnectionStatusPill) {
+      const ready = window.TaskerAI.isProviderReady(p);
+      if (ready && cfg.interactiveEnabled) {
+        dom.aiConnectionStatusPill.className = 'ai-status-pill is-connected';
+        dom.aiConnectionStatusPill.textContent = `● Connected · ${window.TaskerAI.getProviderDisplayName(p)}`;
+      } else if (ready && !cfg.interactiveEnabled) {
+        dom.aiConnectionStatusPill.className = 'ai-status-pill is-paused';
+        dom.aiConnectionStatusPill.textContent = '⏸ Paused';
+      } else {
+        dom.aiConnectionStatusPill.className = 'ai-status-pill is-disconnected';
+        dom.aiConnectionStatusPill.textContent = 'Not connected';
+      }
+    }
 
     const hasMcp = !!(cfg.mcpKeyHash && sec.mcpApiKey);
     if (dom.mcpKeyDisplayRow) dom.mcpKeyDisplayRow.style.display = hasMcp ? 'flex' : 'none';
@@ -7768,6 +7888,23 @@
         window.TaskerAI.saveConfig({ autoCompleteTasks: !!e.target.checked });
       });
     }
+    if (dom.aiProviderPills && window.TaskerAI) {
+      dom.aiProviderPills.querySelectorAll('[data-ai-provider]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextProvider = btn.dataset.aiProvider;
+          const patch = { provider: nextProvider };
+          if (nextProvider === 'antigravity') {
+            const curCfg = window.TaskerAI.getConfig();
+            if (curCfg.antigravityMode !== 'bridge') patch.antigravityMode = 'browser';
+          }
+          window.TaskerAI.saveConfig(patch);
+          if (dom.settingsAiProviderSelect) dom.settingsAiProviderSelect.value = nextProvider;
+          if (dom.settingsAiTestResult) dom.settingsAiTestResult.style.display = 'none';
+          syncAiSettingsUI();
+          renderAll();
+        });
+      });
+    }
     if (dom.settingsAiProviderSelect && window.TaskerAI) {
       dom.settingsAiProviderSelect.addEventListener('change', (e) => {
         window.TaskerAI.saveConfig({ provider: e.target.value });
@@ -7789,20 +7926,46 @@
       dom.settingsAiTestResult.textContent = text;
     };
 
+    const syncSharedGeminiKey = (val) => {
+      window.TaskerAI.saveSecrets({ geminiKey: val });
+      if (dom.settingsGeminiKeyInput && dom.settingsGeminiKeyInput.value !== val) {
+        dom.settingsGeminiKeyInput.value = val;
+      }
+      if (dom.settingsAntigravityKeyInput && dom.settingsAntigravityKeyInput.value !== val) {
+        dom.settingsAntigravityKeyInput.value = val;
+      }
+    };
+
     if (dom.settingsGeminiKeyInput && window.TaskerAI) {
-      dom.settingsGeminiKeyInput.addEventListener('input', (e) => window.TaskerAI.saveSecrets({ geminiKey: e.target.value.trim() }));
+      dom.settingsGeminiKeyInput.addEventListener('input', (e) => syncSharedGeminiKey(e.target.value.trim()));
+    }
+    if (dom.settingsAntigravityKeyInput && window.TaskerAI) {
+      dom.settingsAntigravityKeyInput.addEventListener('input', (e) => syncSharedGeminiKey(e.target.value.trim()));
     }
     if (dom.settingsGeminiModelInput && window.TaskerAI) {
       dom.settingsGeminiModelInput.addEventListener('change', (e) => window.TaskerAI.saveConfig({ geminiModel: e.target.value }));
     }
     if (dom.testGeminiKeyBtn && window.TaskerAI) {
       dom.testGeminiKeyBtn.addEventListener('click', async () => {
-        window.TaskerAI.saveSecrets({ geminiKey: (dom.settingsGeminiKeyInput.value || '').trim() });
+        const key = (dom.settingsGeminiKeyInput.value || '').trim();
+        if (!key) {
+          showAiTestResult(false, "Paste your API key first — click 'Get Free Key ↗' above to grab one in seconds.");
+          if (dom.settingsGeminiKeyInput) dom.settingsGeminiKeyInput.focus();
+          return;
+        }
+        syncSharedGeminiKey(key);
         window.TaskerAI.saveConfig({ provider: 'gemini', geminiModel: dom.settingsGeminiModelInput.value });
-        showAiTestResult(true, 'Testing Gemini connection...');
+        showAiTestResult(true, 'Connecting to Gemini...');
         const res = await window.TaskerAI.testConnection('gemini');
-        showAiTestResult(res.ok, res.ok ? `✅ Connected to ${res.model}!` : `❌ ${res.error}`);
+        if (res.ok) {
+          window.TaskerAI.saveConfig({ interactiveEnabled: true });
+          showAiTestResult(true, `✅ Connected & Active (${res.model}) — AI is ready to do tasks and chat!`);
+          showToast('🤖 AI Connected & Enabled!', 'success');
+        } else {
+          showAiTestResult(false, `❌ ${res.error}`);
+        }
         syncAiSettingsUI();
+        renderAll();
       });
     }
 
@@ -7814,12 +7977,49 @@
     }
     if (dom.testClaudeKeyBtn && window.TaskerAI) {
       dom.testClaudeKeyBtn.addEventListener('click', async () => {
-        window.TaskerAI.saveSecrets({ claudeKey: (dom.settingsClaudeKeyInput.value || '').trim() });
+        const key = (dom.settingsClaudeKeyInput.value || '').trim();
+        if (!key) {
+          showAiTestResult(false, "Paste your API key first — click 'Get API Key ↗' above to grab one in seconds.");
+          if (dom.settingsClaudeKeyInput) dom.settingsClaudeKeyInput.focus();
+          return;
+        }
+        window.TaskerAI.saveSecrets({ claudeKey: key });
         window.TaskerAI.saveConfig({ provider: 'claude', claudeModel: dom.settingsClaudeModelInput.value });
-        showAiTestResult(true, 'Testing Claude connection...');
+        showAiTestResult(true, 'Connecting to Claude...');
         const res = await window.TaskerAI.testConnection('claude');
-        showAiTestResult(res.ok, res.ok ? `✅ Connected to ${res.model}!` : `❌ ${res.error}`);
+        if (res.ok) {
+          window.TaskerAI.saveConfig({ interactiveEnabled: true });
+          showAiTestResult(true, `✅ Connected & Active (${res.model}) — AI is ready to do tasks and chat!`);
+          showToast('🤖 AI Connected & Enabled!', 'success');
+        } else {
+          showAiTestResult(false, `❌ ${res.error}`);
+        }
         syncAiSettingsUI();
+        renderAll();
+      });
+    }
+
+    if (dom.connectAntigravityBrowserBtn && window.TaskerAI) {
+      dom.connectAntigravityBrowserBtn.addEventListener('click', async () => {
+        const key = (dom.settingsAntigravityKeyInput.value || '').trim();
+        if (!key) {
+          showAiTestResult(false, "Paste your API key first — click 'Get Free Key ↗' above to grab one in seconds.");
+          if (dom.settingsAntigravityKeyInput) dom.settingsAntigravityKeyInput.focus();
+          return;
+        }
+        syncSharedGeminiKey(key);
+        window.TaskerAI.saveConfig({ provider: 'antigravity', antigravityMode: 'browser' });
+        showAiTestResult(true, 'Connecting to Antigravity...');
+        const res = await window.TaskerAI.testConnection('antigravity', 'browser');
+        if (res.ok) {
+          window.TaskerAI.saveConfig({ interactiveEnabled: true });
+          showAiTestResult(true, `✅ Connected & Active (${res.model}) — AI is ready to do tasks and chat!`);
+          showToast('🤖 AI Connected & Enabled!', 'success');
+        } else {
+          showAiTestResult(false, `❌ ${res.error}`);
+        }
+        syncAiSettingsUI();
+        renderAll();
       });
     }
 
@@ -7834,8 +8034,16 @@
         window.TaskerAI.saveConfig({ provider: 'antigravity', antigravityUrl: (dom.settingsAntigravityUrlInput.value || '').trim() });
         window.TaskerAI.saveSecrets({ antigravityToken: (dom.settingsAntigravityTokenInput.value || '').trim() });
         showAiTestResult(true, 'Testing Antigravity local bridge...');
-        const res = await window.TaskerAI.testConnection('antigravity');
-        showAiTestResult(res.ok, res.ok ? `✅ Bridge online (${res.model})` : `❌ ${res.error}`);
+        const res = await window.TaskerAI.testConnection('antigravity', 'bridge');
+        if (res.ok) {
+          window.TaskerAI.saveConfig({ provider: 'antigravity', antigravityMode: 'bridge', interactiveEnabled: true });
+          showAiTestResult(true, `✅ Bridge online (${res.model})`);
+          showToast('🤖 AI Connected & Enabled!', 'success');
+        } else {
+          showAiTestResult(false, `❌ ${res.error}`);
+        }
+        syncAiSettingsUI();
+        renderAll();
       });
     }
 

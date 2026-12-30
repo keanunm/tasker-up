@@ -14,6 +14,7 @@
     interactiveEnabled: false,
     autoCompleteTasks: true,
     provider: 'gemini', // 'gemini' | 'claude' | 'antigravity'
+    antigravityMode: 'browser', // 'browser' (direct via Gemini key, zero Python) | 'bridge' (local 127.0.0.1:8765 SDK)
     geminiModel: 'gemini-2.5-flash',
     claudeModel: 'claude-sonnet-5-6',
     antigravityUrl: 'http://127.0.0.1:8765',
@@ -80,7 +81,10 @@
     const p = providerOverride || cfg.provider || 'gemini';
     if (p === 'gemini') return !!(sec.geminiKey && sec.geminiKey.trim());
     if (p === 'claude') return !!(sec.claudeKey && sec.claudeKey.trim());
-    if (p === 'antigravity') return !!(cfg.antigravityUrl && cfg.antigravityUrl.trim());
+    if (p === 'antigravity') {
+      if (cfg.antigravityMode === 'bridge') return !!(cfg.antigravityUrl && cfg.antigravityUrl.trim());
+      return !!(sec.geminiKey && sec.geminiKey.trim());
+    }
     return false;
   }
 
@@ -152,7 +156,7 @@
     };
     const obj = { mcpServers: { 'tasker-up': entry } };
     if (clientName === 'antigravity') {
-      return '// mcp_config.json (Antigravity)\n' + JSON.stringify(obj, null, 2);
+      return '// ~/.gemini/config/mcp_config.json (Antigravity)\n' + JSON.stringify(obj, null, 2);
     }
     if (clientName === 'gemini') {
       return '// ~/.gemini/settings.json (Gemini CLI)\n' + JSON.stringify(obj, null, 2);
@@ -406,6 +410,19 @@
   async function callAntigravity({ systemPrompt, messages, attachments }) {
     const cfg = getConfig();
     const sec = getSecrets();
+    if (cfg.antigravityMode !== 'bridge') {
+      const apiKey = (sec.geminiKey || '').trim();
+      if (!apiKey) {
+        throw new Error('Paste your free Gemini API key in Settings to connect Antigravity!');
+      }
+      const agPrompt = 'You are Google Antigravity, a powerful agentic AI assistant designed by Google DeepMind. Deliver crisp, high-craft, directly usable results.\n\n' + (systemPrompt || '');
+      const res = await callGemini({ systemPrompt: agPrompt, messages, attachments });
+      return {
+        text: res.text,
+        model: 'antigravity (' + res.model + ')'
+      };
+    }
+
     const baseUrl = (cfg.antigravityUrl || 'http://127.0.0.1:8765').replace(/\/+$/, '');
     const headers = { 'Content-Type': 'application/json' };
     if (sec.antigravityToken && sec.antigravityToken.trim()) {
@@ -454,21 +471,30 @@
   // ==========================================
   // PUBLIC HIGH-LEVEL AI OPERATIONS
   // ==========================================
-  async function testConnection(providerOverride = null) {
+  async function testConnection(providerOverride = null, modeOverride = null) {
     const cfg = getConfig();
     const p = providerOverride || cfg.provider || 'gemini';
     try {
       if (p === 'antigravity') {
-        const sec = getSecrets();
-        const baseUrl = (cfg.antigravityUrl || 'http://127.0.0.1:8765').replace(/\/+$/, '');
-        const headers = {};
-        if (sec.antigravityToken && sec.antigravityToken.trim()) {
-          headers['Authorization'] = 'Bearer ' + sec.antigravityToken.trim();
+        const mode = modeOverride || cfg.antigravityMode || 'browser';
+        if (mode === 'bridge') {
+          const sec = getSecrets();
+          const baseUrl = (cfg.antigravityUrl || 'http://127.0.0.1:8765').replace(/\/+$/, '');
+          const headers = {};
+          if (sec.antigravityToken && sec.antigravityToken.trim()) {
+            headers['Authorization'] = 'Bearer ' + sec.antigravityToken.trim();
+          }
+          const resp = await fetch(`${baseUrl}/api/health`, { method: 'GET', headers });
+          if (!resp.ok) throw new Error(`Health check returned ${resp.status}`);
+          const data = await resp.json().catch(() => ({}));
+          return { ok: true, provider: p, model: data.model || 'antigravity-sdk', reply: data.status || 'Connected' };
         }
-        const resp = await fetch(`${baseUrl}/api/health`, { method: 'GET', headers });
-        if (!resp.ok) throw new Error(`Health check returned ${resp.status}`);
-        const data = await resp.json().catch(() => ({}));
-        return { ok: true, provider: p, model: data.model || 'antigravity-sdk', reply: data.status || 'Connected' };
+        const res = await callAntigravity({
+          systemPrompt: 'You are a connectivity test. Reply briefly.',
+          messages: [{ role: 'user', text: 'Reply with: Connected' }],
+          attachments: []
+        });
+        return { ok: true, provider: p, model: res.model, reply: res.text || 'Connected' };
       }
 
       const res = await callLLM({

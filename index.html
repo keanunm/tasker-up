@@ -16,7 +16,7 @@
   <link rel="alternate icon" href="favicon.svg">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=4.0">
+  <link rel="stylesheet" href="css/style.css?v=4.1">
 </head>
 <body class="theme-dark">
   <!-- Subtle ambient background glow -->
@@ -758,20 +758,131 @@
           </div>
         </div>
 
-        <!-- 2B. AI Assistant & Agent Integrations (Gemini, Claude & Antigravity) -->
+        <!-- 2B. AI Assistant (1-Click Setup for Gemini, Claude & Antigravity) -->
         <div class="settings-section" id="settingsAiSection">
           <div class="settings-section-header">
             <span class="settings-section-icon settings-ai-svg-badge">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
             </span>
             <div class="settings-section-meta">
-              <h3 class="settings-section-title" data-i18n="sec_ai_title">AI Assistant &amp; Agent Integrations</h3>
-              <p class="settings-section-desc" data-i18n="sec_ai_desc">Connect Gemini, Claude, or Antigravity to execute tasks automatically and chat with you</p>
+              <div class="settings-ai-title-row">
+                <h3 class="settings-section-title" data-i18n="sec_ai_title">AI Assistant</h3>
+                <span class="ai-status-pill is-disconnected" id="aiConnectionStatusPill">Not connected</span>
+              </div>
+              <p class="settings-section-desc" data-i18n="sec_ai_desc">Pick an AI, paste 1 key, and click Connect — no coding or terminal setup needed</p>
             </div>
           </div>
 
           <div class="settings-ai-body">
-            <!-- Master Toggle -->
+            <!-- Visual 3-Pill Provider Selector -->
+            <div class="ai-provider-pills" id="aiProviderPills" role="tablist" aria-label="AI Provider">
+              <button type="button" class="ai-provider-pill-btn active" data-ai-provider="gemini">
+                <span>✨ Gemini</span>
+                <span class="ai-free-tag" data-i18n="ai_free_badge">Free</span>
+              </button>
+              <button type="button" class="ai-provider-pill-btn" data-ai-provider="claude">
+                <span>🧠 Claude</span>
+              </button>
+              <button type="button" class="ai-provider-pill-btn" data-ai-provider="antigravity">
+                <span>🚀 Antigravity</span>
+              </button>
+            </div>
+
+            <!-- Hidden synced select for compatibility -->
+            <select id="settingsAiProviderSelect" class="custom-select settings-select" style="display: none;" aria-hidden="true">
+              <option value="gemini">Google Gemini (API Key)</option>
+              <option value="claude">Anthropic Claude (API Key)</option>
+              <option value="antigravity">Google Antigravity (Browser Direct / Local Bridge)</option>
+            </select>
+
+            <!-- Gemini Panel -->
+            <div class="ai-provider-panel" id="aiPanelGemini">
+              <div class="form-group">
+                <div class="ai-label-with-link">
+                  <label for="settingsGeminiKeyInput" data-i18n="ai_paste_gemini_key">1. Paste your Gemini API Key</label>
+                  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ai-get-key-link"><span data-i18n="ai_get_free_key">Get Free Key</span> ↗</a>
+                </div>
+                <div class="ai-key-input-row">
+                  <input type="password" id="settingsGeminiKeyInput" class="custom-input" placeholder="AIza..." autocomplete="off">
+                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsGeminiKeyInput" title="Show/Hide Key">👁</button>
+                  <button type="button" class="primary-btn ai-test-btn" id="testGeminiKeyBtn" data-i18n="btn_connect_ai">Connect</button>
+                </div>
+              </div>
+              <details class="ai-sub-details">
+                <summary data-i18n="ai_model_option">Model (auto-selected)</summary>
+                <div class="form-group" style="margin-top: 8px;">
+                  <select id="settingsGeminiModelInput" class="custom-select">
+                    <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                    <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                    <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                  </select>
+                </div>
+              </details>
+            </div>
+
+            <!-- Claude Panel -->
+            <div class="ai-provider-panel" id="aiPanelClaude" style="display: none;">
+              <div class="form-group">
+                <div class="ai-label-with-link">
+                  <label for="settingsClaudeKeyInput" data-i18n="ai_paste_claude_key">1. Paste your Claude API Key</label>
+                  <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer" class="ai-get-key-link"><span data-i18n="ai_get_api_key">Get API Key</span> ↗</a>
+                </div>
+                <div class="ai-key-input-row">
+                  <input type="password" id="settingsClaudeKeyInput" class="custom-input" placeholder="sk-ant-..." autocomplete="off">
+                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsClaudeKeyInput" title="Show/Hide Key">👁</button>
+                  <button type="button" class="primary-btn ai-test-btn" id="testClaudeKeyBtn" data-i18n="btn_connect_ai">Connect</button>
+                </div>
+              </div>
+              <details class="ai-sub-details">
+                <summary data-i18n="ai_model_option">Model (auto-selected)</summary>
+                <div class="form-group" style="margin-top: 8px;">
+                  <select id="settingsClaudeModelInput" class="custom-select">
+                    <option value="claude-sonnet-5-6">claude-sonnet-5-6</option>
+                    <option value="claude-haiku-5-5">claude-haiku-5-5</option>
+                    <option value="claude-opus-5-6">claude-opus-5-6</option>
+                  </select>
+                </div>
+              </details>
+            </div>
+
+            <!-- Antigravity Panel -->
+            <div class="ai-provider-panel" id="aiPanelAntigravity" style="display: none;">
+              <div class="form-group">
+                <div class="ai-label-with-link">
+                  <label for="settingsAntigravityKeyInput" data-i18n="ai_paste_antigravity_key">1. Paste your Gemini API Key (runs Antigravity in browser)</label>
+                  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ai-get-key-link"><span data-i18n="ai_get_free_key">Get Free Key</span> ↗</a>
+                </div>
+                <div class="ai-key-input-row">
+                  <input type="password" id="settingsAntigravityKeyInput" class="custom-input" placeholder="AIza..." autocomplete="off">
+                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsAntigravityKeyInput" title="Show/Hide Key">👁</button>
+                  <button type="button" class="primary-btn ai-test-btn" id="connectAntigravityBrowserBtn" data-i18n="btn_connect_ai">Connect</button>
+                </div>
+              </div>
+              <details class="ai-sub-details" id="antigravityBridgeDetails">
+                <summary>Optional: Local Python SDK Bridge (127.0.0.1:8765)</summary>
+                <div class="ai-bridge-fields">
+                  <div class="form-group">
+                    <label for="settingsAntigravityUrlInput">Local Bridge URL</label>
+                    <div class="ai-key-input-row">
+                      <input type="text" id="settingsAntigravityUrlInput" class="custom-input" value="http://127.0.0.1:8765" autocomplete="off">
+                      <button type="button" class="primary-btn ai-test-btn" id="testAntigravityBtn">Test Bridge</button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="settingsAntigravityTokenInput">Optional Bridge Token</label>
+                    <div class="ai-key-input-row">
+                      <input type="password" id="settingsAntigravityTokenInput" class="custom-input" placeholder="Optional bearer token" autocomplete="off">
+                      <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsAntigravityTokenInput" title="Show/Hide Token">👁</button>
+                    </div>
+                  </div>
+                  <p class="form-hint ai-bridge-hint">Start the local SDK bridge: <code>python tools/antigravity_bridge.py</code></p>
+                </div>
+              </details>
+            </div>
+
+            <div class="ai-test-result" id="settingsAiTestResult" style="display: none;"></div>
+
+            <!-- Simple Toggles -->
             <div class="settings-ai-toggle-row">
               <label class="settings-switch" for="settingsAiInteractToggle">
                 <input type="checkbox" id="settingsAiInteractToggle">
@@ -785,101 +896,33 @@
               <span data-i18n="ai_autocomplete_toggle">Mark tasks completed automatically when AI finishes them</span>
             </label>
 
-            <!-- Active Provider -->
-            <div class="form-group">
-              <label for="settingsAiProviderSelect">Active AI Provider</label>
-              <select id="settingsAiProviderSelect" class="custom-select settings-select">
-                <option value="gemini">Google Gemini (API Key)</option>
-                <option value="claude">Anthropic Claude (API Key)</option>
-                <option value="antigravity">Google Antigravity (Local SDK Bridge)</option>
-              </select>
-            </div>
-
-            <!-- Gemini Panel -->
-            <div class="ai-provider-panel" id="aiPanelGemini">
-              <div class="form-group">
-                <label for="settingsGeminiKeyInput">Gemini API Key (stored locally only)</label>
-                <div class="ai-key-input-row">
-                  <input type="password" id="settingsGeminiKeyInput" class="custom-input" placeholder="AIza..." autocomplete="off">
-                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsGeminiKeyInput" title="Show/Hide Key">👁</button>
-                  <button type="button" class="primary-btn ai-test-btn" id="testGeminiKeyBtn">Save &amp; Test</button>
+            <!-- Collapsed Advanced MCP Accordion -->
+            <details class="ai-advanced-details" id="mcpAdvancedDetails">
+              <summary data-i18n="ai_advanced_mcp_summary">Advanced: Connect External Desktop / CLI Agents (Optional)</summary>
+              <div class="mcp-bridge-card">
+                <div class="mcp-bridge-header">
+                  <div>
+                    <strong class="mcp-bridge-title">MCP Server &amp; Tasker Up! API Key</strong>
+                    <p class="mcp-bridge-desc">Connect external Antigravity, Gemini CLI, or Claude directly to your workspace.</p>
+                  </div>
+                  <div class="mcp-key-btns">
+                    <button type="button" class="primary-btn mcp-sm-btn" id="generateMcpKeyBtn">Generate Key</button>
+                    <button type="button" class="danger-btn mcp-sm-btn" id="revokeMcpKeyBtn" style="display: none;">Revoke</button>
+                  </div>
                 </div>
-              </div>
-              <div class="form-group">
-                <label for="settingsGeminiModelInput">Gemini Model</label>
-                <select id="settingsGeminiModelInput" class="custom-select">
-                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-                  <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-                  <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Claude Panel -->
-            <div class="ai-provider-panel" id="aiPanelClaude" style="display: none;">
-              <div class="form-group">
-                <label for="settingsClaudeKeyInput">Claude API Key (stored locally only)</label>
-                <div class="ai-key-input-row">
-                  <input type="password" id="settingsClaudeKeyInput" class="custom-input" placeholder="sk-ant-..." autocomplete="off">
-                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsClaudeKeyInput" title="Show/Hide Key">👁</button>
-                  <button type="button" class="primary-btn ai-test-btn" id="testClaudeKeyBtn">Save &amp; Test</button>
+                <div class="ai-key-input-row" id="mcpKeyDisplayRow" style="display: none;">
+                  <input type="text" id="mcpApiKeyDisplay" class="invite-link-input" readonly>
+                  <button type="button" class="copy-invite-link-btn" id="copyMcpKeyBtn">Copy Key</button>
                 </div>
-              </div>
-              <div class="form-group">
-                <label for="settingsClaudeModelInput">Claude Model</label>
-                <select id="settingsClaudeModelInput" class="custom-select">
-                  <option value="claude-sonnet-5-6">claude-sonnet-5-6</option>
-                  <option value="claude-haiku-5-5">claude-haiku-5-5</option>
-                  <option value="claude-opus-5-6">claude-opus-5-6</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Antigravity Panel -->
-            <div class="ai-provider-panel" id="aiPanelAntigravity" style="display: none;">
-              <div class="form-group">
-                <label for="settingsAntigravityUrlInput">Local Bridge URL</label>
-                <div class="ai-key-input-row">
-                  <input type="text" id="settingsAntigravityUrlInput" class="custom-input" value="http://127.0.0.1:8765" autocomplete="off">
-                  <button type="button" class="primary-btn ai-test-btn" id="testAntigravityBtn">Test Bridge</button>
+                <div class="view-mode-toggle mcp-client-tabs" id="mcpClientTabs">
+                  <button type="button" class="view-btn active" data-mcp-client="antigravity">Antigravity</button>
+                  <button type="button" class="view-btn" data-mcp-client="gemini">Gemini CLI</button>
+                  <button type="button" class="view-btn" data-mcp-client="claude">Claude</button>
                 </div>
+                <pre class="mcp-config-box" id="mcpConfigPreview"></pre>
+                <button type="button" class="secondary-btn mcp-copy-cfg-btn" id="copyMcpConfigBtn">Copy MCP Config</button>
               </div>
-              <div class="form-group">
-                <label for="settingsAntigravityTokenInput">Optional Bridge Token</label>
-                <div class="ai-key-input-row">
-                  <input type="password" id="settingsAntigravityTokenInput" class="custom-input" placeholder="Optional bearer token" autocomplete="off">
-                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsAntigravityTokenInput" title="Show/Hide Token">👁</button>
-                </div>
-              </div>
-              <p class="form-hint ai-bridge-hint">Start the local SDK bridge: <code>python tools/antigravity_bridge.py</code></p>
-            </div>
-
-            <div class="ai-test-result" id="settingsAiTestResult" style="display: none;"></div>
-
-            <!-- Tasker Up! MCP Server & API Key Sub-card -->
-            <div class="mcp-bridge-card">
-              <div class="mcp-bridge-header">
-                <div>
-                  <strong class="mcp-bridge-title">MCP Server &amp; Tasker Up! API Key</strong>
-                  <p class="mcp-bridge-desc">Connect external Antigravity, Gemini CLI, or Claude directly to your workspace.</p>
-                </div>
-                <div class="mcp-key-btns">
-                  <button type="button" class="primary-btn mcp-sm-btn" id="generateMcpKeyBtn">Generate Key</button>
-                  <button type="button" class="danger-btn mcp-sm-btn" id="revokeMcpKeyBtn" style="display: none;">Revoke</button>
-                </div>
-              </div>
-              <div class="ai-key-input-row" id="mcpKeyDisplayRow" style="display: none;">
-                <input type="text" id="mcpApiKeyDisplay" class="invite-link-input" readonly>
-                <button type="button" class="copy-invite-link-btn" id="copyMcpKeyBtn">Copy Key</button>
-              </div>
-              <div class="view-mode-toggle mcp-client-tabs" id="mcpClientTabs">
-                <button type="button" class="view-btn active" data-mcp-client="antigravity">Antigravity</button>
-                <button type="button" class="view-btn" data-mcp-client="gemini">Gemini CLI</button>
-                <button type="button" class="view-btn" data-mcp-client="claude">Claude</button>
-              </div>
-              <pre class="mcp-config-box" id="mcpConfigPreview"></pre>
-              <button type="button" class="secondary-btn mcp-copy-cfg-btn" id="copyMcpConfigBtn">Copy MCP Config</button>
-            </div>
+            </details>
           </div>
         </div>
 
@@ -1251,9 +1294,9 @@
 
   <!-- APPLICATION SCRIPTS -->
   <script src="js/firebase-config.js?v=2.3"></script>
-  <script src="js/attachments.js?v=4.0"></script>
-  <script src="js/ai-engine.js?v=4.0"></script>
-  <script src="js/cloud-sync.js?v=4.0"></script>
-  <script src="js/app.js?v=4.0"></script>
+  <script src="js/attachments.js?v=4.1"></script>
+  <script src="js/ai-engine.js?v=4.1"></script>
+  <script src="js/cloud-sync.js?v=4.1"></script>
+  <script src="js/app.js?v=4.1"></script>
 </body>
 </html>
