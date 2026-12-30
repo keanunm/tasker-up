@@ -1224,7 +1224,15 @@
     activeMcpKeyHash = keyHash;
     try {
       unsubscribeMcpBridge = db.collection('mcp_workspaces').doc(keyHash).onSnapshot((doc) => {
-        if (isMcpSaving || !doc || !doc.exists) return;
+        if (isMcpSaving || !doc) return;
+        if (!doc.exists) {
+          const ev = new CustomEvent('tasker:get-workspace', { detail: {} });
+          window.dispatchEvent(ev);
+          if (ev.detail && ev.detail.data) {
+            syncMcpWorkspace(keyHash, ev.detail.data);
+          }
+          return;
+        }
         const data = doc.data();
         if (data && data.updatedBy === 'mcp') {
           window.dispatchEvent(new CustomEvent('tasker:remote-update', {

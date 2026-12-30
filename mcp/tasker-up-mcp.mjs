@@ -106,6 +106,11 @@ async function loadWorkspace() {
   if (resp.status === 404) {
     return emptyWorkspace();
   }
+  if (resp.status === 403) {
+    throw new Error(
+      `Firestore returned 403 Permission Denied for mcp_workspaces. Open https://console.firebase.google.com/project/${PROJECT_ID}/firestore/rules and add: match /mcp_workspaces/{keyHash} { allow read, write: if keyHash.size() == 64; }`
+    );
+  }
   if (!resp.ok) {
     const errText = await resp.text().catch(() => '');
     throw new Error(`Firestore read failed (${resp.status}): ${errText}`);
@@ -138,6 +143,11 @@ async function saveWorkspace(ws) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ fields })
   });
+  if (resp.status === 403) {
+    throw new Error(
+      `Firestore returned 403 Permission Denied for mcp_workspaces. Open https://console.firebase.google.com/project/${PROJECT_ID}/firestore/rules and add: match /mcp_workspaces/{keyHash} { allow read, write: if keyHash.size() == 64; }`
+    );
+  }
   if (!resp.ok) {
     const errText = await resp.text().catch(() => '');
     throw new Error(`Firestore write failed (${resp.status}): ${errText}`);

@@ -8313,7 +8313,8 @@
       }
       syncHistoryFromTasks();
       ensureCollabListeners();
-      saveState(true);
+      const isFromMcp = Boolean(e.detail && e.detail.source === 'mcp');
+      saveState(!isFromMcp);
       renderAll();
     });
   }
