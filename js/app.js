@@ -1272,6 +1272,7 @@
     activeCollabFolderId: null,
     isChatOpen: false,
     personalAiChat: [],
+    personalAiChatResetAt: 0,
     chatLastReadAt: {},
     entry: {
       folderId: '',
@@ -1283,6 +1284,7 @@
   };
 
   const PERSONAL_AI_CHAT_KEY = 'tasker_up_personal_ai_chat_v1';
+  const PERSONAL_AI_RESET_KEY = 'tasker_up_personal_ai_reset_v1';
   const CHAT_READ_KEY = 'tasker_up_chat_read_v1';
   let editingTaskAttachments = [];
   let removedEditAttachmentIds = [];
@@ -1537,8 +1539,16 @@
     try {
       const pChat = localStorage.getItem(PERSONAL_AI_CHAT_KEY);
       state.personalAiChat = pChat ? JSON.parse(pChat) : [];
+      if (window.TaskerAI && window.TaskerAI.isMcpBridgeActive && window.TaskerAI.isMcpBridgeActive()) {
+        state.personalAiChat = stripStaleAiHintMessages(state.personalAiChat);
+      }
     } catch (e) {
       state.personalAiChat = [];
+    }
+    try {
+      state.personalAiChatResetAt = Number(localStorage.getItem(PERSONAL_AI_RESET_KEY)) || 0;
+    } catch (e) {
+      state.personalAiChatResetAt = 0;
     }
     try {
       const rMap = localStorage.getItem(CHAT_READ_KEY);
@@ -1573,6 +1583,7 @@
         if (typeof window.CloudSync.queueCloudSave === 'function') {
           window.CloudSync.queueCloudSave(payload, immediateCloud);
         }
+        syncNowToMcp();
         if (typeof window.CloudSync.syncCollaborativeProject === 'function') {
           state.folders.forEach(f => {
             if (isFolderCollaborative(f)) {
@@ -1901,6 +1912,7 @@
     aiPanelGemini: document.getElementById('aiPanelGemini'),
     aiPanelClaude: document.getElementById('aiPanelClaude'),
     aiPanelAntigravity: document.getElementById('aiPanelAntigravity'),
+    antigravityMcpBanner: document.getElementById('antigravityMcpBanner'),
     settingsGeminiKeyInput: document.getElementById('settingsGeminiKeyInput'),
     settingsGeminiModelInput: document.getElementById('settingsGeminiModelInput'),
     testGeminiKeyBtn: document.getElementById('testGeminiKeyBtn'),
@@ -2732,10 +2744,35 @@
   // ==========================================
   // 7C. COLLAB LISTENERS, ROLES, ATTACHMENTS & AI HELPERS
   // ==========================================
-  function savePersonalAiChat() {
+  function stripStaleAiHintMessages(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(m => !(m && m.isSystem && typeof m.id === 'string' && m.id.startsWith('msg-ai-hint-')));
+  }
+
+  function syncNowToMcp() {
+    if (window.TaskerAI && typeof window.TaskerAI.isMcpBridgeActive === 'function' && window.TaskerAI.isMcpBridgeActive() && window.CloudSync && typeof window.CloudSync.syncMcpWorkspace === 'function') {
+      const hash = window.TaskerAI.getConfig().mcpKeyHash;
+      if (!hash) return;
+      window.CloudSync.syncMcpWorkspace(hash, {
+        tasks: state.tasks || [],
+        folders: state.folders || [],
+        categories: state.categories || [],
+        history: state.history || [],
+        historyClearedAt: state.historyClearedAt || 0,
+        personalAiChat: state.personalAiChat || [],
+        personalAiChatResetAt: state.personalAiChatResetAt || 0
+      });
+    }
+  }
+
+  function savePersonalAiChat(skipMcp = false) {
     try {
       localStorage.setItem(PERSONAL_AI_CHAT_KEY, JSON.stringify((state.personalAiChat || []).slice(-100)));
+      localStorage.setItem(PERSONAL_AI_RESET_KEY, String(state.personalAiChatResetAt || 0));
     } catch (e) {}
+    if (!skipMcp) {
+      syncNowToMcp();
+    }
   }
 
   function saveChatReadMap() {
@@ -2931,6 +2968,21 @@
     const provider = (folder && folder.aiEnabled && folder.aiProvider) ? folder.aiProvider : cfg.provider;
     const aiName = window.TaskerAI.getProviderDisplayName(provider);
 
+    const hasDirect = typeof window.TaskerAI.hasDirectBrowserTransport === 'function'
+      ? window.TaskerAI.hasDirectBrowserTransport(provider)
+      : window.TaskerAI.isProviderReady(provider);
+    const hasMcp = typeof window.TaskerAI.isMcpBridgeActive === 'function' && window.TaskerAI.isMcpBridgeActive();
+
+    if (!hasDirect && hasMcp && (forceRun || (cfg.interactiveEnabled && provider === 'antigravity'))) {
+      task.aiStatus = 'working';
+      task.aiProvider = 'antigravity';
+      task.awaitingMcpExecution = true;
+      saveState(false, true);
+      showToast('📤 Sent task to Antigravity via MCP!', 'info');
+      renderAll();
+      return;
+    }
+
     if (!forceRun && !cfg.interactiveEnabled) return;
     if (!window.TaskerAI.isProviderReady(provider)) {
       if (forceRun) {
@@ -3050,7 +3102,8 @@
     const isPersonal = folderOrPersonal === '__personal_ai__';
     const folder = isPersonal ? null : folderOrPersonal;
     const cfg = window.TaskerAI.getConfig();
-    if (!cfg.interactiveEnabled) return;
+    const hasMcp = typeof window.TaskerAI.isMcpBridgeActive === 'function' && window.TaskerAI.isMcpBridgeActive();
+    if (!cfg.interactiveEnabled && !hasMcp) return;
 
     if (!isPersonal) {
       if (!folder || !folder.aiEnabled) return;
@@ -3059,9 +3112,39 @@
       }
     }
 
+    if (hasMcp) {
+      if (isPersonal) {
+        state.personalAiChat = stripStaleAiHintMessages(state.personalAiChat);
+      } else if (folder && Array.isArray(folder.chat)) {
+        folder.chat = stripStaleAiHintMessages(folder.chat);
+      }
+    }
+
     const provider = (!isPersonal && folder && folder.aiProvider) ? folder.aiProvider : cfg.provider;
     const aiName = window.TaskerAI.getProviderDisplayName(provider);
-    if (!window.TaskerAI.isProviderReady(provider)) {
+    const hasDirect = typeof window.TaskerAI.hasDirectBrowserTransport === 'function'
+      ? window.TaskerAI.hasDirectBrowserTransport(provider)
+      : window.TaskerAI.isProviderReady(provider);
+
+    if (!hasDirect && hasMcp) {
+      if (userMsg) userMsg.awaitingMcpReply = true;
+      const targetKey = isPersonal ? '__personal_ai__' : folder.id;
+      state.typingMap = state.typingMap || {};
+      state.typingMap[targetKey] = Object.assign({}, state.typingMap[targetKey] || {}, {
+        __ai__: { name: '🤖 Antigravity AI', email: 'ai@taskerup.io', timestamp: Date.now() + 25000 }
+      });
+      renderTypingIndicator(targetKey);
+      if (isPersonal) {
+        savePersonalAiChat(false);
+        renderProjectChat('__personal_ai__', true);
+      } else {
+        saveState(false, true);
+        renderProjectChat(folder, true);
+      }
+      return;
+    }
+
+    if (!hasDirect) {
       const hintMsg = {
         id: 'msg-ai-hint-' + Date.now(),
         isSystem: true,
@@ -3337,10 +3420,19 @@
     if (dom.aiPanelGemini) dom.aiPanelGemini.style.display = p === 'gemini' ? 'flex' : 'none';
     if (dom.aiPanelClaude) dom.aiPanelClaude.style.display = p === 'claude' ? 'flex' : 'none';
     if (dom.aiPanelAntigravity) dom.aiPanelAntigravity.style.display = p === 'antigravity' ? 'flex' : 'none';
+    const agMode = typeof window.TaskerAI.getAntigravityEffectiveMode === 'function'
+      ? window.TaskerAI.getAntigravityEffectiveMode()
+      : 'browser';
+    if (dom.antigravityMcpBanner) {
+      dom.antigravityMcpBanner.style.display = (p === 'antigravity' && agMode === 'mcp') ? 'block' : 'none';
+    }
 
     if (dom.aiConnectionStatusPill) {
       const ready = window.TaskerAI.isProviderReady(p);
-      if (ready && cfg.interactiveEnabled) {
+      if (p === 'antigravity' && agMode === 'mcp') {
+        dom.aiConnectionStatusPill.className = 'ai-status-pill is-connected';
+        dom.aiConnectionStatusPill.textContent = '● Connected via MCP · Antigravity AI';
+      } else if (ready && cfg.interactiveEnabled) {
         dom.aiConnectionStatusPill.className = 'ai-status-pill is-connected';
         dom.aiConnectionStatusPill.textContent = `● Connected · ${window.TaskerAI.getProviderDisplayName(p)}`;
       } else if (ready && !cfg.interactiveEnabled) {
@@ -3818,7 +3910,8 @@
 
     // Floating Chat Widget: Project Chat when inside a collaborative folder/category,
     // or Personal AI Assistant Chat when AI Interaction is enabled in Settings!
-    const showPersonalAiChat = !isCollabFolder && isAiInteractiveEnabled();
+    const hasMcpBridge = !!(window.TaskerAI && typeof window.TaskerAI.isMcpBridgeActive === 'function' && window.TaskerAI.isMcpBridgeActive());
+    const showPersonalAiChat = !isCollabFolder && (isAiInteractiveEnabled() || hasMcpBridge);
     const showChatWidget = isCollabFolder || showPersonalAiChat;
 
     if (dom.projectChatWidget) {
@@ -3833,9 +3926,12 @@
         dom.projectChatWidget.style.display = 'flex';
         dom.projectChatWidget.classList.add('is-visible');
         if (dom.chatFloatingLabel) {
+          const personalLabel = (!isAiInteractiveEnabled() && hasMcpBridge)
+            ? 'Ask Antigravity AI'
+            : `Ask ${getActiveAiLabel(null)}`;
           dom.chatFloatingLabel.textContent = isCollabFolder
             ? `${currentCollabFolder.name} Chat`
-            : `Ask ${getActiveAiLabel(null)}`;
+            : personalLabel;
         }
         if (dom.chatUnreadDot) {
           const unread = isCollabFolder ? getUnreadChatCount(currentCollabFolder) : 0;
@@ -6119,7 +6215,10 @@
 
     const user = getCurrentUserIdentity(isPersonal ? null : folder);
     const isVisitor = !isPersonal && isUserVisitorForFolder(folder);
-    const messagesList = isPersonal ? (state.personalAiChat || []) : (folder.chat || []);
+    const rawMessagesList = isPersonal ? (state.personalAiChat || []) : (folder.chat || []);
+    const messagesList = (window.TaskerAI && typeof window.TaskerAI.isMcpBridgeActive === 'function' && window.TaskerAI.isMcpBridgeActive())
+      ? stripStaleAiHintMessages(rawMessagesList)
+      : rawMessagesList;
 
     if (dom.chatProjectTitle) {
       dom.chatProjectTitle.textContent = isPersonal
@@ -6286,6 +6385,7 @@
     if (state.activeCollabFolderId === '__personal_ai__') {
       if (state.personalAiChat.length && !window.confirm('Start a new AI chat session? Previous messages will be cleared.')) return;
       state.personalAiChat = [];
+      state.personalAiChatResetAt = Date.now();
       savePersonalAiChat();
       SoundFX.newChat();
       renderProjectChat('__personal_ai__', true);
@@ -6407,8 +6507,8 @@
       });
     }
 
-    // Let AI teammate respond if enabled in this project
-    if (folder.aiEnabled && isAiInteractiveEnabled()) {
+    // Let AI teammate respond if enabled in this project (direct key or MCP bridge)
+    if (folder.aiEnabled && (isAiInteractiveEnabled() || (window.TaskerAI && typeof window.TaskerAI.isMcpBridgeActive === 'function' && window.TaskerAI.isMcpBridgeActive()))) {
       handleAiChatInteraction(folder, newMsg);
     }
   }
@@ -8203,7 +8303,9 @@
         categories: JSON.parse(JSON.stringify(state.categories || [])),
         tasks: JSON.parse(JSON.stringify(state.tasks || [])),
         history: JSON.parse(JSON.stringify(state.history || [])),
-        historyClearedAt: state.historyClearedAt || 0
+        historyClearedAt: state.historyClearedAt || 0,
+        personalAiChat: JSON.parse(JSON.stringify(state.personalAiChat || [])),
+        personalAiChatResetAt: state.personalAiChatResetAt || 0
       };
     });
 
@@ -8234,9 +8336,13 @@
     });
 
     window.addEventListener('tasker:remote-update', (e) => {
-      const { folders, categories, tasks, history, historyClearedAt } = e.detail;
+      const { folders, categories, tasks, history, historyClearedAt, personalAiChat, personalAiChatResetAt } = e.detail;
+      const isFromMcp = Boolean(e.detail && e.detail.source === 'mcp');
       if (typeof historyClearedAt === 'number' && historyClearedAt > (state.historyClearedAt || 0)) {
         state.historyClearedAt = historyClearedAt;
+      }
+      if (typeof personalAiChatResetAt === 'number' && personalAiChatResetAt > (state.personalAiChatResetAt || 0)) {
+        state.personalAiChatResetAt = personalAiChatResetAt;
       }
       if (folders && Array.isArray(folders)) {
         // Filter out any folders the user deleted locally!
@@ -8313,9 +8419,38 @@
       }
       syncHistoryFromTasks();
       ensureCollabListeners();
-      const isFromMcp = Boolean(e.detail && e.detail.source === 'mcp');
+      if (Array.isArray(personalAiChat)) {
+        const mergedPersonal = mergeChatMessages(state.personalAiChat, personalAiChat, state.personalAiChatResetAt || 0);
+        state.personalAiChat = (window.TaskerAI && typeof window.TaskerAI.isMcpBridgeActive === 'function' && window.TaskerAI.isMcpBridgeActive())
+          ? stripStaleAiHintMessages(mergedPersonal)
+          : mergedPersonal;
+        savePersonalAiChat(true);
+      }
       saveState(!isFromMcp);
       renderAll();
+      if (isFromMcp) {
+        if (state.typingMap) {
+          Object.keys(state.typingMap).forEach(k => {
+            if (state.typingMap[k] && state.typingMap[k].__ai__) {
+              delete state.typingMap[k].__ai__;
+            }
+          });
+        }
+        SoundFX.chatReceive();
+        if (state.isChatOpen) {
+          if (state.activeCollabFolderId === '__personal_ai__') {
+            renderProjectChat('__personal_ai__', true);
+            renderTypingIndicator('__personal_ai__');
+          } else if (state.activeCollabFolderId) {
+            const openF = state.folders.find(f => f && f.id === state.activeCollabFolderId);
+            if (openF) {
+              markChatRead(openF.id);
+              renderProjectChat(openF, true);
+              renderTypingIndicator(openF.id);
+            }
+          }
+        }
+      }
     });
   }
 

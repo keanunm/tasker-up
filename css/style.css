@@ -4755,6 +4755,16 @@ input:checked + .collab-slider {
 .ai-sub-details > summary:hover {
   color: var(--text-muted);
 }
+.ai-mcp-connected-banner {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.12));
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #a7f3d0;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.14);
+}
 .ai-bridge-fields {
   margin-top: 10px;
   display: flex;

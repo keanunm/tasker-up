@@ -77,6 +77,8 @@ function emptyWorkspace() {
     tasks: [],
     history: [],
     historyClearedAt: 0,
+    personalAiChat: [],
+    personalAiChatResetAt: 0,
     updatedAt: Date.now(),
     updatedBy: 'mcp'
   };
@@ -266,6 +268,48 @@ const TOOLS = [
       type: 'object',
       properties: {
         limit: { type: 'number', description: 'Maximum number of events to return (default: 20).' }
+      }
+    }
+  },
+  {
+    name: 'get_chat_messages',
+    description: 'Read personal AI chat messages, collaborative project chat messages, and pending AI tasks awaiting MCP execution.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        folderName: { type: 'string', description: 'Optional project folder name filter.' },
+        limit: { type: 'number', description: 'Maximum messages to return per chat (default: 20).' },
+        pendingOnly: { type: 'boolean', description: 'If true, only return chats/messages awaiting an MCP reply.' }
+      }
+    }
+  },
+  {
+    name: 'reply_to_chat',
+    description: 'Send an AI reply back into Tasker Up! Personal AI Chat or a collaborative project chat.',
+    inputSchema: {
+      type: 'object',
+      required: ['reply'],
+      properties: {
+        reply: { type: 'string', description: 'The reply text to post into Tasker Up! Chat.' },
+        folderId: { type: 'string', description: 'Optional project folder ID (omit or pass __personal_ai__ for Personal AI Chat).' },
+        folderName: { type: 'string', description: 'Optional project folder name (alternative to folderId).' },
+        replyToId: { type: 'string', description: 'Optional message ID being replied to.' },
+        senderName: { type: 'string', description: 'Optional display name (default: Antigravity AI).' }
+      }
+    }
+  },
+  {
+    name: 'submit_task_deliverable',
+    description: 'Submit an AI deliverable and optional checklist steps for a Tasker Up! task, clearing awaitingMcpExecution.',
+    inputSchema: {
+      type: 'object',
+      required: ['taskId', 'deliverable'],
+      properties: {
+        taskId: { type: 'string', description: 'ID of the task.' },
+        summary: { type: 'string', description: 'Short title summarizing the deliverable.' },
+        deliverable: { type: 'string', description: 'Complete deliverable text or notes.' },
+        steps: { type: 'array', items: { type: 'string' }, description: 'Optional follow-up checklist steps.' },
+        autoComplete: { type: 'boolean', description: 'Whether to mark the task completed (default: true).' }
       }
     }
   }
@@ -547,6 +591,109 @@ async function handleToolCall(name, args = {}) {
       total: ws.history.length,
       events: ws.history.slice(0, limit)
     };
+  }
+
+  if (name === 'get_chat_messages') {
+    const lim = Math.max(1, Math.min(100, Number(args.limit) || 20));
+    const personalMessages = Array.isArray(ws.personalAiChat) ? ws.personalAiChat : [];
+    const pendingPersonal = personalMessages.filter(m => m && !m.isSystem && !m.isAi && m.role !== 'ai' && m.awaitingMcpReply);
+    const folderFilter = args.folderName ? String(args.folderName).toLowerCase() : '';
+    const projectChats = (ws.folders || [])
+      .filter(f => f && (!folderFilter || (f.name && f.name.toLowerCase() === folderFilter)))
+      .map(f => {
+        const chatArr = Array.isArray(f.chat) ? f.chat : [];
+        const pendingCount = chatArr.filter(m => m && !m.isSystem && !m.isAi && m.role !== 'ai' && m.awaitingMcpReply).length;
+        return {
+          folderId: f.id,
+          folderName: f.name,
+          aiEnabled: !!f.aiEnabled,
+          aiChatMode: f.aiChatMode || 'all',
+          pendingCount,
+          messages: chatArr.slice(-lim)
+        };
+      });
+    const pendingTasks = (ws.tasks || [])
+      .filter(t => t && t.awaitingMcpExecution)
+      .map(t => ({
+        id: t.id,
+        title: t.title,
+        notes: t.notes || '',
+        priority: t.priority || 'medium',
+        folderId: t.folderId || null
+      }));
+    return {
+      personalChat: {
+        pendingCount: pendingPersonal.length,
+        messages: args.pendingOnly ? pendingPersonal : personalMessages.slice(-lim)
+      },
+      projectChats: args.pendingOnly ? projectChats.filter(p => p.pendingCount > 0) : projectChats,
+      pendingTasks
+    };
+  }
+
+  if (name === 'reply_to_chat') {
+    const replyText = String(args.reply || '').trim();
+    if (!replyText) throw new Error('reply text is required.');
+    let targetFolder = null;
+    if (args.folderId && args.folderId !== '__personal_ai__') {
+      targetFolder = (ws.folders || []).find(f => f && f.id === args.folderId);
+      if (!targetFolder) throw new Error(`Folder not found: ${args.folderId}`);
+    } else if (args.folderName) {
+      const needle = String(args.folderName).toLowerCase();
+      targetFolder = (ws.folders || []).find(f => f && f.name && f.name.toLowerCase() === needle);
+      if (!targetFolder) throw new Error(`Folder not found: ${args.folderName}`);
+    }
+
+    const aiMsg = {
+      id: 'msg-ai-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      replyToId: args.replyToId || null,
+      senderName: args.senderName ? String(args.senderName) : 'Antigravity AI',
+      senderEmail: 'ai@taskerup.io',
+      role: 'ai',
+      isAi: true,
+      text: replyText,
+      createdAt: Date.now()
+    };
+
+    if (targetFolder) {
+      if (!Array.isArray(targetFolder.chat)) targetFolder.chat = [];
+      targetFolder.chat.forEach(m => { if (m && m.awaitingMcpReply) m.awaitingMcpReply = false; });
+      targetFolder.chat.push(aiMsg);
+    } else {
+      if (!Array.isArray(ws.personalAiChat)) ws.personalAiChat = [];
+      ws.personalAiChat.forEach(m => { if (m && m.awaitingMcpReply) m.awaitingMcpReply = false; });
+      ws.personalAiChat.push(aiMsg);
+    }
+    await saveWorkspace(ws);
+    return {
+      sent: true,
+      target: targetFolder ? targetFolder.name : 'personal',
+      message: aiMsg
+    };
+  }
+
+  if (name === 'submit_task_deliverable') {
+    const t = (ws.tasks || []).find(x => x && x.id === args.taskId);
+    if (!t) throw new Error(`Task not found: ${args.taskId}`);
+    t.aiStatus = 'done';
+    t.aiProvider = 'antigravity';
+    t.aiSummary = String(args.summary || 'Antigravity Deliverable');
+    t.aiOutput = String(args.deliverable || '');
+    t.aiSteps = Array.isArray(args.steps) ? args.steps.map(s => ({ text: String(s), done: false })) : [];
+    t.awaitingMcpExecution = false;
+    if (args.autoComplete !== false && !t.completed) {
+      t.completed = true;
+      t.completedAt = Date.now();
+      t.completedBy = {
+        name: 'Antigravity AI',
+        email: 'ai@taskerup.io',
+        role: 'ai',
+        at: t.completedAt
+      };
+      recordTaskHistory(ws, 'completed', t);
+    }
+    await saveWorkspace(ws);
+    return { updated: true, id: t.id, title: t.title, completed: t.completed };
   }
 
   throw new Error(`Unknown tool: ${name}`);

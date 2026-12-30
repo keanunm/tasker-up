@@ -319,6 +319,8 @@
       const rawCategories = payload.categories || [];
       const rawHistory = payload.history || [];
       const rawHistoryClearedAt = payload.historyClearedAt || 0;
+      const rawPersonalAiChat = Array.isArray(payload.personalAiChat) ? payload.personalAiChat : [];
+      const rawPersonalAiChatResetAt = payload.personalAiChatResetAt || 0;
 
       const docData = enforceFirestoreDocBudget(sanitizeForFirestore({
         tasks: rawTasks,
@@ -339,7 +341,9 @@
           folders: rawFolders,
           categories: rawCategories,
           history: rawHistory,
-          historyClearedAt: rawHistoryClearedAt
+          historyClearedAt: rawHistoryClearedAt,
+          personalAiChat: rawPersonalAiChat,
+          personalAiChatResetAt: rawPersonalAiChatResetAt
         });
       }
 
@@ -1201,6 +1205,8 @@
         categories: payload.categories || [],
         history: payload.history || [],
         historyClearedAt: payload.historyClearedAt || 0,
+        personalAiChat: Array.isArray(payload.personalAiChat) ? payload.personalAiChat.slice(-80) : [],
+        personalAiChatResetAt: payload.personalAiChatResetAt || 0,
         updatedAt: Date.now(),
         updatedBy: 'browser'
       }));
@@ -1242,6 +1248,8 @@
               categories: Array.isArray(data.categories) ? data.categories : [],
               history: Array.isArray(data.history) ? data.history : undefined,
               historyClearedAt: data.historyClearedAt || 0,
+              personalAiChat: Array.isArray(data.personalAiChat) ? data.personalAiChat : undefined,
+              personalAiChatResetAt: data.personalAiChatResetAt || 0,
               lastSynced: data.updatedAt || Date.now(),
               source: 'mcp'
             }

@@ -75,7 +75,12 @@
     return 'Gemini AI';
   }
 
-  function isProviderReady(providerOverride = null) {
+  function isMcpBridgeActive() {
+    const cfg = getConfig();
+    return !!(cfg.mcpKeyHash && String(cfg.mcpKeyHash).trim());
+  }
+
+  function hasDirectBrowserTransport(providerOverride = null) {
     const cfg = getConfig();
     const sec = getSecrets();
     const p = providerOverride || cfg.provider || 'gemini';
@@ -86,6 +91,24 @@
       return !!(sec.geminiKey && sec.geminiKey.trim());
     }
     return false;
+  }
+
+  function getAntigravityEffectiveMode() {
+    const cfg = getConfig();
+    const sec = getSecrets();
+    if (cfg.antigravityMode === 'bridge') return 'bridge';
+    if (sec.geminiKey && sec.geminiKey.trim()) return 'browser';
+    if (isMcpBridgeActive()) return 'mcp';
+    return 'browser';
+  }
+
+  function isProviderReady(providerOverride = null) {
+    const cfg = getConfig();
+    const p = providerOverride || cfg.provider || 'gemini';
+    if (p === 'antigravity') {
+      return hasDirectBrowserTransport('antigravity') || isMcpBridgeActive();
+    }
+    return hasDirectBrowserTransport(p);
   }
 
   // ==========================================
@@ -621,6 +644,9 @@
     getSecrets,
     saveSecrets,
     getProviderDisplayName,
+    isMcpBridgeActive,
+    hasDirectBrowserTransport,
+    getAntigravityEffectiveMode,
     isProviderReady,
     sha256Hex,
     generateMcpKey,
