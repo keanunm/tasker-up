@@ -152,6 +152,10 @@
       btn_connect_ai: 'Connect',
       ai_model_option: 'Model (auto-selected)',
       ai_advanced_mcp_summary: 'Advanced: Connect External Desktop / CLI Agents (Optional)',
+      btn_ai_guide: 'Step-by-Step Guide',
+      ai_guide_title: 'How to Connect AI — Step-by-Step Guide',
+      ai_guide_subtitle: 'Connect Gemini, Claude, or Antigravity to auto-do tasks and chat in your projects',
+      btn_got_it: 'Got It!',
       ai_interact_toggle: 'Enable AI Interaction (Auto-do tasks & AI Chat)',
       ai_autocomplete_toggle: 'Mark tasks completed automatically when AI finishes them',
       ai_working: 'AI Working...',
@@ -295,6 +299,10 @@
       btn_connect_ai: 'Conectar',
       ai_model_option: 'Modelo (selección automática)',
       ai_advanced_mcp_summary: 'Avanzado: Conectar agentes externos de escritorio / CLI (Opcional)',
+      btn_ai_guide: 'Guía paso a paso',
+      ai_guide_title: 'Cómo conectar IA — Guía paso a paso',
+      ai_guide_subtitle: 'Conecta Gemini, Claude o Antigravity para hacer tareas y chatear en tus proyectos',
+      btn_got_it: '¡Entendido!',
       ai_interact_toggle: 'Activar interacción IA (Hacer tareas y chat)',
       ai_autocomplete_toggle: 'Completar tareas automáticamente al terminar la IA',
       ai_working: 'IA trabajando...',
@@ -438,6 +446,10 @@
       btn_connect_ai: 'Connecter',
       ai_model_option: 'Modèle (sélection auto)',
       ai_advanced_mcp_summary: 'Avancé : Connecter des agents bureau / CLI externes (Optionnel)',
+      btn_ai_guide: 'Guide étape par étape',
+      ai_guide_title: 'Comment connecter l’IA — Guide étape par étape',
+      ai_guide_subtitle: 'Connectez Gemini, Claude ou Antigravity pour automatiser vos tâches et discuter',
+      btn_got_it: 'Compris !',
       ai_interact_toggle: "Activer l'interaction IA (Tâches auto & chat)",
       ai_autocomplete_toggle: "Marquer les tâches terminées quand l'IA a fini",
       ai_working: 'IA en cours...',
@@ -581,6 +593,10 @@
       btn_connect_ai: 'Verbinden',
       ai_model_option: 'Modell (automatisch)',
       ai_advanced_mcp_summary: 'Erweitert: Externe Desktop-/CLI-Agenten verbinden (Optional)',
+      btn_ai_guide: 'Schritt-für-Schritt-Anleitung',
+      ai_guide_title: 'KI verbinden — Schritt-für-Schritt-Anleitung',
+      ai_guide_subtitle: 'Verbinde Gemini, Claude oder Antigravity für automatische Aufgaben und Chat',
+      btn_got_it: 'Verstanden!',
       ai_interact_toggle: 'KI-Interaktion aktivieren (Auto-Aufgaben & Chat)',
       ai_autocomplete_toggle: 'Aufgaben automatisch abschließen, wenn die KI fertig ist',
       ai_working: 'KI arbeitet...',
@@ -724,6 +740,10 @@
       btn_connect_ai: '接続',
       ai_model_option: 'モデル（自動選択）',
       ai_advanced_mcp_summary: '詳細設定：外部デスクトップ / CLIエージェント連携（任意）',
+      btn_ai_guide: '接続ガイド',
+      ai_guide_title: 'AI接続のステップバイステップガイド',
+      ai_guide_subtitle: 'Gemini・Claude・Antigravityを接続してタスク自動実行やチャットを利用',
+      btn_got_it: 'OK！',
       ai_interact_toggle: 'AI連携を有効にする（タスク自動実行・チャット）',
       ai_autocomplete_toggle: 'AIの完了時にタスクを自動で完了にする',
       ai_working: 'AI処理中...',
@@ -867,6 +887,10 @@
       btn_connect_ai: '连接',
       ai_model_option: '模型（自动选择）',
       ai_advanced_mcp_summary: '高级：连接外部桌面 / CLI 代理（可选）',
+      btn_ai_guide: '分步指南',
+      ai_guide_title: '如何连接 AI — 分步指南',
+      ai_guide_subtitle: '连接 Gemini、Claude 或 Antigravity 自动完成任务并在项目中聊天',
+      btn_got_it: '知道了！',
       ai_interact_toggle: '启用 AI 交互（自动执行任务与 AI 聊天）',
       ai_autocomplete_toggle: 'AI 完成后自动将任务标记为已完成',
       ai_working: 'AI 处理中...',
@@ -1010,6 +1034,10 @@
       btn_connect_ai: 'Conectar',
       ai_model_option: 'Modelo (automático)',
       ai_advanced_mcp_summary: 'Avançado: Conectar agentes externos desktop / CLI (Opcional)',
+      btn_ai_guide: 'Guia passo a passo',
+      ai_guide_title: 'Como conectar IA — Guia passo a passo',
+      ai_guide_subtitle: 'Conecte Gemini, Claude ou Antigravity para executar tarefas e conversar',
+      btn_got_it: 'Entendi!',
       ai_interact_toggle: 'Ativar interação com IA (Tarefas e Chat)',
       ai_autocomplete_toggle: 'Concluir tarefas automaticamente quando a IA terminar',
       ai_working: 'IA trabalhando...',
@@ -1887,6 +1915,16 @@
     testAntigravityBtn: document.getElementById('testAntigravityBtn'),
     settingsAiTestResult: document.getElementById('settingsAiTestResult'),
     mcpAdvancedDetails: document.getElementById('mcpAdvancedDetails'),
+    openAiGuideBtn: document.getElementById('openAiGuideBtn'),
+    openAiGuideFromInviteBtn: document.getElementById('openAiGuideFromInviteBtn'),
+    aiGuideModal: document.getElementById('aiGuideModal'),
+    closeAiGuideBtn: document.getElementById('closeAiGuideBtn'),
+    doneAiGuideBtn: document.getElementById('doneAiGuideBtn'),
+    aiGuideOpenSettingsBtn: document.getElementById('aiGuideOpenSettingsBtn'),
+    aiGuideTabs: document.getElementById('aiGuideTabs'),
+    aiGuidePanelQuick: document.getElementById('aiGuidePanelQuick'),
+    aiGuidePanelMcp: document.getElementById('aiGuidePanelMcp'),
+    aiGuidePanelSdk: document.getElementById('aiGuidePanelSdk'),
     generateMcpKeyBtn: document.getElementById('generateMcpKeyBtn'),
     revokeMcpKeyBtn: document.getElementById('revokeMcpKeyBtn'),
     mcpKeyDisplayRow: document.getElementById('mcpKeyDisplayRow'),
@@ -3221,6 +3259,30 @@
       });
     }
     dom.mcpConfigPreview.textContent = window.TaskerAI.getMcpConfigSnippet(activeMcpClient);
+  }
+
+  function switchAiGuideTab(tabName = 'quick') {
+    const valid = ['quick', 'mcp', 'sdk'].includes(tabName) ? tabName : 'quick';
+    if (dom.aiGuideTabs) {
+      dom.aiGuideTabs.querySelectorAll('[data-guide-tab]').forEach(btn => {
+        const isActive = btn.dataset.guideTab === valid;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+    }
+    if (dom.aiGuidePanelQuick) dom.aiGuidePanelQuick.style.display = valid === 'quick' ? 'flex' : 'none';
+    if (dom.aiGuidePanelMcp) dom.aiGuidePanelMcp.style.display = valid === 'mcp' ? 'flex' : 'none';
+    if (dom.aiGuidePanelSdk) dom.aiGuidePanelSdk.style.display = valid === 'sdk' ? 'flex' : 'none';
+  }
+
+  function openAiGuideModal(initialTab = 'quick') {
+    if (!dom.aiGuideModal) return;
+    switchAiGuideTab(initialTab);
+    dom.aiGuideModal.classList.add('open');
+  }
+
+  function closeAiGuideModal() {
+    if (dom.aiGuideModal) dom.aiGuideModal.classList.remove('open');
   }
 
   function openAiSettingsPrompt(provider = null) {
@@ -7776,6 +7838,10 @@
     // Escape key closes modals and dropdowns
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (dom.aiGuideModal && dom.aiGuideModal.classList.contains('open')) {
+          closeAiGuideModal();
+          return;
+        }
         closeAllDropdowns();
         closeCategoryModal();
         closeFolderModal();
@@ -7855,6 +7921,34 @@
         if (!dom.taskEditModal.classList.contains('open')) return;
         const files = e.clipboardData && e.clipboardData.files;
         if (files && files.length) handleIncomingFiles(files, 'edit');
+      });
+    }
+
+    // AI Connection Step-by-Step Guide Modal
+    if (dom.openAiGuideBtn) {
+      dom.openAiGuideBtn.addEventListener('click', () => openAiGuideModal('quick'));
+    }
+    if (dom.openAiGuideFromInviteBtn) {
+      dom.openAiGuideFromInviteBtn.addEventListener('click', () => openAiGuideModal('quick'));
+    }
+    if (dom.closeAiGuideBtn) {
+      dom.closeAiGuideBtn.addEventListener('click', closeAiGuideModal);
+    }
+    if (dom.doneAiGuideBtn) {
+      dom.doneAiGuideBtn.addEventListener('click', closeAiGuideModal);
+    }
+    if (dom.aiGuideOpenSettingsBtn) {
+      dom.aiGuideOpenSettingsBtn.addEventListener('click', () => {
+        closeAiGuideModal();
+        if (dom.inviteMemberModal && dom.inviteMemberModal.classList.contains('open')) {
+          closeInviteModal();
+        }
+        openAiSettingsPrompt();
+      });
+    }
+    if (dom.aiGuideTabs) {
+      dom.aiGuideTabs.querySelectorAll('[data-guide-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchAiGuideTab(btn.dataset.guideTab));
       });
     }
 

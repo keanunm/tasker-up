@@ -73,9 +73,70 @@ Categories let you group related types of work across all your folders:
 
 ---
 
+## 🤖 Connecting AI (Gemini, Claude & Antigravity) — Step-by-Step Guide
+
+Tasker Up! lets you connect **Google Gemini**, **Anthropic Claude**, or **Google Antigravity** so AI can automatically do tasks when you write them and chat with you inside personal & collaborative projects.
+
+### Option 1: Quick Browser Setup (Takes 30 Seconds — Recommended)
+
+No terminal, Python, or config files needed — works right on [keanunm.github.io/tasker-up](https://keanunm.github.io/tasker-up/)!
+
+1. **Open Settings & Pick Your AI**: Click **⚙️ Settings → AI Assistant** and select **`✨ Gemini`** *(Free)*, **`🚀 Antigravity`** *(Free, runs directly in your browser)*, or **`🧠 Claude`**.
+2. **Get Your API Key**:
+   - **For Gemini or Antigravity**: Click **`Get Free Key ↗`** at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → click **Create API key** → copy your `AIza...` key. *(Gemini & Antigravity automatically share the same key — paste it once!)*
+   - **For Claude**: Click **`Get API Key ↗`** at [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys) → create and copy your `sk-ant-...` key.
+   - *🔒 Privacy*: Your API key stays **100% locally in your browser** (`localStorage`). It is never uploaded to Firebase, GitHub, or shared with collaborators.
+3. **Click `Connect`**: Tasker Up! verifies the connection and automatically flips **Enable AI Interaction** **ON**.
+   - **Auto-Do Tasks**: Write any task (even with attached images or files!) and AI generates a deliverable & checklist automatically — or click the **🤖** icon on any task.
+   - **Team Projects & AI Chat**: Open any collaborative project folder and click **`Add AI`** in the top bar so AI works on project tasks and chats with everyone in **Project Chat**!
+
+> **🌍 Country / Region Availability Note:** If Google AI Studio or Antigravity says *"Country or region not supported"*, availability depends on local regulations and the country tied to your Google Account (you can check it at [policies.google.com/terms](https://policies.google.com/terms)). If Gemini's free tier isn't supported in your country yet, switch to **🧠 Claude** in Settings.
+
+---
+
+### Option 2 (Optional): Connect External Desktop & CLI Agents via MCP
+
+Lets external **Antigravity App/CLI**, **Gemini CLI**, or **Claude Desktop / Claude Code** read, add, and complete your Tasker Up! tasks directly:
+
+1. Click **Cloud Sync** (top right in Tasker Up!) and sign in so your workspace syncs with Firestore.
+2. Open **⚙️ Settings → AI Assistant → `Advanced: Connect External Desktop / CLI Agents`** and click **`Generate Key`** (`tu_live_...`).
+3. Pick the tab for **`Antigravity`**, **`Gemini CLI`**, or **`Claude`** and click **`Copy MCP Config`**.
+4. Clone the repo (`git clone https://github.com/keanunm/tasker-up.git`), replace `<path-to-tasker-up>/mcp/tasker-up-mcp.mjs` with your local path (requires Node.js 18+), and paste the JSON block into:
+   - **Antigravity**: `~/.gemini/config/mcp_config.json`
+   - **Gemini CLI**: `~/.gemini/settings.json`
+   - **Claude Desktop / Claude Code**: `claude_desktop_config.json` or `.mcp.json`
+5. *(Only if hosting your own Firebase project)* In **Firebase Console → Firestore Database → Rules**, allow hashed-key access on `mcp_workspaces` alongside your normal authenticated rules:
+   ```javascript
+   match /mcp_workspaces/{keyHash} {
+     allow read, write: if keyHash.size() == 64;
+   }
+   ```
+
+---
+
+### Option 3 (Optional): Local Antigravity Python SDK Bridge
+
+> *Note: On the GitHub Pages web version, **`🚀 Antigravity`** already runs directly in your browser using a Gemini API key. Only use this Python script if you are developing locally and specifically want to route through the `google-antigravity` Python SDK.*
+
+1. Install the SDK once:
+   ```bash
+   pip install google-antigravity
+   ```
+2. Set your Gemini key and start the local bridge:
+   ```bash
+   GEMINI_API_KEY="AIza..."
+   python tools/antigravity_bridge.py
+   ```
+3. In **⚙️ Settings → Antigravity → `Optional: Local Python SDK Bridge`**, verify URL `http://127.0.0.1:8765` and click **`Test Bridge`**.
+
+---
+
 ## 💎 Extra Features You'll Love
 
 - **☁️ Cloud Login & Multi-Device Sync**: Sign in with Google or Email/Password. Your tasks, project folders, and categories automatically sync in real-time across your phone, tablet, and computer with offline support.
+- **📎 Image & File Attachments with Lightbox Preview**: Attach images, PDFs, code, or documents via paperclip, drag-and-drop, or paste. View them full-screen with keyboard navigation (`←`/`→`/`Esc`) and download anytime.
+- **🤝 Whitelist Collaborative Projects & Real-Time Chat**: Invite teammates by email whitelist with Member/Visitor roles, share compact invite links, collaborate with live project chat, and click **Add AI** to bring an AI teammate into the project.
+- **🕒 Full Workspace Activity History**: Track tasks added/completed, folders and categories created/moved/removed, and collaborators joining/leaving/removed — filterable by category or project.
 - **🎙️ Voice Dictation**: Click the microphone icon to speak your tasks aloud (Speech-to-Text).
 - **🔊 Satisfying Audio Feedback**: Enjoy rewarding sound chimes when you check off items or create tasks (includes a quick mute toggle in the sidebar).
 - **⭐ Star & Priority Pinning**: Star your most important items to pin them to the top of your workspace.

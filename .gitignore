@@ -21,5 +21,7 @@ yarn-error.log*
 # Build outputs & temporary files
 dist/
 build/
+__pycache__/
+*.pyc
 *.tmp
 *.log

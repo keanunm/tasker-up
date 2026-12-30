@@ -16,7 +16,7 @@
   <link rel="alternate icon" href="favicon.svg">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=4.1">
+  <link rel="stylesheet" href="css/style.css?v=4.2">
 </head>
 <body class="theme-dark">
   <!-- Subtle ambient background glow -->
@@ -768,6 +768,10 @@
               <div class="settings-ai-title-row">
                 <h3 class="settings-section-title" data-i18n="sec_ai_title">AI Assistant</h3>
                 <span class="ai-status-pill is-disconnected" id="aiConnectionStatusPill">Not connected</span>
+                <button type="button" class="ai-guide-trigger-btn" id="openAiGuideBtn">
+                  <span>📖</span>
+                  <span data-i18n="btn_ai_guide">Step-by-Step Guide</span>
+                </button>
               </div>
               <p class="settings-section-desc" data-i18n="sec_ai_desc">Pick an AI, paste 1 key, and click Connect — no coding or terminal setup needed</p>
             </div>
@@ -1107,6 +1111,10 @@
               </div>
             </div>
             <div class="invite-ai-controls">
+              <button type="button" class="ai-guide-trigger-btn" id="openAiGuideFromInviteBtn" title="How to connect AI">
+                <span>📖</span>
+                <span data-i18n="btn_ai_guide">Step-by-Step Guide</span>
+              </button>
               <select id="modalProjectAiProviderSelect" class="custom-select ai-mini-select">
                 <option value="gemini">Gemini</option>
                 <option value="claude">Claude</option>
@@ -1284,6 +1292,167 @@
     </div>
   </div>
 
+  <!-- MODAL: AI CONNECTION STEP-BY-STEP GUIDE -->
+  <div class="modal-backdrop ai-guide-modal-backdrop" id="aiGuideModal" role="dialog" aria-modal="true" aria-labelledby="aiGuideModalTitle">
+    <div class="modal-card ai-guide-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="aiGuideModalTitle" data-i18n="ai_guide_title">How to Connect AI — Step-by-Step Guide</h2>
+          <p class="modal-subtitle" data-i18n="ai_guide_subtitle">Connect Gemini, Claude, or Antigravity to auto-do tasks and chat in your projects</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeAiGuideBtn" aria-label="Close guide">×</button>
+      </div>
+
+      <div class="ai-guide-tabs" id="aiGuideTabs" role="tablist" aria-label="AI Setup Guides">
+        <button type="button" class="ai-guide-tab-btn active" data-guide-tab="quick" role="tab" aria-selected="true">⚡ Quick Setup (30 sec)</button>
+        <button type="button" class="ai-guide-tab-btn" data-guide-tab="mcp" role="tab" aria-selected="false">🖥️ Desktop &amp; CLI Agents (MCP)</button>
+        <button type="button" class="ai-guide-tab-btn" data-guide-tab="sdk" role="tab" aria-selected="false">🐍 Local Python Bridge (Optional)</button>
+      </div>
+
+      <div class="ai-guide-body">
+        <!-- TAB 1: QUICK BROWSER SETUP -->
+        <div class="ai-guide-panel" id="aiGuidePanelQuick">
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">1</span>
+            <div class="ai-guide-step-content">
+              <h4>Open Settings &amp; Pick Your AI</h4>
+              <p>Click <strong>⚙️ Settings → AI Assistant</strong> and choose <strong>✨ Gemini</strong> <em>(Free)</em>, <strong>🚀 Antigravity</strong> <em>(Free, runs directly in your browser)</em>, or <strong>🧠 Claude</strong>.</p>
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">2</span>
+            <div class="ai-guide-step-content">
+              <h4>Get Your API Key</h4>
+              <ul>
+                <li><strong>For Gemini or Antigravity:</strong> Click <strong>Get Free Key ↗</strong> at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> → click <strong>Create API key</strong> → copy your <code>AIza...</code> key. <em>(Gemini &amp; Antigravity share the same key — paste it once!)</em></li>
+                <li><strong>For Claude:</strong> Click <strong>Get API Key ↗</strong> at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com/settings/keys</a> → create &amp; copy your <code>sk-ant-...</code> key.</li>
+              </ul>
+              <p class="ai-guide-privacy-note">🔒 <strong>100% Private:</strong> Your API key stays strictly inside your browser (<code>localStorage</code>). It is never uploaded to Firebase, GitHub, or shared with collaborators.</p>
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">3</span>
+            <div class="ai-guide-step-content">
+              <h4>Click Connect &amp; Start Using AI</h4>
+              <ul>
+                <li>Paste your key into Settings and click <strong>Connect</strong>. Tasker Up! tests the connection and automatically flips <strong>Enable AI Interaction</strong> <strong>ON</strong>.</li>
+                <li><strong>Auto-Do Tasks:</strong> Write any task (even with attached images or files!) and AI creates a deliverable &amp; checklist automatically — or click the <strong>🤖</strong> button on any task.</li>
+                <li><strong>Team Projects &amp; AI Chat:</strong> Open any collaborative project folder and click <strong>Add AI</strong> in the top bar so AI works on tasks and chats with everyone in <strong>Project Chat</strong>!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ai-guide-callout is-warn">
+            <span class="ai-guide-callout-icon">🌍</span>
+            <div>
+              <strong>Regional Availability Note:</strong> Seeing <em>"Country or region not supported"</em> on Google AI Studio or Antigravity? Availability depends on local regulations and the country tied to your Google Account (checkable at <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">policies.google.com/terms</a>). If Gemini's free tier isn't supported in your country yet, switch to <strong>🧠 Claude</strong> in Settings!
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EXTERNAL DESKTOP & CLI AGENTS (MCP) -->
+        <div class="ai-guide-panel" id="aiGuidePanelMcp" style="display: none;">
+          <div class="ai-guide-callout">
+            <span class="ai-guide-callout-icon">💡</span>
+            <div>
+              <strong>Optional Advanced Setup:</strong> Use this if you want external <strong>Antigravity App/CLI</strong>, <strong>Gemini CLI</strong>, or <strong>Claude Desktop / Claude Code</strong> to read, add, and complete your Tasker Up! tasks directly.
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">1</span>
+            <div class="ai-guide-step-content">
+              <h4>Sign In to Cloud Sync</h4>
+              <p>Click <strong>Cloud Sync</strong> in the top right of Tasker Up! and sign in so your workspace syncs with Firestore.</p>
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">2</span>
+            <div class="ai-guide-step-content">
+              <h4>Generate a Tasker Up! API Key</h4>
+              <p>Open <strong>⚙️ Settings → AI Assistant → Advanced: Connect External Desktop / CLI Agents</strong> and click <strong>Generate Key</strong> (<code>tu_live_...</code>).</p>
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">3</span>
+            <div class="ai-guide-step-content">
+              <h4>Copy the MCP Config Snippet</h4>
+              <p>Select the tab for <strong>Antigravity</strong>, <strong>Gemini CLI</strong>, or <strong>Claude</strong> and click <strong>Copy MCP Config</strong>.</p>
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">4</span>
+            <div class="ai-guide-step-content">
+              <h4>Paste Into Your Agent's Config File (Node.js 18+)</h4>
+              <p>Clone the repo (<code>git clone https://github.com/keanunm/tasker-up.git</code>), replace <code>&lt;path-to-tasker-up&gt;/mcp/tasker-up-mcp.mjs</code> with your local path, and paste the JSON block into:</p>
+              <ul>
+                <li><strong>Antigravity:</strong> <code>~/.gemini/config/mcp_config.json</code></li>
+                <li><strong>Gemini CLI:</strong> <code>~/.gemini/settings.json</code></li>
+                <li><strong>Claude Desktop / Claude Code:</strong> <code>claude_desktop_config.json</code> or <code>.mcp.json</code></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">5</span>
+            <div class="ai-guide-step-content">
+              <h4>Firestore Rule (Only If Self-Hosting Firebase)</h4>
+              <p>In <strong>Firebase Console → Firestore Database → Rules</strong>, allow hashed-key access on <code>mcp_workspaces</code> alongside your normal authenticated rules:</p>
+              <pre class="ai-guide-code">match /mcp_workspaces/{keyHash} {
+  allow read, write: if keyHash.size() == 64;
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: OPTIONAL LOCAL PYTHON SDK BRIDGE -->
+        <div class="ai-guide-panel" id="aiGuidePanelSdk" style="display: none;">
+          <div class="ai-guide-callout">
+            <span class="ai-guide-callout-icon">ℹ️</span>
+            <div>
+              <strong>Not Needed for the Web / GitHub Pages Version:</strong> On <a href="https://keanunm.github.io/tasker-up/" target="_blank" rel="noopener noreferrer">keanunm.github.io/tasker-up</a>, <strong>🚀 Antigravity</strong> already runs directly in your browser using a Gemini API key. Only use this Python bridge if you are developing locally and want to route through the <code>google-antigravity</code> Python SDK.
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">1</span>
+            <div class="ai-guide-step-content">
+              <h4>Install the Python SDK</h4>
+              <pre class="ai-guide-code">pip install google-antigravity</pre>
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">2</span>
+            <div class="ai-guide-step-content">
+              <h4>Set Your Key &amp; Start the Local Bridge</h4>
+              <pre class="ai-guide-code">GEMINI_API_KEY="AIza..."
+python tools/antigravity_bridge.py</pre>
+            </div>
+          </div>
+
+          <div class="ai-guide-step-card">
+            <span class="ai-guide-step-num">3</span>
+            <div class="ai-guide-step-content">
+              <h4>Test the Connection in Settings</h4>
+              <p>Open <strong>⚙️ Settings → Antigravity → Optional: Local Python SDK Bridge</strong>, confirm the URL is <code>http://127.0.0.1:8765</code>, and click <strong>Test Bridge</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer ai-guide-footer">
+        <button type="button" class="secondary-btn" id="aiGuideOpenSettingsBtn">Open AI Settings</button>
+        <button type="button" class="primary-btn" id="doneAiGuideBtn" data-i18n="btn_got_it">Got It!</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -1294,9 +1463,9 @@
 
   <!-- APPLICATION SCRIPTS -->
   <script src="js/firebase-config.js?v=2.3"></script>
-  <script src="js/attachments.js?v=4.1"></script>
-  <script src="js/ai-engine.js?v=4.1"></script>
-  <script src="js/cloud-sync.js?v=4.1"></script>
-  <script src="js/app.js?v=4.1"></script>
+  <script src="js/attachments.js?v=4.2"></script>
+  <script src="js/ai-engine.js?v=4.2"></script>
+  <script src="js/cloud-sync.js?v=4.2"></script>
+  <script src="js/app.js?v=4.2"></script>
 </body>
 </html>
