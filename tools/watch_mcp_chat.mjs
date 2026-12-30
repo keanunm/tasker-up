@@ -151,6 +151,10 @@ function collectPending(ws, seenIds, isInitialPoll) {
     }
     seenIds.add(key);
   }
+  const lastPersonalNonSys = [...personal].reverse().find(m => m && !m.isSystem);
+  if (isHumanMessage(lastPersonalNonSys) && !pendingPersonal.some(x => x.id === lastPersonalNonSys.id)) {
+    pendingPersonal.push(lastPersonalNonSys);
+  }
 
   const pendingProject = [];
   for (const f of folders) {
@@ -165,6 +169,13 @@ function collectPending(ws, seenIds, isInitialPoll) {
         msgs.push(m);
       }
       seenIds.add(key);
+    }
+    if (f.aiEnabled) {
+      const lastNonSys = [...f.chat].reverse().find(m => m && !m.isSystem);
+      const mentionOk = f.aiChatMode !== 'mention' || /@(ai|gemini|claude|antigravity)\b/i.test((lastNonSys && lastNonSys.text) || '');
+      if (isHumanMessage(lastNonSys) && mentionOk && !msgs.some(x => x.id === lastNonSys.id)) {
+        msgs.push(lastNonSys);
+      }
     }
     if (msgs.length) {
       pendingProject.push({ folderId: f.id, folderName: f.name, aiEnabled: !!f.aiEnabled, messages: msgs });
@@ -258,7 +269,7 @@ function callMcpTool(creds, toolName, args) {
 }
 
 async function runWatch(creds, flags) {
-  const timeoutSec = Math.max(5, Number(flags.timeout) || 1800);
+  const timeoutSec = Math.max(5, Number(flags.timeout) || 86400);
   const intervalMs = Math.max(500, Number(flags.interval) || 2000);
   const deadline = Date.now() + timeoutSec * 1000;
   const seenIds = new Set();

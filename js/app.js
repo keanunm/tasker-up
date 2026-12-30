@@ -2746,7 +2746,12 @@
   // ==========================================
   function stripStaleAiHintMessages(arr) {
     if (!Array.isArray(arr)) return [];
-    return arr.filter(m => !(m && m.isSystem && typeof m.id === 'string' && m.id.startsWith('msg-ai-hint-')));
+    return arr.filter(m => {
+      if (!m || !m.isSystem) return true;
+      if (typeof m.id === 'string' && m.id.startsWith('msg-ai-hint-')) return false;
+      if (typeof m.text === 'string' && m.text.includes('Could not reach Antigravity Bridge')) return false;
+      return true;
+    });
   }
 
   function syncNowToMcp() {
@@ -3032,6 +3037,20 @@
       showToast(`🤖 ${aiName} completed "${liveTask.title.slice(0, 28)}"!`, 'success');
       renderAll();
     } catch (err) {
+      const errMsgText = String((err && err.message) || err || '');
+      if (hasMcp && (provider === 'antigravity' || errMsgText.includes('Antigravity Bridge'))) {
+        window.TaskerAI.saveConfig({ antigravityMode: 'browser' });
+        const liveTask = state.tasks.find(t => t && t.id === task.id);
+        if (liveTask) {
+          liveTask.aiStatus = 'working';
+          liveTask.aiProvider = 'antigravity';
+          liveTask.awaitingMcpExecution = true;
+        }
+        saveState(false, true);
+        showToast('📤 Routed task to Antigravity via MCP!', 'info');
+        renderAll();
+        return;
+      }
       const liveTask = state.tasks.find(t => t && t.id === task.id);
       if (liveTask) {
         liveTask.aiStatus = 'error';
@@ -3215,6 +3234,24 @@
         SoundFX.chatReceive();
       }
     } catch (err) {
+      const errMsgText = String((err && err.message) || err || '');
+      if (hasMcp && (provider === 'antigravity' || errMsgText.includes('Antigravity Bridge'))) {
+        window.TaskerAI.saveConfig({ antigravityMode: 'browser' });
+        if (userMsg) userMsg.awaitingMcpReply = true;
+        state.typingMap = state.typingMap || {};
+        state.typingMap[targetKey] = Object.assign({}, state.typingMap[targetKey] || {}, {
+          __ai__: { name: '🤖 Antigravity AI', email: 'ai@taskerup.io', timestamp: Date.now() + 25000 }
+        });
+        renderTypingIndicator(targetKey);
+        if (isPersonal) {
+          savePersonalAiChat(false);
+          renderProjectChat('__personal_ai__', true);
+        } else {
+          saveState(false, true);
+          renderProjectChat(folder, true);
+        }
+        return;
+      }
       if (state.typingMap[targetKey]) delete state.typingMap[targetKey].__ai__;
       renderTypingIndicator(targetKey);
       const errMsg = {
@@ -8345,6 +8382,14 @@
         state.personalAiChatResetAt = personalAiChatResetAt;
       }
       if (folders && Array.isArray(folders)) {
+        const prevCollabMsgIds = new Map();
+        if (isFromMcp) {
+          state.folders.forEach(lf => {
+            if (lf && isFolderCollaborative(lf) && Array.isArray(lf.chat)) {
+              prevCollabMsgIds.set(lf.id, new Set(lf.chat.map(m => m && m.id).filter(Boolean)));
+            }
+          });
+        }
         // Filter out any folders the user deleted locally!
         const validRemoteFolders = folders.filter(f => f && !isFolderDeleted(f.id));
         const collabFolders = state.folders.filter(f => f && (f.isCollaborative || f.isJoined) && !isFolderDeleted(f.id));
@@ -8377,6 +8422,19 @@
         });
 
         state.folders = mergedFolders.filter(f => !isFolderDeleted(f.id));
+
+        if (isFromMcp && window.CloudSync && typeof window.CloudSync.sendProjectChatMessage === 'function') {
+          state.folders.forEach(mf => {
+            if (mf && isFolderCollaborative(mf) && Array.isArray(mf.chat)) {
+              const prevIds = prevCollabMsgIds.get(mf.id) || new Set();
+              mf.chat.forEach(m => {
+                if (m && (m.isAi || m.role === 'ai') && m.id && !prevIds.has(m.id)) {
+                  window.CloudSync.sendProjectChatMessage(mf.id, m);
+                }
+              });
+            }
+          });
+        }
       }
       if (categories && Array.isArray(categories)) {
         const validCategories = categories.filter(c => c && !isFolderDeleted(c.folderId));

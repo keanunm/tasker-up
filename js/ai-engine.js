@@ -9,6 +9,7 @@
 
   const CONFIG_KEY = 'tasker_up_ai_config_v1';
   const SECRETS_KEY = 'tasker_up_ai_secrets_v1';
+  let bridgeVerifiedThisSession = false;
 
   const DEFAULT_CONFIG = {
     interactiveEnabled: false,
@@ -87,7 +88,10 @@
     if (p === 'gemini') return !!(sec.geminiKey && sec.geminiKey.trim());
     if (p === 'claude') return !!(sec.claudeKey && sec.claudeKey.trim());
     if (p === 'antigravity') {
-      if (cfg.antigravityMode === 'bridge') return !!(cfg.antigravityUrl && cfg.antigravityUrl.trim());
+      if (cfg.antigravityMode === 'bridge') {
+        if (!bridgeVerifiedThisSession && isMcpBridgeActive()) return false;
+        return !!(cfg.antigravityUrl && cfg.antigravityUrl.trim());
+      }
       return !!(sec.geminiKey && sec.geminiKey.trim());
     }
     return false;
@@ -96,7 +100,7 @@
   function getAntigravityEffectiveMode() {
     const cfg = getConfig();
     const sec = getSecrets();
-    if (cfg.antigravityMode === 'bridge') return 'bridge';
+    if (cfg.antigravityMode === 'bridge' && (bridgeVerifiedThisSession || !isMcpBridgeActive())) return 'bridge';
     if (sec.geminiKey && sec.geminiKey.trim()) return 'browser';
     if (isMcpBridgeActive()) return 'mcp';
     return 'browser';
@@ -509,6 +513,7 @@
           }
           const resp = await fetch(`${baseUrl}/api/health`, { method: 'GET', headers });
           if (!resp.ok) throw new Error(`Health check returned ${resp.status}`);
+          bridgeVerifiedThisSession = true;
           const data = await resp.json().catch(() => ({}));
           return { ok: true, provider: p, model: data.model || 'antigravity-sdk', reply: data.status || 'Connected' };
         }
