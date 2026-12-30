@@ -118,12 +118,23 @@
   // ==========================================
   // 3. AUTH STATE & FIRESTORE REAL-TIME SYNC
   // ==========================================
+  let unsubscribeMcpBridge = null;
+  let activeMcpKeyHash = '';
+  let isMcpSaving = false;
+
   function handleAuthStateChange(user) {
     currentUser = user;
     if (user) {
       updateUIUserLoggedIn(user);
       startFirestoreSync(user);
       startSharedProjectsDiscovery(user);
+      if (window.TaskerAI && typeof window.TaskerAI.getConfig === 'function') {
+        const aiCfg = window.TaskerAI.getConfig();
+        if (aiCfg && aiCfg.mcpKeyHash) {
+          startMcpBridge(aiCfg.mcpKeyHash);
+        }
+      }
+      window.dispatchEvent(new CustomEvent('tasker:cloud-ready', { detail: { user } }));
       showToast(`👋 Welcome, ${user.displayName || user.email}!`, 'success');
     } else {
       stopFirestoreSync();
@@ -197,6 +208,10 @@
       unsubscribeSharedProjects();
       unsubscribeSharedProjects = null;
     }
+    if (unsubscribeMcpBridge) {
+      unsubscribeMcpBridge();
+      unsubscribeMcpBridge = null;
+    }
   }
 
   /**
@@ -235,6 +250,52 @@
     return val;
   }
 
+  /**
+   * Ensures a Firestore document payload stays well below Firestore's 1 MiB document limit.
+   * Strips inlineData from task attachments first, then strips oldest thumbUrls if still oversized.
+   */
+  function enforceFirestoreDocBudget(docData, maxBytes = 850000) {
+    if (!docData || typeof docData !== 'object') return docData;
+    const estimateSize = (obj) => {
+      try {
+        return JSON.stringify(obj).length;
+      } catch (e) {
+        return 0;
+      }
+    };
+    if (estimateSize(docData) <= maxBytes) return docData;
+
+    // Pass 1: strip inlineData from attachments (full blobs live in attachment_blobs subcollection / IndexedDB)
+    if (Array.isArray(docData.tasks)) {
+      docData.tasks.forEach(t => {
+        if (t && Array.isArray(t.attachments)) {
+          t.attachments = t.attachments.map(a => {
+            if (!a) return a;
+            const copy = Object.assign({}, a);
+            delete copy.dataUrl;
+            delete copy.inlineData;
+            return copy;
+          });
+        }
+      });
+    }
+    if (estimateSize(docData) <= maxBytes) return docData;
+
+    // Pass 2: strip thumbUrls starting from the end of the array
+    if (Array.isArray(docData.tasks)) {
+      for (let i = docData.tasks.length - 1; i >= 0; i--) {
+        const t = docData.tasks[i];
+        if (t && Array.isArray(t.attachments)) {
+          t.attachments.forEach(a => {
+            if (a && a.thumbUrl) a.thumbUrl = null;
+          });
+          if (estimateSize(docData) <= maxBytes) break;
+        }
+      }
+    }
+    return docData;
+  }
+
   async function uploadCurrentWorkspaceToCloud(isInitial = false) {
     if (!db || !currentUser) return;
 
@@ -259,7 +320,7 @@
       const rawHistory = payload.history || [];
       const rawHistoryClearedAt = payload.historyClearedAt || 0;
 
-      const docData = sanitizeForFirestore({
+      const docData = enforceFirestoreDocBudget(sanitizeForFirestore({
         tasks: rawTasks,
         folders: rawFolders,
         categories: rawCategories,
@@ -267,9 +328,20 @@
         historyClearedAt: rawHistoryClearedAt,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
         deviceInfo: (navigator && navigator.userAgent) ? navigator.userAgent : 'web'
-      });
+      }));
 
       await docRef.set(docData, { merge: true });
+
+      // Mirror updates into MCP bridge document if active
+      if (activeMcpKeyHash) {
+        syncMcpWorkspace(activeMcpKeyHash, {
+          tasks: rawTasks,
+          folders: rawFolders,
+          categories: rawCategories,
+          history: rawHistory,
+          historyClearedAt: rawHistoryClearedAt
+        });
+      }
 
       lastSyncedTimestamp = Date.now();
       updateUIStatus('synced', 'Synced just now');
@@ -501,13 +573,21 @@
     if (!container) return;
 
     const toast = document.createElement('div');
-    toast.className = `toast toast-${type}`;
-    
+    toast.className = `toast ${type}`;
+
     let icon = 'ℹ️';
     if (type === 'success') icon = '✅';
-    if (type === 'error') icon = '⚠️';
-    
-    toast.innerHTML = `<span class="toast-icon">${icon}</span><span class="toast-msg">${message}</span>`;
+    if (type === 'warning') icon = '⚠️';
+    if (type === 'error') icon = '🛑';
+
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'toast-icon';
+    iconSpan.textContent = icon;
+    const msgSpan = document.createElement('span');
+    msgSpan.className = 'toast-msg';
+    msgSpan.textContent = String(message || '');
+    toast.appendChild(iconSpan);
+    toast.appendChild(msgSpan);
     container.appendChild(toast);
 
     setTimeout(() => {
@@ -540,7 +620,8 @@
     // Mobile cloud button
     const mobileCloudBtn = document.getElementById('mobileCloudBtn');
     if (mobileCloudBtn) {
-      mobileCloudBtn.addEventListener('click', () => {
+      mobileCloudBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         if (currentUser) {
           toggleAccountMenu();
         } else {
@@ -553,8 +634,12 @@
     document.addEventListener('click', (e) => {
       const menu = document.getElementById('cloudAccountMenu');
       const btn = document.getElementById('cloudSyncBtn');
+      const mBtn = document.getElementById('mobileCloudBtn');
       if (menu && menu.classList.contains('active')) {
-        if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        const insideMenu = menu.contains(e.target);
+        const insideBtn = btn && btn.contains(e.target);
+        const insideMobile = mBtn && mBtn.contains(e.target);
+        if (!insideMenu && !insideBtn && !insideMobile) {
           closeAccountMenu();
         }
       }
@@ -682,13 +767,27 @@
         notes: t.notes || '',
         folderId: folder.id,
         categoryId: t.categoryId || null,
-        priority: t.priority || 'normal',
+        priority: t.priority === 'normal' ? 'medium' : (t.priority || 'medium'),
         dueDate: t.dueDate || null,
         completed: !!t.completed,
         completedAt: t.completedAt || null,
         completedBy: t.completedBy || null,
+        createdBy: t.createdBy || null,
         memberCompleted: !!t.memberCompleted,
         starred: !!t.starred,
+        attachments: Array.isArray(t.attachments)
+          ? t.attachments.map(a => {
+              if (!a) return null;
+              const copy = Object.assign({}, a);
+              delete copy.dataUrl;
+              return copy;
+            }).filter(Boolean)
+          : [],
+        aiStatus: t.aiStatus || null,
+        aiProvider: t.aiProvider || null,
+        aiSummary: t.aiSummary || null,
+        aiOutput: t.aiOutput || null,
+        aiSteps: Array.isArray(t.aiSteps) ? t.aiSteps : [],
         createdAt: t.createdAt || Date.now()
       }));
 
@@ -730,6 +829,13 @@
         members: folder.members || [],
         whitelist: folder.whitelist || [],
         kickedEmails: folder.kickedEmails || [],
+        deletedTaskIds: Array.isArray(folder.deletedTaskIds) ? folder.deletedTaskIds.slice(-200) : [],
+        deletedCategoryIds: Array.isArray(folder.deletedCategoryIds) ? folder.deletedCategoryIds.slice(-100) : [],
+        chatResetAt: folder.chatResetAt || 0,
+        aiEnabled: !!folder.aiEnabled,
+        aiProvider: folder.aiProvider || null,
+        aiName: folder.aiName || null,
+        aiChatMode: folder.aiChatMode || 'all',
         updatedAt: Date.now()
       });
 
@@ -738,16 +844,19 @@
       const cleanTasks = sanitizeForFirestore(safeTasks);
       const cleanCats = sanitizeForFirestore(safeCats);
 
-      const projectData = sanitizeForFirestore({
+      const projectData = enforceFirestoreDocBudget(sanitizeForFirestore({
         folder: cleanFolder,
         whitelist: folder.whitelist || [],
         memberEmails: cleanMemberEmails,
         kickedEmails: cleanKickedEmails,
+        deletedTaskIds: Array.isArray(folder.deletedTaskIds) ? folder.deletedTaskIds.slice(-200) : [],
+        deletedCategoryIds: Array.isArray(folder.deletedCategoryIds) ? folder.deletedCategoryIds.slice(-100) : [],
+        chatResetAt: folder.chatResetAt || 0,
         tasks: cleanTasks,
         categories: cleanCats,
         updatedAt: Date.now(),
         updatedBy: currentUser ? (currentUser.displayName || currentUser.email || 'user') : 'user'
-      });
+      }));
 
       await docRef.set(projectData, { merge: true });
     } catch (err) {
@@ -919,7 +1028,7 @@
    * Atomically appends a chat message to a collaborative project using Firestore's arrayUnion.
    * Eliminates chat message overwrite race conditions between simultaneous senders.
    */
-  async function sendProjectChatMessage(folderId, message) {
+  async function sendProjectChatMessage(folderId, message, fallbackSyncFn = null) {
     if (!db || !folderId || !message) return;
     const cleanMsg = sanitizeForFirestore(message);
     const docRef = db.collection('shared_projects').doc(folderId);
@@ -930,8 +1039,13 @@
       });
     } catch (err) {
       try {
+        // Ensure full project metadata exists before appending chat message
+        if (typeof fallbackSyncFn === 'function') {
+          await fallbackSyncFn();
+        }
         await docRef.set({
           folder: {
+            id: folderId,
             chat: firebase.firestore.FieldValue.arrayUnion(cleanMsg)
           },
           updatedAt: Date.now()
@@ -943,16 +1057,18 @@
   }
 
   /**
-   * Resets the project chat array (e.g. when starting a New Chat session).
+   * Resets the project chat array (e.g. when starting a New Chat session) with a persistent resetAt timestamp.
    */
-  async function resetProjectChat(folderId, initialMsg) {
+  async function resetProjectChat(folderId, initialMsg, resetAt = Date.now()) {
     if (!db || !folderId) return;
     try {
       const docRef = db.collection('shared_projects').doc(folderId);
       const chatArray = initialMsg ? [sanitizeForFirestore(initialMsg)] : [];
       await docRef.set({
+        chatResetAt: resetAt,
         folder: {
-          chat: chatArray
+          chat: chatArray,
+          chatResetAt: resetAt
         },
         updatedAt: Date.now()
       }, { merge: true });
@@ -1021,6 +1137,127 @@
   }
 
   // ==========================================
+  // 7. ATTACHMENT BLOB SUBCOLLECTION SYNC
+  // ==========================================
+  const BLOB_CHUNK_SIZE = 650000;
+
+  async function saveAttachmentBlob(attId, dataUrl, folderId = null) {
+    if (!db || !attId || !dataUrl) return false;
+    const chunks = [];
+    for (let i = 0; i < dataUrl.length; i += BLOB_CHUNK_SIZE) {
+      chunks.push(dataUrl.slice(i, i + BLOB_CHUNK_SIZE));
+    }
+    const payload = { id: attId, chunks, updatedAt: Date.now() };
+    let savedAny = false;
+    try {
+      if (folderId) {
+        await db.collection('shared_projects').doc(folderId).collection('attachment_blobs').doc(attId).set(payload);
+        savedAny = true;
+      }
+    } catch (e) {}
+    try {
+      if (currentUser && currentUser.uid) {
+        await db.collection('users').doc(currentUser.uid).collection('workspace').doc('main').collection('attachment_blobs').doc(attId).set(payload);
+        savedAny = true;
+      }
+    } catch (e) {}
+    return savedAny;
+  }
+
+  async function fetchAttachmentBlob(attId, folderId = null) {
+    if (!db || !attId) return null;
+    if (folderId) {
+      try {
+        const doc = await db.collection('shared_projects').doc(folderId).collection('attachment_blobs').doc(attId).get();
+        if (doc && doc.exists) {
+          const data = doc.data();
+          if (data && Array.isArray(data.chunks)) return data.chunks.join('');
+        }
+      } catch (e) {}
+    }
+    if (currentUser && currentUser.uid) {
+      try {
+        const doc = await db.collection('users').doc(currentUser.uid).collection('workspace').doc('main').collection('attachment_blobs').doc(attId).get();
+        if (doc && doc.exists) {
+          const data = doc.data();
+          if (data && Array.isArray(data.chunks)) return data.chunks.join('');
+        }
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  // ==========================================
+  // 8. MCP WORKSPACE BRIDGE (Antigravity / Gemini CLI / Claude)
+  // ==========================================
+  async function syncMcpWorkspace(keyHash, payload) {
+    if (!db || !keyHash || !payload) return false;
+    try {
+      isMcpSaving = true;
+      const docRef = db.collection('mcp_workspaces').doc(keyHash);
+      const data = enforceFirestoreDocBudget(sanitizeForFirestore({
+        tasks: payload.tasks || [],
+        folders: payload.folders || [],
+        categories: payload.categories || [],
+        history: payload.history || [],
+        historyClearedAt: payload.historyClearedAt || 0,
+        updatedAt: Date.now(),
+        updatedBy: 'browser'
+      }));
+      await docRef.set(data, { merge: true });
+      return true;
+    } catch (err) {
+      console.warn('syncMcpWorkspace failed', err);
+      return false;
+    } finally {
+      setTimeout(() => { isMcpSaving = false; }, 500);
+    }
+  }
+
+  function startMcpBridge(keyHash) {
+    if (!db || !keyHash) return;
+    if (activeMcpKeyHash === keyHash && unsubscribeMcpBridge) return;
+    if (unsubscribeMcpBridge) {
+      try { unsubscribeMcpBridge(); } catch (e) {}
+      unsubscribeMcpBridge = null;
+    }
+    activeMcpKeyHash = keyHash;
+    try {
+      unsubscribeMcpBridge = db.collection('mcp_workspaces').doc(keyHash).onSnapshot((doc) => {
+        if (isMcpSaving || !doc || !doc.exists) return;
+        const data = doc.data();
+        if (data && data.updatedBy === 'mcp') {
+          window.dispatchEvent(new CustomEvent('tasker:remote-update', {
+            detail: {
+              tasks: Array.isArray(data.tasks) ? data.tasks : [],
+              folders: Array.isArray(data.folders) ? data.folders : [],
+              categories: Array.isArray(data.categories) ? data.categories : [],
+              history: Array.isArray(data.history) ? data.history : undefined,
+              historyClearedAt: data.historyClearedAt || 0,
+              lastSynced: data.updatedAt || Date.now(),
+              source: 'mcp'
+            }
+          }));
+        }
+      }, (err) => {
+        console.debug('MCP bridge listener note:', err.message);
+      });
+    } catch (e) {}
+  }
+
+  async function revokeMcpBridge(keyHash) {
+    if (unsubscribeMcpBridge) {
+      try { unsubscribeMcpBridge(); } catch (e) {}
+      unsubscribeMcpBridge = null;
+    }
+    if (activeMcpKeyHash === keyHash) activeMcpKeyHash = '';
+    if (!db || !keyHash) return;
+    try {
+      await db.collection('mcp_workspaces').doc(keyHash).delete();
+    } catch (e) {}
+  }
+
+  // ==========================================
   // EXPORT
   // ==========================================
   window.CloudSync = {
@@ -1035,9 +1272,15 @@
     unshareCollaborativeProject,
     deleteCollaborativeProject,
     listenToCollaborativeProject,
+    stopListeningToCollaborativeProject,
     getCollaborativeProject,
     sendProjectChatMessage,
     resetProjectChat,
-    setTypingStatus
+    setTypingStatus,
+    saveAttachmentBlob,
+    fetchAttachmentBlob,
+    startMcpBridge,
+    syncMcpWorkspace,
+    revokeMcpBridge
   };
 })();

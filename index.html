@@ -16,7 +16,7 @@
   <link rel="alternate icon" href="favicon.svg">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="stylesheet" href="css/style.css?v=4.0">
 </head>
 <body class="theme-dark">
   <!-- Subtle ambient background glow -->
@@ -73,7 +73,7 @@
           </button>
           <button class="nav-item" data-view="important">
             <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
-            <span class="nav-label">Starred / Priority</span>
+            <span class="nav-label" data-i18n="view_important">Starred / Priority</span>
             <span class="nav-count" id="count-important">0</span>
           </button>
           <button class="nav-item" data-view="completed">
@@ -134,6 +134,10 @@
               <button type="button" class="header-action-pill-btn toggle-collab-btn" id="toggleCollabBtn" title="Toggle collaboration for this project">
                 <span id="toggleCollabIcon">👥</span>
                 <span id="toggleCollabText">Enable Collab</span>
+              </button>
+              <button type="button" class="header-action-pill-btn toggle-ai-collab-btn" id="toggleProjectAiBtn" title="Add or toggle AI Assistant in this project" style="display: none;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+                <span id="toggleProjectAiText" data-i18n="btn_add_ai_project">Add AI</span>
               </button>
               <button type="button" class="header-action-pill-btn" id="viewHeaderInviteBtn" title="Invite Member to this project">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
@@ -238,6 +242,10 @@
                 autocomplete="off"
               ></textarea>
               <div class="entry-action-buttons">
+                <button type="button" class="tool-btn" id="entryAttachBtn" title="Attach images or files" aria-label="Attach images or files">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                </button>
+                <input type="file" id="entryAttachmentInput" multiple style="display: none;">
                 <button type="button" class="tool-btn" id="voiceInputBtn" title="Voice dictation (speech-to-text)">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
                 </button>
@@ -247,6 +255,9 @@
                 </button>
               </div>
             </div>
+
+            <!-- PENDING ATTACHMENTS PREVIEW -->
+            <div class="entry-attachments-preview" id="entryAttachmentsPreview" style="display: none;"></div>
 
             <!-- SMART CHIPS & SELECTORS BAR -->
             <div class="entry-meta-bar">
@@ -601,6 +612,19 @@
           <textarea id="editTaskNotesInput" rows="4" placeholder="Add additional details, links, or sub-notes..."></textarea>
         </div>
 
+        <div class="form-group" id="editTaskAttachmentsGroup">
+          <label data-i18n="btn_attach">Attachments</label>
+          <div class="attachment-dropzone" id="editTaskAttachmentDropzone" tabindex="0" role="button" aria-label="Attach images or files">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <div class="dropzone-text-wrap">
+              <span class="dropzone-primary" data-i18n="attach_drop_prompt">Attach images or files (click, drop, or paste)</span>
+              <span class="dropzone-hint">PNG, JPG, WebP, GIF, PDF, Markdown, Code, CSV, ZIP • Max 10 MB per file</span>
+            </div>
+            <input type="file" id="editTaskAttachmentInput" multiple style="display: none;">
+          </div>
+          <div class="edit-task-attachments-list" id="editTaskAttachmentsList"></div>
+        </div>
+
         <div class="form-row-grid">
           <div class="form-group">
             <label for="editTaskFolderSelect">Project Folder</label>
@@ -731,6 +755,131 @@
               <span class="slider"></span>
             </label>
             <span class="settings-toggle-status" id="settingsSoundStatusLabel" data-i18n="sound_enabled">Enabled</span>
+          </div>
+        </div>
+
+        <!-- 2B. AI Assistant & Agent Integrations (Gemini, Claude & Antigravity) -->
+        <div class="settings-section" id="settingsAiSection">
+          <div class="settings-section-header">
+            <span class="settings-section-icon settings-ai-svg-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+            </span>
+            <div class="settings-section-meta">
+              <h3 class="settings-section-title" data-i18n="sec_ai_title">AI Assistant &amp; Agent Integrations</h3>
+              <p class="settings-section-desc" data-i18n="sec_ai_desc">Connect Gemini, Claude, or Antigravity to execute tasks automatically and chat with you</p>
+            </div>
+          </div>
+
+          <div class="settings-ai-body">
+            <!-- Master Toggle -->
+            <div class="settings-ai-toggle-row">
+              <label class="settings-switch" for="settingsAiInteractToggle">
+                <input type="checkbox" id="settingsAiInteractToggle">
+                <span class="slider"></span>
+              </label>
+              <span class="settings-toggle-status" id="settingsAiStatusLabel" data-i18n="ai_interact_toggle">Enable AI Interaction (Auto-do tasks &amp; AI Chat)</span>
+            </div>
+
+            <label class="ai-checkbox-row" for="settingsAiAutoCompleteToggle">
+              <input type="checkbox" id="settingsAiAutoCompleteToggle" checked>
+              <span data-i18n="ai_autocomplete_toggle">Mark tasks completed automatically when AI finishes them</span>
+            </label>
+
+            <!-- Active Provider -->
+            <div class="form-group">
+              <label for="settingsAiProviderSelect">Active AI Provider</label>
+              <select id="settingsAiProviderSelect" class="custom-select settings-select">
+                <option value="gemini">Google Gemini (API Key)</option>
+                <option value="claude">Anthropic Claude (API Key)</option>
+                <option value="antigravity">Google Antigravity (Local SDK Bridge)</option>
+              </select>
+            </div>
+
+            <!-- Gemini Panel -->
+            <div class="ai-provider-panel" id="aiPanelGemini">
+              <div class="form-group">
+                <label for="settingsGeminiKeyInput">Gemini API Key (stored locally only)</label>
+                <div class="ai-key-input-row">
+                  <input type="password" id="settingsGeminiKeyInput" class="custom-input" placeholder="AIza..." autocomplete="off">
+                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsGeminiKeyInput" title="Show/Hide Key">👁</button>
+                  <button type="button" class="primary-btn ai-test-btn" id="testGeminiKeyBtn">Save &amp; Test</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="settingsGeminiModelInput">Gemini Model</label>
+                <select id="settingsGeminiModelInput" class="custom-select">
+                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                  <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                  <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Claude Panel -->
+            <div class="ai-provider-panel" id="aiPanelClaude" style="display: none;">
+              <div class="form-group">
+                <label for="settingsClaudeKeyInput">Claude API Key (stored locally only)</label>
+                <div class="ai-key-input-row">
+                  <input type="password" id="settingsClaudeKeyInput" class="custom-input" placeholder="sk-ant-..." autocomplete="off">
+                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsClaudeKeyInput" title="Show/Hide Key">👁</button>
+                  <button type="button" class="primary-btn ai-test-btn" id="testClaudeKeyBtn">Save &amp; Test</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="settingsClaudeModelInput">Claude Model</label>
+                <select id="settingsClaudeModelInput" class="custom-select">
+                  <option value="claude-sonnet-5-6">claude-sonnet-5-6</option>
+                  <option value="claude-haiku-5-5">claude-haiku-5-5</option>
+                  <option value="claude-opus-5-6">claude-opus-5-6</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Antigravity Panel -->
+            <div class="ai-provider-panel" id="aiPanelAntigravity" style="display: none;">
+              <div class="form-group">
+                <label for="settingsAntigravityUrlInput">Local Bridge URL</label>
+                <div class="ai-key-input-row">
+                  <input type="text" id="settingsAntigravityUrlInput" class="custom-input" value="http://127.0.0.1:8765" autocomplete="off">
+                  <button type="button" class="primary-btn ai-test-btn" id="testAntigravityBtn">Test Bridge</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="settingsAntigravityTokenInput">Optional Bridge Token</label>
+                <div class="ai-key-input-row">
+                  <input type="password" id="settingsAntigravityTokenInput" class="custom-input" placeholder="Optional bearer token" autocomplete="off">
+                  <button type="button" class="secondary-btn ai-eye-btn" data-toggle-secret="settingsAntigravityTokenInput" title="Show/Hide Token">👁</button>
+                </div>
+              </div>
+              <p class="form-hint ai-bridge-hint">Start the local SDK bridge: <code>python tools/antigravity_bridge.py</code></p>
+            </div>
+
+            <div class="ai-test-result" id="settingsAiTestResult" style="display: none;"></div>
+
+            <!-- Tasker Up! MCP Server & API Key Sub-card -->
+            <div class="mcp-bridge-card">
+              <div class="mcp-bridge-header">
+                <div>
+                  <strong class="mcp-bridge-title">MCP Server &amp; Tasker Up! API Key</strong>
+                  <p class="mcp-bridge-desc">Connect external Antigravity, Gemini CLI, or Claude directly to your workspace.</p>
+                </div>
+                <div class="mcp-key-btns">
+                  <button type="button" class="primary-btn mcp-sm-btn" id="generateMcpKeyBtn">Generate Key</button>
+                  <button type="button" class="danger-btn mcp-sm-btn" id="revokeMcpKeyBtn" style="display: none;">Revoke</button>
+                </div>
+              </div>
+              <div class="ai-key-input-row" id="mcpKeyDisplayRow" style="display: none;">
+                <input type="text" id="mcpApiKeyDisplay" class="invite-link-input" readonly>
+                <button type="button" class="copy-invite-link-btn" id="copyMcpKeyBtn">Copy Key</button>
+              </div>
+              <div class="view-mode-toggle mcp-client-tabs" id="mcpClientTabs">
+                <button type="button" class="view-btn active" data-mcp-client="antigravity">Antigravity</button>
+                <button type="button" class="view-btn" data-mcp-client="gemini">Gemini CLI</button>
+                <button type="button" class="view-btn" data-mcp-client="claude">Claude</button>
+              </div>
+              <pre class="mcp-config-box" id="mcpConfigPreview"></pre>
+              <button type="button" class="secondary-btn mcp-copy-cfg-btn" id="copyMcpConfigBtn">Copy MCP Config</button>
+            </div>
           </div>
         </div>
 
@@ -904,6 +1053,27 @@
           </button>
         </form>
 
+        <!-- Project AI Teammate Card -->
+        <div class="invite-ai-card" id="inviteAiTeammateCard">
+          <div class="invite-ai-header">
+            <div class="invite-ai-title-wrap">
+              <span class="invite-ai-avatar">🤖</span>
+              <div>
+                <strong class="invite-link-title">Project AI Teammate</strong>
+                <p class="invite-link-desc" id="inviteAiStatusDesc">Add an AI teammate to automatically do tasks and chat with everyone in this project.</p>
+              </div>
+            </div>
+            <div class="invite-ai-controls">
+              <select id="modalProjectAiProviderSelect" class="custom-select ai-mini-select">
+                <option value="gemini">Gemini</option>
+                <option value="claude">Claude</option>
+                <option value="antigravity">Antigravity</option>
+              </select>
+              <button type="button" class="primary-btn mcp-sm-btn" id="modalToggleProjectAiBtn">Add AI</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Whitelisted Emails & Current Members -->
         <div class="project-members-section">
           <div class="members-header">
@@ -954,8 +1124,11 @@
 
       <!-- User identity bar -->
       <div class="chat-user-bar">
-        <span>Chatting as:</span>
-        <span class="chat-user-badge" id="chatUserIdentity">You</span>
+        <div class="chat-user-left">
+          <span>Chatting as:</span>
+          <span class="chat-user-badge" id="chatUserIdentity">You</span>
+        </div>
+        <button type="button" class="chat-ai-mode-chip" id="chatAiModeBtn" style="display: none;" title="Switch when AI replies in project chat">🤖 AI: All Messages</button>
       </div>
 
       <!-- Messages Body -->
@@ -976,7 +1149,7 @@
       </div>
 
       <!-- Message Input Form -->
-      <form id="chatMessageForm" class="chat-input-form" onsubmit="event.preventDefault(); return false;">
+      <form id="chatMessageForm" class="chat-input-form">
         <input 
           type="text" 
           id="chatMessageInput" 
@@ -1044,6 +1217,30 @@
     </div>
   </div>
 
+  <!-- MODAL: ATTACHMENT LIGHTBOX PREVIEW -->
+  <div class="modal-backdrop attachment-lightbox-backdrop" id="attachmentPreviewModal" role="dialog" aria-modal="true" aria-labelledby="attPreviewTitle">
+    <div class="attachment-lightbox-card">
+      <div class="attachment-lightbox-header">
+        <div class="att-lightbox-info">
+          <h3 class="att-lightbox-title" id="attPreviewTitle">Attachment</h3>
+          <span class="att-lightbox-meta" id="attPreviewMeta"></span>
+        </div>
+        <div class="att-lightbox-actions">
+          <button type="button" class="secondary-btn att-dl-btn" id="attPreviewDownloadBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span data-i18n="btn_download">Download</span>
+          </button>
+          <button type="button" class="modal-close-btn" id="closeAttPreviewBtn" aria-label="Close preview">×</button>
+        </div>
+      </div>
+      <div class="attachment-lightbox-body">
+        <button type="button" class="att-nav-btn prev" id="attPreviewPrevBtn" aria-label="Previous attachment">‹</button>
+        <div class="att-preview-stage" id="attPreviewStage"></div>
+        <button type="button" class="att-nav-btn next" id="attPreviewNextBtn" aria-label="Next attachment">›</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -1054,7 +1251,9 @@
 
   <!-- APPLICATION SCRIPTS -->
   <script src="js/firebase-config.js?v=2.3"></script>
-  <script src="js/cloud-sync.js?v=3.0"></script>
-  <script src="js/app.js?v=3.0"></script>
+  <script src="js/attachments.js?v=4.0"></script>
+  <script src="js/ai-engine.js?v=4.0"></script>
+  <script src="js/cloud-sync.js?v=4.0"></script>
+  <script src="js/app.js?v=4.0"></script>
 </body>
 </html>

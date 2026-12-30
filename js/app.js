@@ -133,7 +133,21 @@
       toast_task_deleted: 'Task deleted',
       toast_sound_on: 'Audio feedback turned ON',
       toast_sound_off: 'Audio muted',
-      toast_lang_changed: 'Language updated'
+      toast_lang_changed: 'Language updated',
+      btn_attach: 'Attachments',
+      attach_drop_prompt: 'Attach images or files (click, drop, or paste)',
+      attach_count_label: 'attachments',
+      btn_download: 'Download',
+      toast_file_too_large: 'File exceeds the 10 MB limit:',
+      btn_add_ai_project: 'Add AI',
+      btn_ai_active: 'AI Active',
+      sec_ai_title: 'AI Assistant & Agent Integrations',
+      sec_ai_desc: 'Connect Gemini, Claude, or Antigravity to execute tasks automatically and chat with you',
+      ai_interact_toggle: 'Enable AI Interaction (Auto-do tasks & AI Chat)',
+      ai_autocomplete_toggle: 'Mark tasks completed automatically when AI finishes them',
+      ai_working: 'AI Working...',
+      ai_done_badge: 'AI Done',
+      btn_run_ai: 'Run AI'
     },
     es: {
       views_header: 'Vistas',
@@ -253,7 +267,21 @@
       toast_task_deleted: 'Tarea eliminada',
       toast_sound_on: 'Sonidos activados',
       toast_sound_off: 'Sonidos silenciados',
-      toast_lang_changed: 'Idioma actualizado'
+      toast_lang_changed: 'Idioma actualizado',
+      btn_attach: 'Adjuntos',
+      attach_drop_prompt: 'Adjunta imágenes o archivos (clic, arrastrar o pegar)',
+      attach_count_label: 'adjuntos',
+      btn_download: 'Descargar',
+      toast_file_too_large: 'El archivo supera el límite de 10 MB:',
+      btn_add_ai_project: 'Añadir IA',
+      btn_ai_active: 'IA Activa',
+      sec_ai_title: 'Asistente IA e Integraciones',
+      sec_ai_desc: 'Conecta Gemini, Claude o Antigravity para ejecutar tareas y chatear contigo',
+      ai_interact_toggle: 'Activar interacción IA (Hacer tareas y chat)',
+      ai_autocomplete_toggle: 'Completar tareas automáticamente al terminar la IA',
+      ai_working: 'IA trabajando...',
+      ai_done_badge: 'IA lista',
+      btn_run_ai: 'Ejecutar IA'
     },
     fr: {
       views_header: 'Vues',
@@ -373,7 +401,21 @@
       toast_task_deleted: 'Tâche supprimée',
       toast_sound_on: 'Effets audio activés',
       toast_sound_off: 'Audio coupé',
-      toast_lang_changed: 'Langue mise à jour'
+      toast_lang_changed: 'Langue mise à jour',
+      btn_attach: 'Pièces jointes',
+      attach_drop_prompt: 'Joindre images ou fichiers (cliquer, glisser ou coller)',
+      attach_count_label: 'pièces jointes',
+      btn_download: 'Télécharger',
+      toast_file_too_large: 'Le fichier dépasse la limite de 10 Mo :',
+      btn_add_ai_project: 'Ajouter IA',
+      btn_ai_active: 'IA Active',
+      sec_ai_title: 'Assistant IA & Intégrations',
+      sec_ai_desc: 'Connectez Gemini, Claude ou Antigravity pour exécuter vos tâches et discuter',
+      ai_interact_toggle: "Activer l'interaction IA (Tâches auto & chat)",
+      ai_autocomplete_toggle: "Marquer les tâches terminées quand l'IA a fini",
+      ai_working: 'IA en cours...',
+      ai_done_badge: 'IA terminée',
+      btn_run_ai: 'Lancer IA'
     },
     de: {
       views_header: 'Ansichten',
@@ -493,7 +535,21 @@
       toast_task_deleted: 'Aufgabe gelöscht',
       toast_sound_on: 'Audio eingeschaltet',
       toast_sound_off: 'Audio stummgeschaltet',
-      toast_lang_changed: 'Sprache aktualisiert'
+      toast_lang_changed: 'Sprache aktualisiert',
+      btn_attach: 'Anhänge',
+      attach_drop_prompt: 'Bilder oder Dateien anhängen (klicken, ziehen oder einfügen)',
+      attach_count_label: 'Anhänge',
+      btn_download: 'Herunterladen',
+      toast_file_too_large: 'Datei überschreitet das 10-MB-Limit:',
+      btn_add_ai_project: 'KI hinzufügen',
+      btn_ai_active: 'KI aktiv',
+      sec_ai_title: 'KI-Assistent & Integrationen',
+      sec_ai_desc: 'Verbinde Gemini, Claude oder Antigravity für automatische Aufgaben und Chat',
+      ai_interact_toggle: 'KI-Interaktion aktivieren (Auto-Aufgaben & Chat)',
+      ai_autocomplete_toggle: 'Aufgaben automatisch abschließen, wenn die KI fertig ist',
+      ai_working: 'KI arbeitet...',
+      ai_done_badge: 'KI fertig',
+      btn_run_ai: 'KI starten'
     },
     ja: {
       views_header: '表示',
@@ -613,7 +669,21 @@
       toast_task_deleted: 'タスクを削除しました',
       toast_sound_on: '効果音をオンにしました',
       toast_sound_off: '効果音をミュートしました',
-      toast_lang_changed: '言語を変更しました'
+      toast_lang_changed: '言語を変更しました',
+      btn_attach: '添付ファイル',
+      attach_drop_prompt: '画像やファイルを添付（クリック・ドロップ・貼り付け）',
+      attach_count_label: '件の添付',
+      btn_download: 'ダウンロード',
+      toast_file_too_large: 'ファイルが10MBの上限を超えています:',
+      btn_add_ai_project: 'AIを追加',
+      btn_ai_active: 'AI有効',
+      sec_ai_title: 'AIアシスタント & エージェント連携',
+      sec_ai_desc: 'Gemini・Claude・Antigravityを接続してタスク実行やチャットを利用',
+      ai_interact_toggle: 'AI連携を有効にする（タスク自動実行・チャット）',
+      ai_autocomplete_toggle: 'AIの完了時にタスクを自動で完了にする',
+      ai_working: 'AI処理中...',
+      ai_done_badge: 'AI完了',
+      btn_run_ai: 'AI実行'
     },
     zh: {
       views_header: '视图',
@@ -733,7 +803,21 @@
       toast_task_deleted: '任务已删除',
       toast_sound_on: '操作音效已开启',
       toast_sound_off: '操作音效已静音',
-      toast_lang_changed: '语言设置已更新'
+      toast_lang_changed: '语言设置已更新',
+      btn_attach: '附件',
+      attach_drop_prompt: '添加图片或文件（点击、拖放或粘贴）',
+      attach_count_label: '个附件',
+      btn_download: '下载',
+      toast_file_too_large: '文件超过 10 MB 限制：',
+      btn_add_ai_project: '添加 AI',
+      btn_ai_active: 'AI 已启用',
+      sec_ai_title: 'AI 助手与代理集成',
+      sec_ai_desc: '连接 Gemini、Claude 或 Antigravity 自动执行任务并与你对话',
+      ai_interact_toggle: '启用 AI 交互（自动执行任务与 AI 聊天）',
+      ai_autocomplete_toggle: 'AI 完成后自动将任务标记为已完成',
+      ai_working: 'AI 处理中...',
+      ai_done_badge: 'AI 已完成',
+      btn_run_ai: '运行 AI'
     },
     pt: {
       views_header: 'Visualizações',
@@ -853,7 +937,21 @@
       toast_task_deleted: 'Tarefa excluída',
       toast_sound_on: 'Sons ativados',
       toast_sound_off: 'Sons silenciados',
-      toast_lang_changed: 'Idioma atualizado'
+      toast_lang_changed: 'Idioma atualizado',
+      btn_attach: 'Anexos',
+      attach_drop_prompt: 'Anexe imagens ou arquivos (clique, arraste ou cole)',
+      attach_count_label: 'anexos',
+      btn_download: 'Baixar',
+      toast_file_too_large: 'Arquivo excede o limite de 10 MB:',
+      btn_add_ai_project: 'Adicionar IA',
+      btn_ai_active: 'IA Ativa',
+      sec_ai_title: 'Assistente de IA e Integrações',
+      sec_ai_desc: 'Conecte Gemini, Claude ou Antigravity para executar tarefas e conversar',
+      ai_interact_toggle: 'Ativar interação com IA (Tarefas e Chat)',
+      ai_autocomplete_toggle: 'Concluir tarefas automaticamente quando a IA terminar',
+      ai_working: 'IA trabalhando...',
+      ai_done_badge: 'IA concluída',
+      btn_run_ai: 'Executar IA'
     }
   };
 
@@ -1079,13 +1177,26 @@
     soundEnabled: true,
     language: 'en',
     // Entry bar current picks (allow No Folder & No Category):
+    inviteModalFolderId: null,
+    activeCollabFolderId: null,
+    isChatOpen: false,
+    personalAiChat: [],
+    chatLastReadAt: {},
     entry: {
       folderId: '',
       categoryId: '',
       priority: 'medium',
-      dueDate: ''
+      dueDate: '',
+      attachments: []
     }
   };
+
+  const PERSONAL_AI_CHAT_KEY = 'tasker_up_personal_ai_chat_v1';
+  const CHAT_READ_KEY = 'tasker_up_chat_read_v1';
+  let editingTaskAttachments = [];
+  let removedEditAttachmentIds = [];
+  let lastTypingFolderId = null;
+  let activeMcpClient = 'antigravity';
 
   // ==========================================
   // 3. AUDIO SYNTHESIZER (WEB AUDIO API)
@@ -1332,6 +1443,19 @@
       state.language = savedLang;
     }
 
+    try {
+      const pChat = localStorage.getItem(PERSONAL_AI_CHAT_KEY);
+      state.personalAiChat = pChat ? JSON.parse(pChat) : [];
+    } catch (e) {
+      state.personalAiChat = [];
+    }
+    try {
+      const rMap = localStorage.getItem(CHAT_READ_KEY);
+      state.chatLastReadAt = rMap ? JSON.parse(rMap) : {};
+    } catch (e) {
+      state.chatLastReadAt = {};
+    }
+
     // Allow No Folder & No Category (validate only if set)
     if (state.entry.folderId && !state.folders.some(f => f.id === state.entry.folderId)) {
       state.entry.folderId = '';
@@ -1474,8 +1598,8 @@
     });
   }
 
-    // 3. Detect Folder (@folderName or @"project name")
-    const folderRegex = /(?:^|\s)@(?:\"([^\"]+)\"|([a-zA-Z0-9_\-]+))/g;
+    // 3. Detect Folder (@folderName or @"project name") — Unicode aware
+    const folderRegex = /(?:^|\s)@(?:"([^"]+)"|([\p{L}\p{N}_-]+))/gu;
     text = text.replace(folderRegex, (match, quoted, word) => {
       const name = (quoted || word).trim();
       if (name) {
@@ -1484,8 +1608,8 @@
       return '';
     });
 
-    // 4. Detect Category (#categoryName or #"category name")
-    const catRegex = /(?:^|\s)#(?:\"([^\"]+)\"|([a-zA-Z0-9_\-]+))/g;
+    // 4. Detect Category (#categoryName or #"category name") — Unicode aware
+    const catRegex = /(?:^|\s)#(?:"([^"]+)"|([\p{L}\p{N}_-]+))/gu;
     text = text.replace(catRegex, (match, quoted, word) => {
       const name = (quoted || word).trim();
       if (name) {
@@ -1541,6 +1665,8 @@
     toggleCollabBtn: document.getElementById('toggleCollabBtn'),
     toggleCollabIcon: document.getElementById('toggleCollabIcon'),
     toggleCollabText: document.getElementById('toggleCollabText'),
+    toggleProjectAiBtn: document.getElementById('toggleProjectAiBtn'),
+    toggleProjectAiText: document.getElementById('toggleProjectAiText'),
     viewHeaderInviteBtn: document.getElementById('viewHeaderInviteBtn'),
     viewHeaderChatBtn: document.getElementById('viewHeaderChatBtn'),
     viewHeaderChatCount: document.getElementById('viewHeaderChatCount'),
@@ -1558,8 +1684,12 @@
     headerProgressArc: document.getElementById('headerProgressArc'),
 
     // Conversational Quick Add Card
+    quickEntryCard: document.getElementById('quickEntryCard'),
     quickEntryForm: document.getElementById('quickEntryForm'),
     taskMessageInput: document.getElementById('taskMessageInput'),
+    entryAttachBtn: document.getElementById('entryAttachBtn'),
+    entryAttachmentInput: document.getElementById('entryAttachmentInput'),
+    entryAttachmentsPreview: document.getElementById('entryAttachmentsPreview'),
     voiceInputBtn: document.getElementById('voiceInputBtn'),
     submitTaskBtn: document.getElementById('submitTaskBtn'),
 
@@ -1647,6 +1777,10 @@
     editTaskId: document.getElementById('editTaskId'),
     editTaskTitleInput: document.getElementById('editTaskTitleInput'),
     editTaskNotesInput: document.getElementById('editTaskNotesInput'),
+    editTaskAttachmentsGroup: document.getElementById('editTaskAttachmentsGroup'),
+    editTaskAttachmentDropzone: document.getElementById('editTaskAttachmentDropzone'),
+    editTaskAttachmentInput: document.getElementById('editTaskAttachmentInput'),
+    editTaskAttachmentsList: document.getElementById('editTaskAttachmentsList'),
     editTaskFolderSelect: document.getElementById('editTaskFolderSelect'),
     editTaskCategorySelect: document.getElementById('editTaskCategorySelect'),
     editTaskPrioritySelect: document.getElementById('editTaskPrioritySelect'),
@@ -1667,6 +1801,36 @@
     settingsSoundToggle: document.getElementById('settingsSoundToggle'),
     settingsSoundStatusLabel: document.getElementById('settingsSoundStatusLabel'),
     settingsSoundIcon: document.getElementById('settingsSoundIcon'),
+    settingsAiInteractToggle: document.getElementById('settingsAiInteractToggle'),
+    settingsAiStatusLabel: document.getElementById('settingsAiStatusLabel'),
+    settingsAiAutoCompleteToggle: document.getElementById('settingsAiAutoCompleteToggle'),
+    settingsAiProviderSelect: document.getElementById('settingsAiProviderSelect'),
+    aiPanelGemini: document.getElementById('aiPanelGemini'),
+    aiPanelClaude: document.getElementById('aiPanelClaude'),
+    aiPanelAntigravity: document.getElementById('aiPanelAntigravity'),
+    settingsGeminiKeyInput: document.getElementById('settingsGeminiKeyInput'),
+    settingsGeminiModelInput: document.getElementById('settingsGeminiModelInput'),
+    testGeminiKeyBtn: document.getElementById('testGeminiKeyBtn'),
+    settingsClaudeKeyInput: document.getElementById('settingsClaudeKeyInput'),
+    settingsClaudeModelInput: document.getElementById('settingsClaudeModelInput'),
+    testClaudeKeyBtn: document.getElementById('testClaudeKeyBtn'),
+    settingsAntigravityUrlInput: document.getElementById('settingsAntigravityUrlInput'),
+    settingsAntigravityTokenInput: document.getElementById('settingsAntigravityTokenInput'),
+    testAntigravityBtn: document.getElementById('testAntigravityBtn'),
+    settingsAiTestResult: document.getElementById('settingsAiTestResult'),
+    generateMcpKeyBtn: document.getElementById('generateMcpKeyBtn'),
+    revokeMcpKeyBtn: document.getElementById('revokeMcpKeyBtn'),
+    mcpKeyDisplayRow: document.getElementById('mcpKeyDisplayRow'),
+    mcpApiKeyDisplay: document.getElementById('mcpApiKeyDisplay'),
+    copyMcpKeyBtn: document.getElementById('copyMcpKeyBtn'),
+    mcpClientTabs: document.getElementById('mcpClientTabs'),
+    mcpConfigPreview: document.getElementById('mcpConfigPreview'),
+    copyMcpConfigBtn: document.getElementById('copyMcpConfigBtn'),
+    inviteAiTeammateCard: document.getElementById('inviteAiTeammateCard'),
+    inviteAiStatusDesc: document.getElementById('inviteAiStatusDesc'),
+    modalProjectAiProviderSelect: document.getElementById('modalProjectAiProviderSelect'),
+    modalToggleProjectAiBtn: document.getElementById('modalToggleProjectAiBtn'),
+    chatAiModeBtn: document.getElementById('chatAiModeBtn'),
     settingsHistoryCountLabel: document.getElementById('settingsHistoryCountLabel'),
     settingsClearHistoryBtn: document.getElementById('settingsClearHistoryBtn'),
     exportDataBtn: document.getElementById('exportDataBtn'),
@@ -2459,6 +2623,561 @@
   }
 
   // ==========================================
+  // 7C. COLLAB LISTENERS, ROLES, ATTACHMENTS & AI HELPERS
+  // ==========================================
+  function savePersonalAiChat() {
+    try {
+      localStorage.setItem(PERSONAL_AI_CHAT_KEY, JSON.stringify((state.personalAiChat || []).slice(-100)));
+    } catch (e) {}
+  }
+
+  function saveChatReadMap() {
+    try {
+      localStorage.setItem(CHAT_READ_KEY, JSON.stringify(state.chatLastReadAt || {}));
+    } catch (e) {}
+  }
+
+  function ensureCollabListeners() {
+    if (!window.CloudSync || typeof window.CloudSync.listenToCollaborativeProject !== 'function') return;
+    (state.folders || []).forEach(f => {
+      if (f && isFolderCollaborative(f)) {
+        window.CloudSync.listenToCollaborativeProject(f.id, (cloudData) => {
+          handleSharedProjectIncomingSync(f.id, cloudData);
+        });
+      }
+    });
+  }
+
+  function getCurrentViewCollabFolder() {
+    if (!state.activeView) return null;
+    if (state.activeView.type === 'folder' && state.activeView.id) {
+      const f = state.folders.find(x => x && x.id === state.activeView.id);
+      return (f && isFolderCollaborative(f)) ? f : null;
+    }
+    if (state.activeView.type === 'category' && state.activeView.id) {
+      const cat = state.categories.find(c => c && c.id === state.activeView.id);
+      if (cat && cat.folderId) {
+        const f = state.folders.find(x => x && x.id === cat.folderId);
+        return (f && isFolderCollaborative(f)) ? f : null;
+      }
+    }
+    return null;
+  }
+
+  function isUserVisitorForFolder(folder) {
+    if (!folder || !isFolderCollaborative(folder)) return false;
+    const u = getCurrentUserIdentity(folder);
+    return !!(u && (u.role === 'visitor' || u.role === 'viewer'));
+  }
+
+  function mergeChatMessages(localChat, remoteChat, resetAt = 0) {
+    const localArr = Array.isArray(localChat) ? localChat : [];
+    const remoteArr = Array.isArray(remoteChat) ? remoteChat : [];
+    let effectiveResetAt = Number(resetAt) || 0;
+    [...localArr, ...remoteArr].forEach(m => {
+      if (m && m.isChatReset && (m.createdAt || 0) > effectiveResetAt) {
+        effectiveResetAt = m.createdAt || 0;
+      }
+    });
+
+    const map = new Map();
+    const addMsg = (m) => {
+      if (!m || (!m.id && !m.text)) return;
+      if (effectiveResetAt && (m.createdAt || 0) < effectiveResetAt) return;
+      const key = m.id || (`${m.senderEmail || 'u'}-${m.createdAt || 0}`);
+      map.set(key, m);
+    };
+    localArr.forEach(addMsg);
+    remoteArr.forEach(addMsg);
+    return Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  }
+
+  function getUnreadChatCount(folder) {
+    if (!folder || !Array.isArray(folder.chat)) return 0;
+    const lastRead = (state.chatLastReadAt && state.chatLastReadAt[folder.id]) || 0;
+    const user = getCurrentUserIdentity(folder);
+    const myEmail = (user && user.email ? user.email : '').toLowerCase();
+    return folder.chat.filter(m =>
+      m && !m.isSystem &&
+      (m.createdAt || 0) > lastRead &&
+      (m.senderEmail || '').toLowerCase() !== myEmail
+    ).length;
+  }
+
+  function markChatRead(folderId) {
+    if (!folderId) return;
+    if (!state.chatLastReadAt || typeof state.chatLastReadAt !== 'object') state.chatLastReadAt = {};
+    state.chatLastReadAt[folderId] = Date.now();
+    saveChatReadMap();
+  }
+
+  function buildWorkspaceContext(folder = null) {
+    const scopeTasks = folder
+      ? state.tasks.filter(t => t && t.folderId === folder.id)
+      : state.tasks.slice(0, 30);
+    const taskLines = scopeTasks.slice(0, 25).map(t =>
+      `- [${t.completed ? 'DONE' : 'OPEN'}] (${t.id}) "${t.title}" [prio:${t.priority || 'medium'}${t.dueDate ? ', due:' + t.dueDate : ''}]`
+    );
+    const folderNames = state.folders.map(f => f.name).join(', ');
+    const catNames = (folder
+      ? state.categories.filter(c => c.folderId === folder.id)
+      : state.categories
+    ).map(c => c.name).join(', ');
+    return [
+      folder ? `Project: ${folder.name}` : `Projects: ${folderNames || 'None'}`,
+      catNames ? `Categories: ${catNames}` : '',
+      `Tasks (${scopeTasks.length}):\n${taskLines.join('\n') || '(none)'}`
+    ].filter(Boolean).join('\n');
+  }
+
+  function isAiInteractiveEnabled() {
+    return !!(window.TaskerAI && window.TaskerAI.getConfig().interactiveEnabled);
+  }
+
+  function getActiveAiLabel(folder = null) {
+    if (window.TaskerAI) {
+      const p = (folder && folder.aiProvider) || window.TaskerAI.getConfig().provider || 'gemini';
+      return (folder && folder.aiName) || window.TaskerAI.getProviderDisplayName(p);
+    }
+    return (folder && folder.aiName) || 'AI Assistant';
+  }
+
+  function toggleFolderAI(folder, providerOverride = null) {
+    if (!folder) return;
+    if (!isFolderCollaborative(folder)) {
+      folder.isCollaborative = true;
+      folder.color = COLLAB_PROJECT_COLOR;
+    }
+    ensureFolderCollaboration(folder);
+    const nextEnabled = !folder.aiEnabled;
+    const provider = providerOverride || folder.aiProvider || (window.TaskerAI ? window.TaskerAI.getConfig().provider : 'gemini');
+    const aiName = window.TaskerAI ? window.TaskerAI.getProviderDisplayName(provider) : 'AI Assistant';
+
+    folder.aiEnabled = nextEnabled;
+    folder.aiProvider = provider;
+    folder.aiName = aiName;
+    if (!folder.aiChatMode) folder.aiChatMode = 'all';
+
+    if (nextEnabled) {
+      const joinMsg = {
+        id: 'msg-ai-join-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        isSystem: true,
+        text: `🤖 ${aiName} joined "${folder.name}" to help do tasks and chat!`,
+        createdAt: Date.now()
+      };
+      if (!Array.isArray(folder.chat)) folder.chat = [];
+      folder.chat.push(joinMsg);
+      recordSystemHistoryEvent('collaborator_joined', {
+        folder,
+        memberName: aiName,
+        memberEmail: 'ai@taskerup.io',
+        memberRole: 'ai',
+        actor: getCurrentUserIdentity(folder)
+      });
+      if (window.CloudSync && typeof window.CloudSync.sendProjectChatMessage === 'function') {
+        window.CloudSync.sendProjectChatMessage(folder.id, joinMsg, () => {
+          const fTasks = state.tasks.filter(t => t && t.folderId === folder.id);
+          const fCats = state.categories.filter(c => c && c.folderId === folder.id);
+          return window.CloudSync.syncCollaborativeProject(folder, fTasks, fCats);
+        });
+      }
+      SoundFX.collabOn();
+      showToast(`🤖 ${aiName} added to "${folder.name}"!`, 'success');
+      if (!isAiInteractiveEnabled() || (window.TaskerAI && !window.TaskerAI.isProviderReady(provider))) {
+        showToast('Tip: Enable AI Interaction and add your API key in Settings → AI Assistant.', 'info');
+      }
+    } else {
+      const leaveMsg = {
+        id: 'msg-ai-leave-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        isSystem: true,
+        text: `🤖 ${aiName} was removed from "${folder.name}"`,
+        createdAt: Date.now()
+      };
+      if (!Array.isArray(folder.chat)) folder.chat = [];
+      folder.chat.push(leaveMsg);
+      recordSystemHistoryEvent('collaborator_left', {
+        folder,
+        memberName: aiName,
+        memberEmail: 'ai@taskerup.io',
+        memberRole: 'ai',
+        leaveReason: 'kicked',
+        actor: getCurrentUserIdentity(folder)
+      });
+      if (window.CloudSync && typeof window.CloudSync.sendProjectChatMessage === 'function') {
+        window.CloudSync.sendProjectChatMessage(folder.id, leaveMsg);
+      }
+      SoundFX.collabOff();
+      showToast(`Removed ${aiName} from "${folder.name}".`, 'info');
+    }
+
+    saveState(false, true);
+    if (dom.inviteMemberModal && dom.inviteMemberModal.classList.contains('open')) {
+      renderInviteModalContent(folder);
+    }
+    renderAll();
+  }
+
+  async function runAiOnTask(task, forceRun = false) {
+    if (!task || !window.TaskerAI) return;
+    const folder = task.folderId ? state.folders.find(f => f && f.id === task.folderId) : null;
+    const cfg = window.TaskerAI.getConfig();
+    const provider = (folder && folder.aiEnabled && folder.aiProvider) ? folder.aiProvider : cfg.provider;
+    const aiName = window.TaskerAI.getProviderDisplayName(provider);
+
+    if (!forceRun && !cfg.interactiveEnabled) return;
+    if (!window.TaskerAI.isProviderReady(provider)) {
+      if (forceRun || (folder && folder.aiEnabled)) {
+        showToast(`Configure your ${aiName} API key in Settings → AI Assistant to run AI.`, 'warning');
+      }
+      return;
+    }
+
+    task.aiStatus = 'working';
+    task.aiProvider = provider;
+    saveState();
+    renderAll();
+
+    try {
+      const extracted = (window.TaskerAttachments && Array.isArray(task.attachments) && task.attachments.length)
+        ? await window.TaskerAttachments.extractAttachmentsForAI(task.attachments, task.folderId || null)
+        : [];
+      const res = await window.TaskerAI.executeTask(task, buildWorkspaceContext(folder), extracted, provider);
+
+      const liveTask = state.tasks.find(t => t && t.id === task.id);
+      if (!liveTask) return;
+
+      liveTask.aiStatus = 'done';
+      liveTask.aiProvider = res.provider || provider;
+      liveTask.aiSummary = res.summary || 'AI Deliverable';
+      liveTask.aiOutput = res.deliverable || '';
+      liveTask.aiSteps = (res.steps || []).map(s => ({ text: String(s), done: false }));
+
+      if (cfg.autoCompleteTasks && res.autoComplete && !liveTask.completed) {
+        liveTask.completed = true;
+        liveTask.completedAt = Date.now();
+        liveTask.completedBy = {
+          name: aiName,
+          email: 'ai@taskerup.io',
+          role: 'ai',
+          at: liveTask.completedAt
+        };
+        liveTask.memberCompleted = false;
+        recordHistoryEvent('completed', liveTask, liveTask.completedBy, liveTask.completedAt);
+      }
+
+      saveState(false, true);
+      SoundFX.complete();
+      showToast(`🤖 ${aiName} completed "${liveTask.title.slice(0, 28)}"!`, 'success');
+      renderAll();
+    } catch (err) {
+      const liveTask = state.tasks.find(t => t && t.id === task.id);
+      if (liveTask) {
+        liveTask.aiStatus = 'error';
+        liveTask.aiOutput = (err && err.message) ? err.message : 'AI execution failed.';
+        liveTask.aiSummary = 'AI Error';
+      }
+      saveState();
+      SoundFX.error();
+      showToast(`AI Error: ${(err && err.message) || err}`, 'error');
+      renderAll();
+    }
+  }
+
+  function applyAiChatActions(actions, folder = null) {
+    if (!Array.isArray(actions) || !actions.length) return;
+    let changed = false;
+    actions.forEach(act => {
+      if (!act || !act.action) return;
+      if (act.action === 'add_task' && act.title) {
+        let catId = null;
+        if (act.categoryName) {
+          const matchCat = state.categories.find(c =>
+            c && c.name && c.name.toLowerCase() === String(act.categoryName).toLowerCase() &&
+            (folder ? c.folderId === folder.id : true)
+          );
+          if (matchCat) catId = matchCat.id;
+        }
+        const now = Date.now();
+        const newTask = {
+          id: 'task-' + now + '-' + Math.random().toString(36).slice(2, 6),
+          title: String(act.title).trim(),
+          notes: act.notes ? String(act.notes) : '',
+          folderId: folder ? folder.id : null,
+          categoryId: catId,
+          priority: ['low', 'medium', 'high'].includes(act.priority) ? act.priority : 'medium',
+          dueDate: act.dueDate || '',
+          attachments: [],
+          completed: false,
+          completedAt: null,
+          createdBy: { name: getActiveAiLabel(folder), email: 'ai@taskerup.io', role: 'ai' },
+          starred: act.priority === 'high',
+          createdAt: now
+        };
+        state.tasks.unshift(newTask);
+        recordHistoryEvent('added', newTask, newTask.createdBy, now);
+        changed = true;
+      } else if (act.action === 'complete_task') {
+        const target = act.taskId
+          ? state.tasks.find(t => t && t.id === act.taskId)
+          : state.tasks.find(t => t && act.titleMatch && t.title && t.title.toLowerCase().includes(String(act.titleMatch).toLowerCase()) && (!folder || t.folderId === folder.id));
+        if (target && !target.completed) {
+          target.completed = true;
+          target.completedAt = Date.now();
+          target.completedBy = { name: getActiveAiLabel(folder), email: 'ai@taskerup.io', role: 'ai', at: target.completedAt };
+          recordHistoryEvent('completed', target, target.completedBy, target.completedAt);
+          changed = true;
+        }
+      }
+    });
+    if (changed) {
+      saveState(false, true);
+      renderAll();
+    }
+  }
+
+  async function handleAiChatInteraction(folderOrPersonal, userMsg) {
+    if (!window.TaskerAI) return;
+    const isPersonal = folderOrPersonal === '__personal_ai__';
+    const folder = isPersonal ? null : folderOrPersonal;
+    const cfg = window.TaskerAI.getConfig();
+    if (!cfg.interactiveEnabled) return;
+
+    if (!isPersonal) {
+      if (!folder || !folder.aiEnabled) return;
+      if (folder.aiChatMode === 'mention' && !/@(ai|gemini|claude|antigravity)\b/i.test(userMsg.text || '')) {
+        return;
+      }
+    }
+
+    const provider = (!isPersonal && folder && folder.aiProvider) ? folder.aiProvider : cfg.provider;
+    const aiName = window.TaskerAI.getProviderDisplayName(provider);
+    if (!window.TaskerAI.isProviderReady(provider)) {
+      const hintMsg = {
+        id: 'msg-ai-hint-' + Date.now(),
+        isSystem: true,
+        text: `Configure your ${aiName} API key in Settings → AI Assistant to chat with ${aiName}.`,
+        createdAt: Date.now()
+      };
+      if (isPersonal) {
+        state.personalAiChat.push(hintMsg);
+        savePersonalAiChat();
+        renderProjectChat('__personal_ai__');
+      } else {
+        folder.chat.push(hintMsg);
+        renderProjectChat(folder);
+      }
+      return;
+    }
+
+    // Show local typing indicator for AI
+    const targetKey = isPersonal ? '__personal_ai__' : folder.id;
+    state.typingMap = state.typingMap || {};
+    state.typingMap[targetKey] = Object.assign({}, state.typingMap[targetKey] || {}, {
+      __ai__: { name: `🤖 ${aiName}`, email: 'ai@taskerup.io', timestamp: Date.now() }
+    });
+    renderTypingIndicator(targetKey);
+
+    try {
+      const history = isPersonal ? state.personalAiChat : folder.chat;
+      const res = await window.TaskerAI.chatReply(history, buildWorkspaceContext(folder), folder, provider);
+      if (state.typingMap[targetKey]) delete state.typingMap[targetKey].__ai__;
+      renderTypingIndicator(targetKey);
+
+      const aiMsg = {
+        id: 'msg-ai-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        replyToId: userMsg ? userMsg.id : null,
+        senderName: aiName,
+        senderEmail: 'ai@taskerup.io',
+        role: 'ai',
+        isAi: true,
+        text: res.reply || 'Done!',
+        createdAt: Date.now()
+      };
+
+      if (isPersonal) {
+        state.personalAiChat.push(aiMsg);
+        savePersonalAiChat();
+        applyAiChatActions(res.actions, null);
+        if (state.isChatOpen && state.activeCollabFolderId === '__personal_ai__') {
+          renderProjectChat('__personal_ai__', true);
+        }
+        SoundFX.chatReceive();
+      } else {
+        if (!Array.isArray(folder.chat)) folder.chat = [];
+        folder.chat.push(aiMsg);
+        applyAiChatActions(res.actions, folder);
+        saveState(false, true);
+        if (window.CloudSync && typeof window.CloudSync.sendProjectChatMessage === 'function') {
+          window.CloudSync.sendProjectChatMessage(folder.id, aiMsg, () => {
+            const fTasks = state.tasks.filter(t => t && t.folderId === folder.id);
+            const fCats = state.categories.filter(c => c && c.folderId === folder.id);
+            return window.CloudSync.syncCollaborativeProject(folder, fTasks, fCats);
+          });
+        }
+        if (state.isChatOpen && state.activeCollabFolderId === folder.id) {
+          markChatRead(folder.id);
+          renderProjectChat(folder, true);
+        }
+        renderTopHeader();
+        SoundFX.chatReceive();
+      }
+    } catch (err) {
+      if (state.typingMap[targetKey]) delete state.typingMap[targetKey].__ai__;
+      renderTypingIndicator(targetKey);
+      const errMsg = {
+        id: 'msg-ai-err-' + Date.now(),
+        isSystem: true,
+        text: `AI error: ${(err && err.message) || err}`,
+        createdAt: Date.now()
+      };
+      if (isPersonal) {
+        state.personalAiChat.push(errMsg);
+        savePersonalAiChat();
+        renderProjectChat('__personal_ai__', true);
+      } else {
+        folder.chat.push(errMsg);
+        renderProjectChat(folder, true);
+      }
+      SoundFX.error();
+    }
+  }
+
+  async function handleIncomingFiles(fileList, target = 'entry') {
+    if (!window.TaskerAttachments) return;
+    const { attachments, errors } = await window.TaskerAttachments.processFiles(fileList);
+    if (errors && errors.length) {
+      errors.forEach(err => {
+        if (err.error === 'too_large') {
+          showToast(`${t('toast_file_too_large')} ${err.name}`, 'error');
+        } else {
+          showToast(`Could not attach ${err.name}`, 'error');
+        }
+      });
+    }
+    if (!attachments.length) return;
+
+    if (target === 'edit') {
+      editingTaskAttachments.push(...attachments);
+      renderEditTaskAttachments();
+    } else {
+      if (!Array.isArray(state.entry.attachments)) state.entry.attachments = [];
+      state.entry.attachments.push(...attachments);
+      renderEntryAttachmentsPreview();
+    }
+    SoundFX.chipSelect();
+  }
+
+  function renderEntryAttachmentsPreview() {
+    if (!dom.entryAttachmentsPreview || !window.TaskerAttachments) return;
+    const list = Array.isArray(state.entry.attachments) ? state.entry.attachments : [];
+    dom.entryAttachmentsPreview.innerHTML = '';
+    if (!list.length) {
+      dom.entryAttachmentsPreview.style.display = 'none';
+      return;
+    }
+    dom.entryAttachmentsPreview.style.display = 'flex';
+    list.forEach((att, idx) => {
+      const chip = document.createElement('div');
+      chip.className = 'attachment-chip';
+      const thumbHtml = (att.isImage && att.thumbUrl)
+        ? `<img class="attachment-chip-thumb" src="${att.thumbUrl}" alt="${escapeHtml(att.name)}">`
+        : window.TaskerAttachments.getFileIconSvg(att, 15);
+      chip.innerHTML = `
+        ${thumbHtml}
+        <span class="attachment-chip-name" title="${escapeHtml(att.name)}">${escapeHtml(att.name)}</span>
+        <span class="attachment-chip-size">${window.TaskerAttachments.formatBytes(att.size)}</span>
+        <button type="button" class="attachment-chip-remove" title="Remove attachment">×</button>
+      `;
+      chip.querySelector('.attachment-chip-remove').addEventListener('click', async () => {
+        const [removed] = state.entry.attachments.splice(idx, 1);
+        if (removed && removed.id) await window.TaskerAttachments.deleteBlob(removed.id);
+        renderEntryAttachmentsPreview();
+      });
+      dom.entryAttachmentsPreview.appendChild(chip);
+    });
+  }
+
+  function renderEditTaskAttachments() {
+    if (!dom.editTaskAttachmentsList || !window.TaskerAttachments) return;
+    dom.editTaskAttachmentsList.innerHTML = '';
+    const taskId = dom.editTaskId ? dom.editTaskId.value : '';
+    const task = taskId ? state.tasks.find(t => t && t.id === taskId) : null;
+    const folderId = task ? task.folderId : null;
+    const isVisitor = folderId ? isUserVisitorForFolder(state.folders.find(f => f && f.id === folderId)) : false;
+
+    editingTaskAttachments.forEach((att, idx) => {
+      const card = document.createElement('div');
+      card.className = 'edit-att-card';
+      const thumbContent = (att.isImage && (att.thumbUrl || att.inlineData))
+        ? `<img src="${att.thumbUrl || att.inlineData}" alt="${escapeHtml(att.name)}">`
+        : window.TaskerAttachments.getFileIconSvg(att, 28);
+      card.innerHTML = `
+        <div class="edit-att-thumb-wrap" title="Click to preview">${thumbContent}</div>
+        <div class="edit-att-meta">
+          <span class="edit-att-name" title="${escapeHtml(att.name)}">${escapeHtml(att.name)}</span>
+          <span class="edit-att-size">${window.TaskerAttachments.formatBytes(att.size)}</span>
+        </div>
+        <div class="edit-att-actions">
+          <button type="button" class="edit-att-mini-btn dl">Download</button>
+          ${!isVisitor ? '<button type="button" class="edit-att-mini-btn remove">Remove</button>' : ''}
+        </div>
+      `;
+      card.querySelector('.edit-att-thumb-wrap').addEventListener('click', () => {
+        window.TaskerAttachments.openPreviewModal(editingTaskAttachments, idx, folderId);
+      });
+      card.querySelector('.dl').addEventListener('click', () => {
+        window.TaskerAttachments.downloadAttachment(att, folderId);
+      });
+      const remBtn = card.querySelector('.remove');
+      if (remBtn) {
+        remBtn.addEventListener('click', () => {
+          const [removed] = editingTaskAttachments.splice(idx, 1);
+          if (removed && removed.id) removedEditAttachmentIds.push(removed.id);
+          renderEditTaskAttachments();
+        });
+      }
+      dom.editTaskAttachmentsList.appendChild(card);
+    });
+  }
+
+  function renderMcpSnippet(clientName = null) {
+    if (!window.TaskerAI || !dom.mcpConfigPreview) return;
+    if (clientName) activeMcpClient = clientName;
+    if (dom.mcpClientTabs) {
+      dom.mcpClientTabs.querySelectorAll('.view-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mcpClient === activeMcpClient);
+      });
+    }
+    dom.mcpConfigPreview.textContent = window.TaskerAI.getMcpConfigSnippet(activeMcpClient);
+  }
+
+  function syncAiSettingsUI() {
+    if (!window.TaskerAI) return;
+    const cfg = window.TaskerAI.getConfig();
+    const sec = window.TaskerAI.getSecrets();
+    if (dom.settingsAiInteractToggle) dom.settingsAiInteractToggle.checked = !!cfg.interactiveEnabled;
+    if (dom.settingsAiAutoCompleteToggle) dom.settingsAiAutoCompleteToggle.checked = cfg.autoCompleteTasks !== false;
+    if (dom.settingsAiProviderSelect) dom.settingsAiProviderSelect.value = cfg.provider || 'gemini';
+    if (dom.settingsGeminiKeyInput) dom.settingsGeminiKeyInput.value = sec.geminiKey || '';
+    if (dom.settingsGeminiModelInput) dom.settingsGeminiModelInput.value = cfg.geminiModel || 'gemini-2.5-flash';
+    if (dom.settingsClaudeKeyInput) dom.settingsClaudeKeyInput.value = sec.claudeKey || '';
+    if (dom.settingsClaudeModelInput) dom.settingsClaudeModelInput.value = cfg.claudeModel || 'claude-sonnet-5-6';
+    if (dom.settingsAntigravityUrlInput) dom.settingsAntigravityUrlInput.value = cfg.antigravityUrl || 'http://127.0.0.1:8765';
+    if (dom.settingsAntigravityTokenInput) dom.settingsAntigravityTokenInput.value = sec.antigravityToken || '';
+
+    const p = cfg.provider || 'gemini';
+    if (dom.aiPanelGemini) dom.aiPanelGemini.style.display = p === 'gemini' ? 'flex' : 'none';
+    if (dom.aiPanelClaude) dom.aiPanelClaude.style.display = p === 'claude' ? 'flex' : 'none';
+    if (dom.aiPanelAntigravity) dom.aiPanelAntigravity.style.display = p === 'antigravity' ? 'flex' : 'none';
+
+    const hasMcp = !!(cfg.mcpKeyHash && sec.mcpApiKey);
+    if (dom.mcpKeyDisplayRow) dom.mcpKeyDisplayRow.style.display = hasMcp ? 'flex' : 'none';
+    if (dom.revokeMcpKeyBtn) dom.revokeMcpKeyBtn.style.display = hasMcp ? 'inline-flex' : 'none';
+    if (dom.mcpApiKeyDisplay && hasMcp) dom.mcpApiKeyDisplay.value = sec.mcpApiKey;
+    renderMcpSnippet(activeMcpClient);
+  }
+
+  // ==========================================
   // 8. RENDER & UI SYNC METHODS
   // ==========================================
 
@@ -2547,6 +3266,7 @@
       group.className = `folder-group ${isCollapsed ? 'collapsed' : ''}`;
 
       const isCollab = isFolderCollaborative(folder);
+      const isVisitor = isUserVisitorForFolder(folder);
       const folderColor = isCollab ? COLLAB_PROJECT_COLOR : (folder.color || '#6366f1');
       const folderName = folder.name || 'Unnamed Folder';
       const folderIcon = folder.icon || '📁';
@@ -2563,15 +3283,16 @@
             ${folderIcon}
           </span>
           <span class="nav-label" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(folderName)}</span>
+          ${folder.aiEnabled ? '<span title="AI Teammate Active" style="margin-left:4px;font-size:0.75rem;">🤖</span>' : ''}
           ${isCollab ? '<span class="collab-badge-pill" title="Collaborative Project (Special Color)"><span class="collab-pulse-dot"></span>COLLAB</span>' : ''}
           ${hasMemberActivity ? '<span class="folder-glow-indicator" title="Member completed a task in this project!"></span>' : ''}
         </div>
         <span class="nav-count">${folderTasks.length}</span>
         <div class="folder-actions-hover">
-          <button class="mini-action-btn invite-folder-btn" title="Invite Member to ${escapeHtml(folder.name)}">👥</button>
-          <button class="mini-action-btn add-cat-in-folder-btn" title="Add category inside this folder">➕</button>
-          <button class="mini-action-btn edit-folder-btn" title="Edit folder">✏️</button>
-          <button class="mini-action-btn delete delete-folder-btn" title="Delete folder">🗑️</button>
+          ${!isVisitor ? `<button class="mini-action-btn invite-folder-btn" title="Invite Member to ${escapeHtml(folder.name)}">👥</button>` : ''}
+          ${!isVisitor ? '<button class="mini-action-btn add-cat-in-folder-btn" title="Add category inside this folder">➕</button>' : ''}
+          ${!isVisitor ? '<button class="mini-action-btn edit-folder-btn" title="Edit folder">✏️</button>' : ''}
+          <button class="mini-action-btn delete delete-folder-btn" title="${isVisitor ? 'Leave project' : 'Delete folder'}">🗑️</button>
         </div>
       `;
 
@@ -2593,10 +3314,13 @@
       });
 
       // Add Category inside this folder
-      headerRow.querySelector('.add-cat-in-folder-btn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        openCategoryModal(null, folder.id);
-      });
+      const addCatBtn = headerRow.querySelector('.add-cat-in-folder-btn');
+      if (addCatBtn) {
+        addCatBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openCategoryModal(null, folder.id);
+        });
+      }
 
       // Quick Invite member to folder
       const quickInviteBtn = headerRow.querySelector('.invite-folder-btn');
@@ -2608,12 +3332,15 @@
       }
 
       // Edit folder
-      headerRow.querySelector('.edit-folder-btn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        openFolderModal(folder);
-      });
+      const editFolderBtn = headerRow.querySelector('.edit-folder-btn');
+      if (editFolderBtn) {
+        editFolderBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openFolderModal(folder);
+        });
+      }
 
-      // Delete folder
+      // Delete / Leave folder
       headerRow.querySelector('.delete-folder-btn').addEventListener('click', (e) => {
         e.stopPropagation();
         confirmDeleteFolder(folder);
@@ -2638,10 +3365,10 @@
             <span class="nav-label" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(cat.name)}</span>
           </div>
           <span class="nav-count">${catTaskCount}</span>
-          <div class="folder-actions-hover">
+          ${!isVisitor ? `<div class="folder-actions-hover">
             <button class="mini-action-btn edit-cat-btn" title="Edit category">✏️</button>
             <button class="mini-action-btn delete delete-cat-btn" title="Delete category">🗑️</button>
-          </div>
+          </div>` : ''}
         `;
 
         catItem.querySelector('.category-item-left').addEventListener('click', () => {
@@ -2653,27 +3380,35 @@
           closeMobileSidebar();
         });
 
-        catItem.querySelector('.edit-cat-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          openCategoryModal(cat);
-        });
+        const editCatBtn = catItem.querySelector('.edit-cat-btn');
+        if (editCatBtn) {
+          editCatBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openCategoryModal(cat);
+          });
+        }
 
-        catItem.querySelector('.delete-cat-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          confirmDeleteCategory(cat);
-        });
+        const delCatBtn = catItem.querySelector('.delete-cat-btn');
+        if (delCatBtn) {
+          delCatBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            confirmDeleteCategory(cat);
+          });
+        }
 
         nestedCatContainer.appendChild(catItem);
       });
 
-      // Quick inline "+ Add Category" button under the folder
-      const addSubBtn = document.createElement('button');
-      addSubBtn.className = 'add-category-sub-btn';
-      addSubBtn.innerHTML = `<span>+</span><span>Add Category</span>`;
-      addSubBtn.addEventListener('click', () => {
-        openCategoryModal(null, folder.id);
-      });
-      nestedCatContainer.appendChild(addSubBtn);
+      // Quick inline "+ Add Category" button under the folder (hidden for Visitors)
+      if (!isVisitor) {
+        const addSubBtn = document.createElement('button');
+        addSubBtn.className = 'add-category-sub-btn';
+        addSubBtn.textContent = t('add_category_inside');
+        addSubBtn.addEventListener('click', () => {
+          openCategoryModal(null, folder.id);
+        });
+        nestedCatContainer.appendChild(addSubBtn);
+      }
 
       group.appendChild(nestedCatContainer);
       dom.foldersList.appendChild(group);
@@ -2689,7 +3424,7 @@
       const genHeader = document.createElement('div');
       genHeader.className = 'dropdown-sub-header';
       genHeader.style.padding = '4px 8px';
-      genHeader.textContent = 'General Categories (No Folder)';
+      genHeader.textContent = t('general_categories');
       genGroup.appendChild(genHeader);
 
       const genNested = document.createElement('div');
@@ -2814,11 +3549,20 @@
             dom.toggleCollabBtn.title = 'Turn on collaboration for this project';
           }
         }
+        if (dom.toggleProjectAiBtn) {
+          dom.toggleProjectAiBtn.style.display = (isCollab && !isVisitor) ? 'inline-flex' : 'none';
+          dom.toggleProjectAiBtn.classList.toggle('is-ai-active', !!folder.aiEnabled);
+          if (dom.toggleProjectAiText) {
+            dom.toggleProjectAiText.textContent = folder.aiEnabled ? t('btn_ai_active') : t('btn_add_ai_project');
+          }
+        }
         if (dom.viewHeaderInviteBtn) {
           dom.viewHeaderInviteBtn.style.display = (isCollab && isHost) ? 'inline-flex' : 'none';
         }
         if (dom.viewHeaderChatBtn) {
           dom.viewHeaderChatBtn.style.display = isCollab ? 'inline-flex' : 'none';
+          const unread = getUnreadChatCount(folder);
+          dom.viewHeaderChatBtn.classList.toggle('has-unread', unread > 0 && !(state.isChatOpen && state.activeCollabFolderId === folder.id));
         }
         if (dom.collaboratorAvatarStack) {
           dom.collaboratorAvatarStack.style.display = isCollab ? 'inline-flex' : 'none';
@@ -2827,24 +3571,33 @@
             const maxAvatars = 4;
             folder.members.slice(0, maxAvatars).forEach(m => {
               const av = document.createElement('span');
-              av.className = 'stack-avatar';
+              av.className = 'collab-avatar-circle';
               av.style.backgroundColor = m.avatarColor || '#6366f1';
               av.title = `${m.name} (${m.role})`;
-              av.textContent = m.name.charAt(0).toUpperCase();
+              av.textContent = (m.name || '?').charAt(0).toUpperCase();
               dom.collaboratorAvatarStack.appendChild(av);
             });
+            if (folder.aiEnabled) {
+              const aiAv = document.createElement('span');
+              aiAv.className = 'collab-avatar-circle is-ai';
+              aiAv.title = `${getActiveAiLabel(folder)} (AI Teammate)`;
+              aiAv.textContent = '🤖';
+              dom.collaboratorAvatarStack.appendChild(aiAv);
+            }
             if (folder.members.length > maxAvatars) {
               const more = document.createElement('span');
-              more.className = 'stack-avatar stack-more';
+              more.className = 'collab-avatar-circle stack-more';
               more.textContent = `+${folder.members.length - maxAvatars}`;
               dom.collaboratorAvatarStack.appendChild(more);
             }
           }
         }
         if (dom.viewHeaderChatCount) {
+          const unread = getUnreadChatCount(folder);
           const chatCount = Array.isArray(folder.chat) ? folder.chat.length : 0;
-          dom.viewHeaderChatCount.textContent = chatCount;
-          dom.viewHeaderChatCount.style.display = chatCount > 0 ? 'inline-flex' : 'none';
+          const badgeNum = unread > 0 ? unread : chatCount;
+          dom.viewHeaderChatCount.textContent = badgeNum;
+          dom.viewHeaderChatCount.style.display = badgeNum > 0 ? 'inline-flex' : 'none';
         }
       }
     }
@@ -2864,14 +3617,16 @@
       }
     }
 
-    const currentFolder = (state.activeView && state.activeView.type === 'folder')
-      ? state.folders.find(f => f.id === state.activeView.id)
-      : null;
-    const isCollabFolder = currentFolder && isFolderCollaborative(currentFolder);
+    const currentCollabFolder = getCurrentViewCollabFolder();
+    const isCollabFolder = !!currentCollabFolder;
 
     if (isCollabFolder) {
+      const curRoleUser = getCurrentUserIdentity(currentCollabFolder);
+      const isVisitorBadge = curRoleUser && (curRoleUser.role === 'visitor' || curRoleUser.role === 'viewer');
       dom.currentViewBadge.className = 'view-tag collab-view-badge';
-      dom.currentViewBadge.innerHTML = '<span class="collab-pulse-dot"></span><span>COLLABORATIVE PROJECT</span>';
+      dom.currentViewBadge.innerHTML = isVisitorBadge
+        ? '<span class="collab-pulse-dot"></span><span>👁️ VISITOR ACCESS (VIEW-ONLY)</span>'
+        : '<span class="collab-pulse-dot"></span><span>COLLABORATIVE PROJECT</span>';
     } else {
       dom.currentViewBadge.className = 'view-tag';
       dom.currentViewBadge.textContent = badge;
@@ -2879,26 +3634,62 @@
     dom.currentViewTitle.textContent = title;
     dom.currentViewDescription.textContent = desc;
 
-    // Small Floating Project Chat Widget visibility:
-    // ONLY display if actively viewing a collaborative project!
+    // Floating Chat Widget: Project Chat when inside a collaborative folder/category,
+    // or Personal AI Assistant Chat when AI Interaction is enabled in Settings!
+    const showPersonalAiChat = !isCollabFolder && isAiInteractiveEnabled();
+    const showChatWidget = isCollabFolder || showPersonalAiChat;
+
     if (dom.projectChatWidget) {
-      if (isCollabFolder) {
+      if (showChatWidget) {
+        const targetChatId = isCollabFolder ? currentCollabFolder.id : '__personal_ai__';
+        if (state.activeCollabFolderId && state.activeCollabFolderId !== targetChatId) {
+          broadcastCurrentTyping(false, state.activeCollabFolderId);
+        }
+        const chatTargetChanged = state.activeCollabFolderId !== targetChatId;
+        state.activeCollabFolderId = targetChatId;
+
         dom.projectChatWidget.style.display = 'flex';
         dom.projectChatWidget.classList.add('is-visible');
+        if (dom.chatFloatingLabel) {
+          dom.chatFloatingLabel.textContent = isCollabFolder
+            ? `${currentCollabFolder.name} Chat`
+            : `Ask ${getActiveAiLabel(null)}`;
+        }
+        if (dom.chatUnreadDot) {
+          const unread = isCollabFolder ? getUnreadChatCount(currentCollabFolder) : 0;
+          dom.chatUnreadDot.style.display = (!state.isChatOpen && unread > 0) ? 'block' : 'none';
+        }
         if (state.isChatOpen) {
           if (dom.chatWindow) dom.chatWindow.style.display = 'flex';
           if (dom.chatFloatingBtn) dom.chatFloatingBtn.style.display = 'none';
+          if (chatTargetChanged) {
+            if (isCollabFolder) {
+              markChatRead(currentCollabFolder.id);
+              renderProjectChat(currentCollabFolder, true);
+              renderTypingIndicator(currentCollabFolder.id);
+            } else {
+              renderProjectChat('__personal_ai__', true);
+              renderTypingIndicator('__personal_ai__');
+            }
+          }
         } else {
           if (dom.chatWindow) dom.chatWindow.style.display = 'none';
           if (dom.chatFloatingBtn) dom.chatFloatingBtn.style.display = 'inline-flex';
         }
       } else {
+        if (state.isChatOpen && state.activeCollabFolderId) {
+          broadcastCurrentTyping(false, state.activeCollabFolderId);
+        }
         dom.projectChatWidget.style.display = 'none';
         dom.projectChatWidget.classList.remove('is-visible');
         if (dom.chatWindow) dom.chatWindow.style.display = 'none';
         state.isChatOpen = false;
+        state.activeCollabFolderId = null;
       }
     }
+
+    document.body.classList.toggle('has-chat-pill', showChatWidget && !state.isChatOpen);
+    document.body.classList.toggle('has-chat-open', showChatWidget && state.isChatOpen);
 
     // Active filter tags strip
     dom.activeFilterTags.innerHTML = '';
@@ -3127,11 +3918,13 @@
       tasks = tasks.filter(t => {
         const folder = state.folders.find(f => f.id === t.folderId);
         const cat = state.categories.find(c => c.id === t.categoryId);
+        const attMatch = Array.isArray(t.attachments) && t.attachments.some(a => a && a.name && a.name.toLowerCase().includes(q));
         return (
           t.title.toLowerCase().includes(q) ||
           (t.notes && t.notes.toLowerCase().includes(q)) ||
           (folder && folder.name.toLowerCase().includes(q)) ||
-          (cat && cat.name.toLowerCase().includes(q))
+          (cat && cat.name.toLowerCase().includes(q)) ||
+          attMatch
         );
       });
     }
@@ -3240,7 +4033,19 @@
 
     // Priority badge
     const priorityLabels = { high: 'Urgent', medium: 'Normal', low: 'Low' };
-    const priorityBadgeHtml = `<span class="tag-badge priority-badge p-${task.priority}">${priorityLabels[task.priority] || 'Normal'}</span>`;
+    const normPrio = task.priority === 'normal' ? 'medium' : (task.priority || 'medium');
+    const priorityBadgeHtml = `<span class="tag-badge priority-badge p-${normPrio}">${priorityLabels[normPrio] || 'Normal'}</span>`;
+
+    const atts = Array.isArray(task.attachments) ? task.attachments : [];
+    const attCountBadgeHtml = atts.length > 0
+      ? `<span class="tag-badge due-badge" title="${atts.length} ${t('attach_count_label')}">📎 ${atts.length}</span>`
+      : '';
+
+    const aiWorkingHtml = task.aiStatus === 'working'
+      ? `<span class="tag-badge task-ai-working-badge">🤖 ${escapeHtml(t('ai_working'))}</span>`
+      : '';
+
+    const isVisitor = folder ? isUserVisitorForFolder(folder) : false;
 
     el.innerHTML = `
       <div class="task-checkbox-wrap">
@@ -3254,12 +4059,30 @@
       <div class="task-body">
         <span class="task-title">${escapeHtml(task.title)}</span>
         ${task.notes ? `<div class="task-notes">${escapeHtml(task.notes)}</div>` : ''}
+        ${atts.length > 0 ? '<div class="task-attachments-row"></div>' : ''}
+        ${(task.aiOutput || (Array.isArray(task.aiSteps) && task.aiSteps.length)) ? `
+          <div class="task-ai-card">
+            <div class="task-ai-card-header">
+              <span class="task-ai-card-title">🤖 <span>${escapeHtml(task.aiSummary || t('ai_done_badge'))}</span></span>
+              <div class="task-ai-card-actions">
+                <button type="button" class="task-ai-copy-btn" title="Copy AI output">Copy</button>
+                <span class="task-ai-chevron">▾</span>
+              </div>
+            </div>
+            <div class="task-ai-card-body">
+              ${task.aiOutput ? `<div class="task-ai-output">${escapeHtml(task.aiOutput)}</div>` : ''}
+              <div class="task-ai-steps"></div>
+            </div>
+          </div>
+        ` : ''}
 
         <div class="task-tags-row">
           ${folderBadgeHtml}
           ${categoryBadgeHtml}
           ${priorityBadgeHtml}
           ${dueBadgeHtml}
+          ${attCountBadgeHtml}
+          ${aiWorkingHtml}
           ${completedBadgeHtml}
           ${(isMemberDone && task.completedBy) ? `<span class="tag-badge member-completed-tag" title="Completed by member ${escapeHtml(task.completedBy.name || task.completedBy.email)} on ${formatFullDateTime(task.completedAt)}">🔵 Completed by ${escapeHtml(task.completedBy.name || task.completedBy.email)} (Member)</span>` : ''}
         </div>
@@ -3267,17 +4090,92 @@
 
       <div class="task-actions">
         ${isMemberDone ? `<button class="action-icon-btn glow-ack-btn" title="Acknowledge member completion (dismiss blue glow)">✨</button>` : ''}
+        ${!isVisitor ? `<button class="action-icon-btn ai-run-btn" title="${escapeHtml(t('btn_run_ai'))}">🤖</button>` : ''}
         <button class="action-icon-btn star-btn ${task.starred ? 'starred' : ''}" title="${task.starred ? 'Unstar task' : 'Star task'}">
           ${task.starred ? '★' : '☆'}
         </button>
-        <button class="action-icon-btn edit-btn" title="Edit task details">
+        <button class="action-icon-btn edit-btn" title="${isVisitor ? 'View task details' : 'Edit task details'}">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
         </button>
-        <button class="action-icon-btn delete-btn" title="Delete task">
+        ${!isVisitor ? `<button class="action-icon-btn delete-btn" title="Delete task">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-        </button>
+        </button>` : ''}
       </div>
     `;
+
+    // Render attachment thumbnails & file chips
+    const attRow = el.querySelector('.task-attachments-row');
+    if (attRow && window.TaskerAttachments) {
+      atts.forEach((att, idx) => {
+        if (att.isImage) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'task-image-thumb';
+          btn.title = `Preview ${att.name}`;
+          if (att.thumbUrl || att.inlineData) {
+            btn.innerHTML = `<img src="${att.thumbUrl || att.inlineData}" alt="${escapeHtml(att.name)}">`;
+          } else {
+            btn.innerHTML = window.TaskerAttachments.getFileIconSvg(att, 22);
+          }
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.TaskerAttachments.openPreviewModal(atts, idx, task.folderId || null);
+          });
+          attRow.appendChild(btn);
+        } else {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'task-file-chip';
+          btn.title = `Open ${att.name} (${window.TaskerAttachments.formatBytes(att.size)})`;
+          btn.innerHTML = `${window.TaskerAttachments.getFileIconSvg(att, 14)}<span class="task-file-chip-name">${escapeHtml(att.name)}</span><span class="task-file-chip-size">${window.TaskerAttachments.formatBytes(att.size)}</span>`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.TaskerAttachments.openPreviewModal(atts, idx, task.folderId || null);
+          });
+          attRow.appendChild(btn);
+        }
+      });
+    }
+
+    // Wire collapsible AI deliverable card & interactive steps
+    const aiCard = el.querySelector('.task-ai-card');
+    if (aiCard) {
+      aiCard.querySelector('.task-ai-card-header').addEventListener('click', (e) => {
+        if (e.target.closest('.task-ai-copy-btn')) return;
+        e.stopPropagation();
+        aiCard.classList.toggle('collapsed');
+      });
+      const copyBtn = aiCard.querySelector('.task-ai-copy-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(task.aiOutput || '').then(() => showToast('Copied AI deliverable!', 'success'));
+          }
+        });
+      }
+      const stepsWrap = aiCard.querySelector('.task-ai-steps');
+      if (stepsWrap && Array.isArray(task.aiSteps)) {
+        task.aiSteps.forEach((step, sIdx) => {
+          const label = document.createElement('label');
+          label.className = `task-ai-step ${step.done ? 'is-done' : ''}`;
+          label.addEventListener('click', (e) => e.stopPropagation());
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = !!step.done;
+          cb.addEventListener('change', () => {
+            task.aiSteps[sIdx].done = cb.checked;
+            label.classList.toggle('is-done', cb.checked);
+            saveState();
+          });
+          const sp = document.createElement('span');
+          sp.textContent = step.text || '';
+          label.appendChild(cb);
+          label.appendChild(sp);
+          stepsWrap.appendChild(label);
+        });
+      }
+    }
 
     // Event: Toggle completed checkbox
     el.querySelector('.task-checkbox').addEventListener('click', (e) => {
@@ -3324,11 +4222,36 @@
       openTaskEditModal(task);
     });
 
+    // Event: Acknowledge member completion blue glow (Bug #8)
+    const glowAckBtn = el.querySelector('.glow-ack-btn');
+    if (glowAckBtn) {
+      glowAckBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        task.memberCompleted = false;
+        saveState(false, true);
+        SoundFX.click();
+        showToast('Blue glow dismissed.', 'info');
+        renderAll();
+      });
+    }
+
+    // Event: Run AI on task manually
+    const aiRunBtn = el.querySelector('.ai-run-btn');
+    if (aiRunBtn) {
+      aiRunBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        runAiOnTask(task, true);
+      });
+    }
+
     // Event: Delete Task
-    el.querySelector('.delete-btn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      deleteTask(task.id);
-    });
+    const delBtn = el.querySelector('.delete-btn');
+    if (delBtn) {
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteTask(task.id);
+      });
+    }
 
     return el;
   }
@@ -3338,10 +4261,12 @@
   // ==========================================
 
   function addNewTaskFromMessage(messageText) {
-    if (!messageText || !messageText.trim()) return;
+    const pendingAtts = Array.isArray(state.entry.attachments) ? state.entry.attachments.slice() : [];
+    const rawMsg = (messageText || '').trim();
+    if (!rawMsg && !pendingAtts.length) return;
 
-    // Run conversational smart parser
-    const parsed = parseConversationalMessage(messageText);
+    const effectiveMsg = rawMsg || (pendingAtts[0].name || 'Attached file').replace(/\.[^.]+$/, '');
+    const parsed = parseConversationalMessage(effectiveMsg);
 
     if (!parsed.title) {
       showToast('Please type a task message', 'warning');
@@ -3349,7 +4274,6 @@
     }
 
     // Determine Folder:
-    // If user specified @folderName, find or auto-create that folder!
     let targetFolderId = state.entry.folderId || null;
     if (parsed.folderName) {
       const lower = parsed.folderName.toLowerCase();
@@ -3362,9 +4286,8 @@
         if (existingFolder) {
           targetFolderId = existingFolder.id;
         } else {
-          // Auto-create folder for the user
           const newFolder = {
-            id: 'folder-' + Date.now(),
+            id: 'folder-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             name: parsed.folderName,
             desc: 'Created via smart message',
             color: PRESET_COLORS[state.folders.length % PRESET_COLORS.length],
@@ -3382,33 +4305,30 @@
       }
     }
 
-    // Determine Category:
-    // If user specified #categoryName, find or auto-create!
+    // Block Visitors from creating tasks in collaborative folders
     if (targetFolderId) {
       const targetFolder = state.folders.find(f => f.id === targetFolderId);
-      if (targetFolder && isFolderCollaborative(targetFolder)) {
-        const user = getCurrentUserIdentity(targetFolder);
-        if (user && (user.role === 'visitor' || user.role === 'viewer')) {
-          showToast('👁️ Visitors have view-only access. You cannot create tasks in this project.', 'warning');
-          return;
-        }
+      if (targetFolder && isUserVisitorForFolder(targetFolder)) {
+        showToast('👁️ Visitors have view-only access. You cannot create tasks in this project.', 'warning');
+        return;
       }
     }
+
+    // Determine Category (prefer matching inside targetFolderId first — Bug #14)
     let targetCategoryId = state.entry.categoryId || null;
     if (parsed.categoryName) {
       const lower = parsed.categoryName.toLowerCase();
       if (lower === 'none' || lower === 'nocategory') {
         targetCategoryId = null;
       } else {
-        const existingCat = state.categories.find(
-          c => c.name.toLowerCase() === lower
-        );
+        const existingCat =
+          (targetFolderId && state.categories.find(c => c.name.toLowerCase() === lower && c.folderId === targetFolderId)) ||
+          state.categories.find(c => c.name.toLowerCase() === lower);
         if (existingCat) {
           targetCategoryId = existingCat.id;
         } else {
-          // Auto-create category for user nested in folder!
           const newCat = {
-            id: 'cat-' + Date.now(),
+            id: 'cat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
             name: parsed.categoryName,
             color: PRESET_COLORS[state.categories.length % PRESET_COLORS.length],
             icon: '🏷️',
@@ -3426,12 +4346,8 @@
       }
     }
 
-    // Determine Priority:
     const targetPriority = parsed.priority || state.entry.priority || 'medium';
-
-    // Determine Due Date:
     const targetDueDate = parsed.dueDate || state.entry.dueDate || '';
-
     const targetFolderObj = targetFolderId ? state.folders.find(f => f.id === targetFolderId) : null;
     const creator = getCurrentUserIdentity(targetFolderObj);
 
@@ -3443,6 +4359,7 @@
       categoryId: targetCategoryId || null,
       priority: targetPriority,
       dueDate: targetDueDate,
+      attachments: pendingAtts,
       completed: false,
       completedAt: null,
       createdBy: creator ? { name: creator.name, email: creator.email, role: creator.role } : null,
@@ -3454,15 +4371,30 @@
     recordHistoryEvent('added', newTask, newTask.createdBy, newTask.createdAt);
     saveState();
 
-    // Reset entry message input & clear the entry due date so next task doesn't inherit it
+    // Push full attachment blobs to CloudSync subcollection asynchronously
+    if (pendingAtts.length && window.TaskerAttachments && window.CloudSync && typeof window.CloudSync.saveAttachmentBlob === 'function') {
+      pendingAtts.forEach(async (att) => {
+        const blobUrl = await window.TaskerAttachments.getBlob(att.id);
+        if (blobUrl) window.CloudSync.saveAttachmentBlob(att.id, blobUrl, targetFolderId || null);
+      });
+    }
+
+    // Reset entry controls
     dom.taskMessageInput.value = '';
     dom.taskMessageInput.style.height = 'auto';
     state.entry.dueDate = '';
+    state.entry.attachments = [];
+    renderEntryAttachmentsPreview();
     renderEntryChips();
 
     SoundFX.add();
     showToast('Task added to your workspace!', 'success');
     renderAll();
+
+    // Auto-execute task with AI if AI Interaction is enabled in Settings!
+    if (isAiInteractiveEnabled() && (!targetFolderObj || !isFolderCollaborative(targetFolderObj) || targetFolderObj.aiEnabled)) {
+      runAiOnTask(newTask, false);
+    }
   }
 
   function toggleTaskCompletion(taskId) {
@@ -3522,6 +4454,11 @@
   function toggleTaskStar(taskId) {
     const task = state.tasks.find(t => t.id === taskId);
     if (!task) return;
+    const folder = task.folderId ? state.folders.find(f => f && f.id === task.folderId) : null;
+    if (folder && isUserVisitorForFolder(folder)) {
+      showToast('👁️ Visitors have view-only access.', 'warning');
+      return;
+    }
 
     task.starred = !task.starred;
     saveState();
@@ -3536,9 +4473,23 @@
   function deleteTask(taskId) {
     const idx = state.tasks.findIndex(t => t.id === taskId);
     if (idx === -1) return;
+    const task = state.tasks[idx];
+    const folder = task.folderId ? state.folders.find(f => f && f.id === task.folderId) : null;
+    if (folder && isUserVisitorForFolder(folder)) {
+      showToast('👁️ Visitors have view-only access. You cannot delete tasks.', 'warning');
+      return;
+    }
+
+    if (folder && isFolderCollaborative(folder)) {
+      if (!Array.isArray(folder.deletedTaskIds)) folder.deletedTaskIds = [];
+      if (!folder.deletedTaskIds.includes(task.id)) folder.deletedTaskIds.push(task.id);
+    }
+    if (window.TaskerAttachments && Array.isArray(task.attachments) && task.attachments.length) {
+      window.TaskerAttachments.deleteMany(task.attachments.map(a => a && a.id).filter(Boolean));
+    }
 
     state.tasks.splice(idx, 1);
-    saveState();
+    saveState(false, true);
     SoundFX.delete();
     showToast('Task deleted', 'info');
     renderAll();
@@ -3694,7 +4645,7 @@
     } else {
       // Create new
       const newCat = {
-        id: 'cat-' + Date.now(),
+        id: 'cat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         name: name,
         color: selectedModalColor,
         icon: selectedModalIcon,
@@ -3721,6 +4672,11 @@
   }
 
   function confirmDeleteCategory(cat) {
+    const parentCheck = cat.folderId ? state.folders.find(f => f && f.id === cat.folderId) : null;
+    if (parentCheck && isUserVisitorForFolder(parentCheck)) {
+      showToast('👁️ Visitors have view-only access.', 'warning');
+      return;
+    }
     const count = state.tasks.filter(t => t.categoryId === cat.id).length;
     const msg = count > 0 
       ? `Are you sure you want to delete category "${cat.name}"? ${count} tasks using it will have no category.`
@@ -3728,6 +4684,10 @@
 
     if (confirm(msg)) {
       const parentFolder = cat.folderId ? state.folders.find(f => f && f.id === cat.folderId) : null;
+      if (parentFolder && isFolderCollaborative(parentFolder)) {
+        if (!Array.isArray(parentFolder.deletedCategoryIds)) parentFolder.deletedCategoryIds = [];
+        if (!parentFolder.deletedCategoryIds.includes(cat.id)) parentFolder.deletedCategoryIds.push(cat.id);
+      }
       recordSystemHistoryEvent('category_removed', {
         category: cat,
         folder: parentFolder
@@ -3817,14 +4777,22 @@
       dom.folderMembersPreview.innerHTML = '';
       folder.members.forEach(m => {
         const chip = document.createElement('div');
-        chip.className = 'member-chip-preview';
+        chip.className = 'member-chip-pill';
+        const r = m.role === 'viewer' ? 'visitor' : (m.role || 'member');
+        const label = r === 'host' ? 'Host' : (r === 'visitor' ? 'Visitor' : 'Member');
         chip.innerHTML = `
-          <span class="member-avatar-mini" style="background:${m.avatarColor || '#6366f1'}">${escapeHtml(m.name.charAt(0).toUpperCase())}</span>
-          <span class="member-chip-name">${escapeHtml(m.name)}</span>
-          <span class="member-chip-role role-${m.role}">${m.role === 'host' ? 'Host' : (m.role === 'viewer' ? 'Viewer' : 'Member')}</span>
+          <span class="collab-avatar-circle" style="width:18px;height:18px;font-size:0.62rem;margin-left:0;background:${m.avatarColor || '#6366f1'}">${escapeHtml((m.name || '?').charAt(0).toUpperCase())}</span>
+          <span>${escapeHtml(m.name)}</span>
+          <span class="role-badge ${r}">${label}</span>
         `;
         dom.folderMembersPreview.appendChild(chip);
       });
+      if (folder.aiEnabled) {
+        const aiChip = document.createElement('div');
+        aiChip.className = 'member-chip-pill';
+        aiChip.innerHTML = `<span>🤖</span><span>${escapeHtml(getActiveAiLabel(folder))}</span><span class="role-badge ai">AI</span>`;
+        dom.folderMembersPreview.appendChild(aiChip);
+      }
     }
 
     if (dom.openInviteFromPropertiesBtn) {
@@ -3949,7 +4917,7 @@
     } else {
       // Create
       const newFolder = {
-        id: 'folder-' + Date.now(),
+        id: 'folder-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         name: name,
         desc: desc,
         color: finalColor,
@@ -3969,6 +4937,7 @@
       showToast(`Created project folder "${name}"`, 'success');
     }
 
+    ensureCollabListeners();
     saveState(false, true);
     closeFolderModal();
     SoundFX.add();
@@ -4124,8 +5093,26 @@
       }
     }
 
+    editingTaskAttachments = Array.isArray(task.attachments) ? JSON.parse(JSON.stringify(task.attachments)) : [];
+    removedEditAttachmentIds = [];
+    const taskFolder = task.folderId ? state.folders.find(f => f && f.id === task.folderId) : null;
+    const isVisitor = taskFolder ? isUserVisitorForFolder(taskFolder) : false;
+
+    if (dom.editTaskTitleInput) dom.editTaskTitleInput.disabled = isVisitor;
+    if (dom.editTaskNotesInput) dom.editTaskNotesInput.disabled = isVisitor;
+    if (dom.editTaskFolderSelect) dom.editTaskFolderSelect.disabled = isVisitor;
+    if (dom.editTaskCategorySelect) dom.editTaskCategorySelect.disabled = isVisitor;
+    if (dom.editTaskPrioritySelect) dom.editTaskPrioritySelect.disabled = isVisitor;
+    if (dom.editTaskDueDateInput) dom.editTaskDueDateInput.disabled = isVisitor;
+    if (dom.editTaskCompletedCheckbox) dom.editTaskCompletedCheckbox.disabled = isVisitor;
+    if (dom.editTaskAttachmentDropzone) dom.editTaskAttachmentDropzone.style.display = isVisitor ? 'none' : 'flex';
+    const saveBtn = document.getElementById('saveTaskEditBtn');
+    if (saveBtn) saveBtn.style.display = isVisitor ? 'none' : 'inline-flex';
+    if (dom.deleteTaskFromEditBtn) dom.deleteTaskFromEditBtn.style.display = isVisitor ? 'none' : 'inline-flex';
+
+    renderEditTaskAttachments();
     dom.taskEditModal.classList.add('open');
-    dom.editTaskTitleInput.focus();
+    if (!isVisitor) dom.editTaskTitleInput.focus();
   }
 
   function closeTaskEditModal() {
@@ -4138,6 +5125,12 @@
     const taskId = dom.editTaskId.value;
     const task = state.tasks.find(t => t.id === taskId);
     if (!task) return;
+
+    const curFolder = task.folderId ? state.folders.find(f => f && f.id === task.folderId) : null;
+    if (curFolder && isUserVisitorForFolder(curFolder)) {
+      showToast('👁️ Visitors have view-only access.', 'warning');
+      return;
+    }
 
     const wasCompleted = !!task.completed;
     task.title = dom.editTaskTitleInput.value.trim();
@@ -4171,6 +5164,18 @@
         task.completedBy = null;
         task.memberCompleted = false;
       }
+    }
+
+    task.attachments = editingTaskAttachments.slice();
+    if (window.TaskerAttachments && removedEditAttachmentIds.length) {
+      window.TaskerAttachments.deleteMany(removedEditAttachmentIds);
+      removedEditAttachmentIds = [];
+    }
+    if (task.attachments.length && window.TaskerAttachments && window.CloudSync && typeof window.CloudSync.saveAttachmentBlob === 'function') {
+      task.attachments.forEach(async (att) => {
+        const blobUrl = await window.TaskerAttachments.getBlob(att.id);
+        if (blobUrl) window.CloudSync.saveAttachmentBlob(att.id, blobUrl, task.folderId || null);
+      });
     }
 
     updateHistoryTaskMetadata(task);
@@ -4382,7 +5387,8 @@
       folder.hostEmail = (curUser && curUser.email) || 'host@taskerup.io';
     }
     const safeHostEmail = folder.hostEmail || 'host@taskerup.io';
-    const hostName = (safeHostEmail.includes('@') ? safeHostEmail.split('@')[0] : safeHostEmail) || 'Host';
+    const localStoredHostName = !folder.isJoined ? (localStorage.getItem('tasker_user_name') || '').trim() : '';
+    const hostName = localStoredHostName || (safeHostEmail.includes('@') ? safeHostEmail.split('@')[0] : safeHostEmail) || 'Host';
 
     if (!Array.isArray(folder.members)) {
       folder.members = [];
@@ -4417,6 +5423,7 @@
     if (willBeCollab) {
       folder.color = COLLAB_PROJECT_COLOR;
       ensureFolderCollaboration(folder);
+      ensureCollabListeners();
       SoundFX.collabOn();
       showToast(`👥 Collaboration enabled for "${folder.name}"!`, 'success');
     } else {
@@ -4483,8 +5490,10 @@
     // Automatically mark folder as collaborative & apply special color
     folder.isCollaborative = true;
     folder.color = COLLAB_PROJECT_COLOR;
+    state.inviteModalFolderId = folder.id;
     state.activeCollabFolderId = folder.id;
     ensureFolderCollaboration(folder);
+    ensureCollabListeners();
     saveState(false, true);
     renderAll();
 
@@ -4504,6 +5513,7 @@
 
   function closeInviteModal() {
     SoundFX.modalClose();
+    state.inviteModalFolderId = null;
     if (dom.inviteMemberModal) {
       dom.inviteMemberModal.classList.remove('open');
     }
@@ -4546,6 +5556,29 @@
     // Host vs Member permission for whitelist form
     if (dom.whitelistEmailForm) {
       dom.whitelistEmailForm.style.display = isHostViewing ? 'flex' : 'none';
+    }
+
+    // Update Project AI Teammate card
+    if (dom.inviteAiTeammateCard) {
+      const curProvider = folder.aiProvider || (window.TaskerAI ? window.TaskerAI.getConfig().provider : 'gemini');
+      if (dom.modalProjectAiProviderSelect) {
+        dom.modalProjectAiProviderSelect.value = curProvider;
+        dom.modalProjectAiProviderSelect.disabled = !isHostViewing;
+      }
+      if (dom.modalToggleProjectAiBtn) {
+        dom.modalToggleProjectAiBtn.textContent = folder.aiEnabled ? 'Remove AI' : 'Add AI';
+        dom.modalToggleProjectAiBtn.className = folder.aiEnabled ? 'danger-btn mcp-sm-btn' : 'primary-btn mcp-sm-btn';
+        dom.modalToggleProjectAiBtn.style.display = isHostViewing ? 'inline-flex' : 'none';
+        dom.modalToggleProjectAiBtn.onclick = () => {
+          const chosen = dom.modalProjectAiProviderSelect ? dom.modalProjectAiProviderSelect.value : curProvider;
+          toggleFolderAI(folder, chosen);
+        };
+      }
+      if (dom.inviteAiStatusDesc) {
+        dom.inviteAiStatusDesc.textContent = folder.aiEnabled
+          ? `${getActiveAiLabel(folder)} is active in this project — it executes tasks and replies in chat.`
+          : 'Add an AI teammate to automatically do tasks and chat with everyone in this project.';
+      }
     }
 
     // Populate Whitelisted Access & Members List
@@ -4839,19 +5872,23 @@
   // ==========================================
 
   function toggleProjectChat(forceOpen = null, folder = null) {
-    if (!folder) folder = getActiveFolder();
-    if (!folder || !isFolderCollaborative(folder)) {
+    const viewCollab = folder || getCurrentViewCollabFolder();
+    const isPersonal = (!viewCollab || !isFolderCollaborative(viewCollab)) && isAiInteractiveEnabled();
+
+    if (!isPersonal && (!viewCollab || !isFolderCollaborative(viewCollab))) {
       if (dom.projectChatWidget) {
         dom.projectChatWidget.style.display = 'none';
         dom.projectChatWidget.classList.remove('is-visible');
       }
       if (dom.chatWindow) dom.chatWindow.style.display = 'none';
       state.isChatOpen = false;
+      document.body.classList.remove('has-chat-pill', 'has-chat-open');
       return;
     }
-    ensureFolderCollaboration(folder);
 
-    state.activeCollabFolderId = folder.id;
+    const targetId = isPersonal ? '__personal_ai__' : viewCollab.id;
+    if (!isPersonal) ensureFolderCollaboration(viewCollab);
+    state.activeCollabFolderId = targetId;
 
     if (forceOpen !== null) {
       state.isChatOpen = !!forceOpen;
@@ -4868,58 +5905,102 @@
       if (dom.chatWindow) dom.chatWindow.style.display = 'flex';
       if (dom.chatFloatingBtn) dom.chatFloatingBtn.style.display = 'none';
       if (dom.chatUnreadDot) dom.chatUnreadDot.style.display = 'none';
-      renderProjectChat(folder);
-      renderTypingIndicator(folder.id);
+      if (!isPersonal) {
+        markChatRead(viewCollab.id);
+        renderProjectChat(viewCollab, true);
+        renderTypingIndicator(viewCollab.id);
+      } else {
+        renderProjectChat('__personal_ai__', true);
+        renderTypingIndicator('__personal_ai__');
+      }
       setTimeout(() => {
         if (dom.chatMessageInput) dom.chatMessageInput.focus();
       }, 50);
     } else {
       if (dom.chatWindow) dom.chatWindow.style.display = 'none';
       if (dom.chatFloatingBtn) dom.chatFloatingBtn.style.display = 'inline-flex';
-      broadcastCurrentTyping(false);
+      broadcastCurrentTyping(false, targetId);
     }
+
+    document.body.classList.toggle('has-chat-pill', !state.isChatOpen);
+    document.body.classList.toggle('has-chat-open', state.isChatOpen);
+    renderTopHeader();
   }
 
-  function renderProjectChat(folder) {
-    if (!folder) folder = getActiveFolder();
-    if (!folder) return;
-    ensureFolderCollaboration(folder);
+  function renderProjectChat(folder, forceScroll = false) {
+    const isPersonal = folder === '__personal_ai__' || (!folder && state.activeCollabFolderId === '__personal_ai__');
+    if (!isPersonal) {
+      if (!folder) folder = getCurrentViewCollabFolder() || getActiveFolder();
+      if (!folder) return;
+      ensureFolderCollaboration(folder);
+    }
+
+    const user = getCurrentUserIdentity(isPersonal ? null : folder);
+    const isVisitor = !isPersonal && isUserVisitorForFolder(folder);
+    const messagesList = isPersonal ? (state.personalAiChat || []) : (folder.chat || []);
 
     if (dom.chatProjectTitle) {
-      dom.chatProjectTitle.textContent = `${folder.name} Chat`;
+      dom.chatProjectTitle.textContent = isPersonal
+        ? `🤖 ${getActiveAiLabel(null)}`
+        : `${folder.name} Chat`;
     }
     if (dom.chatMembersOnline) {
-      dom.chatMembersOnline.textContent = `${folder.members.length} members collaborating`;
+      if (isPersonal) {
+        dom.chatMembersOnline.textContent = 'Personal AI Assistant';
+      } else {
+        const aiSuffix = folder.aiEnabled ? ` + ${getActiveAiLabel(folder)}` : '';
+        dom.chatMembersOnline.textContent = `${folder.members.length} members${aiSuffix}`;
+      }
     }
-
-    const user = getCurrentUserIdentity(folder);
+    if (dom.newChatBtn) {
+      dom.newChatBtn.style.display = isVisitor ? 'none' : 'inline-flex';
+    }
     if (dom.chatUserIdentity) {
-      dom.chatUserIdentity.textContent = `👤 ${user.name} (${user.role.toUpperCase()})`;
+      dom.chatUserIdentity.textContent = isPersonal
+        ? `👤 ${user.name}`
+        : `👤 ${user.name} (${user.role.toUpperCase()})`;
+    }
+    if (dom.chatAiModeBtn) {
+      if (!isPersonal && folder.aiEnabled) {
+        dom.chatAiModeBtn.style.display = 'inline-flex';
+        dom.chatAiModeBtn.textContent = folder.aiChatMode === 'mention'
+          ? '🤖 AI: @ai Mention'
+          : '🤖 AI: All Messages';
+      } else {
+        dom.chatAiModeBtn.style.display = 'none';
+      }
     }
 
-    // Render Messages
+    // Render Messages (only auto-scroll if forceScroll or already near bottom — Bug #7)
     if (dom.chatMessages) {
+      const wasNearBottom = dom.chatMessages.scrollHeight - dom.chatMessages.scrollTop - dom.chatMessages.clientHeight < 120;
       dom.chatMessages.innerHTML = '';
 
-      if (folder.chat.length === 0) {
-        dom.chatMessages.innerHTML = `<div class="chat-bubble system"><span class="chat-system-text">No messages yet. Say hello to project members!</span></div>`;
+      if (messagesList.length === 0) {
+        const emptyText = isPersonal
+          ? `Ask ${getActiveAiLabel(null)} anything or say "Add a task to..."`
+          : 'No messages yet. Say hello to project members!';
+        dom.chatMessages.innerHTML = `<div class="chat-bubble system"><span class="chat-system-text">${escapeHtml(emptyText)}</span></div>`;
       } else {
-        folder.chat.forEach(msg => {
+        messagesList.forEach(msg => {
           const bubble = document.createElement('div');
 
           if (msg.isSystem) {
             bubble.className = 'chat-bubble system';
             bubble.innerHTML = `<span class="chat-system-text">${escapeHtml(msg.text)}</span>`;
           } else {
-            const isMine = user.email.toLowerCase() === (msg.senderEmail || '').toLowerCase();
-            bubble.className = `chat-bubble ${isMine ? 'mine' : 'theirs'}`;
+            const isAiMsg = !!(msg.isAi || msg.role === 'ai');
+            const isMine = !isAiMsg && user.email.toLowerCase() === (msg.senderEmail || '').toLowerCase();
+            bubble.className = `chat-bubble ${isMine ? 'mine' : (isAiMsg ? 'theirs ai-message' : 'theirs')}`;
 
+            const roleNorm = isAiMsg ? 'ai' : ((msg.role === 'visitor' || msg.role === 'viewer') ? 'visitor' : (msg.role === 'host' ? 'host' : 'member'));
+            const roleLabel = roleNorm === 'ai' ? 'AI' : (roleNorm === 'host' ? 'Host' : (roleNorm === 'visitor' ? 'Visitor' : 'Member'));
             const timeStr = msg.createdAt ? formatChatTime(msg.createdAt) : '';
 
             bubble.innerHTML = `
               <div class="chat-bubble-meta">
-                <span class="chat-sender-name">${escapeHtml(msg.senderName || (msg.senderEmail ? msg.senderEmail.split('@')[0] : 'User'))}</span>
-                <span class="chat-role-tag ${msg.role}">${msg.role === 'host' ? 'Host' : 'Member'}</span>
+                <span class="chat-sender-name">${isAiMsg ? '🤖 ' : ''}${escapeHtml(msg.senderName || (msg.senderEmail ? msg.senderEmail.split('@')[0] : 'User'))}</span>
+                <span class="chat-role-tag ${roleNorm}">${roleLabel}</span>
                 <span class="chat-time">${timeStr}</span>
               </div>
               <div class="chat-bubble-content">${escapeHtml(msg.text)}</div>
@@ -4930,13 +6011,14 @@
         });
       }
 
-      // Auto scroll to bottom smoothly & reliably
-      dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
-      requestAnimationFrame(() => {
-        if (dom.chatMessages) {
-          dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
-        }
-      });
+      if (forceScroll || wasNearBottom) {
+        dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
+        requestAnimationFrame(() => {
+          if (dom.chatMessages) {
+            dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
+          }
+        });
+      }
     }
   }
 
@@ -4956,10 +6038,14 @@
   let typingThrottleTimer = null;
   let typingIdleTimer = null;
 
-  function broadcastCurrentTyping(isTyping) {
-    const folder = getActiveFolder();
+  function broadcastCurrentTyping(isTyping, folderIdOverride = null) {
+    const targetId = folderIdOverride || (isTyping ? state.activeCollabFolderId : (lastTypingFolderId || state.activeCollabFolderId));
+    if (!targetId || targetId === '__personal_ai__') return;
+    const folder = state.folders.find(f => f && f.id === targetId);
     if (!folder || !isFolderCollaborative(folder)) return;
     const user = getCurrentUserIdentity(folder);
+    if (isTyping) lastTypingFolderId = folder.id;
+    else if (lastTypingFolderId === folder.id) lastTypingFolderId = null;
     if (window.CloudSync && typeof window.CloudSync.setTypingStatus === 'function') {
       window.CloudSync.setTypingStatus(folder.id, user, isTyping);
     }
@@ -5015,8 +6101,22 @@
   }
 
   function startNewProjectChat(folder) {
-    if (!folder) folder = getActiveFolder();
+    if (state.activeCollabFolderId === '__personal_ai__') {
+      if (state.personalAiChat.length && !window.confirm('Start a new AI chat session? Previous messages will be cleared.')) return;
+      state.personalAiChat = [];
+      savePersonalAiChat();
+      SoundFX.newChat();
+      renderProjectChat('__personal_ai__', true);
+      showToast('✨ Started a new AI chat session', 'info');
+      return;
+    }
+
+    if (!folder) folder = getCurrentViewCollabFolder() || getActiveFolder();
     if (!folder) return;
+    if (isUserVisitorForFolder(folder)) {
+      showToast('👁️ Visitors cannot reset project chat.', 'warning');
+      return;
+    }
     ensureFolderCollaboration(folder);
 
     const hasMessages = Array.isArray(folder.chat) && folder.chat.length > 0;
@@ -5025,18 +6125,22 @@
       if (!confirmed) return;
     }
 
+    const resetAt = Date.now();
     const user = getCurrentUserIdentity(folder);
     const systemMsg = {
-      id: 'msg-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
+      id: 'msg-reset-' + resetAt + '-' + Math.random().toString(36).substr(2, 5),
       isSystem: true,
+      isChatReset: true,
       text: `✨ ${user.name} started a new chat session`,
-      createdAt: Date.now()
+      createdAt: resetAt
     };
+    folder.chatResetAt = resetAt;
     folder.chat = [systemMsg];
+    markChatRead(folder.id);
 
-    saveState(true);
+    saveState(false, true);
     SoundFX.newChat();
-    renderProjectChat(folder);
+    renderProjectChat(folder, true);
     renderTopHeader();
 
     if (dom.chatMessageInput) {
@@ -5046,15 +6150,40 @@
 
     showToast('✨ Started a new chat session', 'info');
 
-    // Real-time Firestore reset
     if (window.CloudSync && typeof window.CloudSync.resetProjectChat === 'function') {
-      window.CloudSync.resetProjectChat(folder.id, systemMsg);
+      window.CloudSync.resetProjectChat(folder.id, systemMsg, resetAt);
     }
   }
 
   function sendChatMessage(folder, text) {
-    if (!folder) folder = getActiveFolder();
-    if (!folder || !text || !text.trim()) return;
+    const cleanText = (text || '').trim();
+    if (!cleanText) return;
+
+    const isPersonal = state.activeCollabFolderId === '__personal_ai__';
+    if (isPersonal) {
+      const user = getCurrentUserIdentity(null);
+      const userMsg = {
+        id: 'msg-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
+        senderEmail: user.email,
+        senderName: user.name,
+        role: 'host',
+        text: cleanText,
+        createdAt: Date.now()
+      };
+      state.personalAiChat.push(userMsg);
+      savePersonalAiChat();
+      SoundFX.chatSend();
+      renderProjectChat('__personal_ai__', true);
+      if (dom.chatMessageInput) {
+        dom.chatMessageInput.value = '';
+        dom.chatMessageInput.focus();
+      }
+      handleAiChatInteraction('__personal_ai__', userMsg);
+      return;
+    }
+
+    if (!folder) folder = getCurrentViewCollabFolder() || getActiveFolder();
+    if (!folder) return;
     ensureFolderCollaboration(folder);
 
     const user = getCurrentUserIdentity(folder);
@@ -5063,16 +6192,17 @@
       senderEmail: user.email,
       senderName: user.name,
       role: user.role,
-      text: text.trim(),
+      text: cleanText,
       createdAt: Date.now()
     };
 
     if (!Array.isArray(folder.chat)) folder.chat = [];
     folder.chat.push(newMsg);
-    saveState(true);
+    markChatRead(folder.id);
+    saveState(false);
     SoundFX.chatSend();
 
-    renderProjectChat(folder);
+    renderProjectChat(folder, true);
     renderTopHeader();
 
     if (dom.chatMessageInput) {
@@ -5080,17 +6210,24 @@
       dom.chatMessageInput.focus();
     }
 
-    // Immediately clear typing state on message send
     clearTimeout(typingIdleTimer);
     if (typingThrottleTimer) {
       clearTimeout(typingThrottleTimer);
       typingThrottleTimer = null;
     }
-    broadcastCurrentTyping(false);
+    broadcastCurrentTyping(false, folder.id);
 
-    // Sync to cloud Firestore atomically via FieldValue.arrayUnion to prevent race condition overwrites
     if (window.CloudSync && typeof window.CloudSync.sendProjectChatMessage === 'function') {
-      window.CloudSync.sendProjectChatMessage(folder.id, newMsg);
+      window.CloudSync.sendProjectChatMessage(folder.id, newMsg, () => {
+        const fTasks = state.tasks.filter(t => t && t.folderId === folder.id);
+        const fCats = state.categories.filter(c => c && c.folderId === folder.id);
+        return window.CloudSync.syncCollaborativeProject(folder, fTasks, fCats);
+      });
+    }
+
+    // Let AI teammate respond if enabled in this project
+    if (folder.aiEnabled && isAiInteractiveEnabled()) {
+      handleAiChatInteraction(folder, newMsg);
     }
   }
 
@@ -5260,7 +6397,7 @@
             notes: t.notes || '',
             folderId: folder.id,
             categoryId: t.categoryId || t.catId || null,
-            priority: t.priority || 'normal',
+            priority: t.priority === 'normal' ? 'medium' : (t.priority || 'medium'),
             dueDate: t.dueDate || null,
             completed: !!t.completed,
             completedAt: t.completedAt || null,
@@ -5746,66 +6883,100 @@
       folder.name = cloudData.folder.name;
     }
 
-    // Merge incoming chat messages non-destructively by unique message ID
+    // Sync project AI teammate metadata
+    if (cloudData.folder.aiEnabled !== undefined) folder.aiEnabled = !!cloudData.folder.aiEnabled;
+    if (cloudData.folder.aiProvider) folder.aiProvider = cloudData.folder.aiProvider;
+    if (cloudData.folder.aiName) folder.aiName = cloudData.folder.aiName;
+    if (cloudData.folder.aiChatMode) folder.aiChatMode = cloudData.folder.aiChatMode;
+
+    // Track remote reset timestamp and deleted task/category tombstones
+    const remoteResetAt = Math.max(Number(cloudData.chatResetAt) || 0, Number(cloudData.folder && cloudData.folder.chatResetAt) || 0);
+    if (remoteResetAt > (folder.chatResetAt || 0)) {
+      folder.chatResetAt = remoteResetAt;
+    }
+
+    const remoteDeletedTasks = new Set([
+      ...(Array.isArray(folder.deletedTaskIds) ? folder.deletedTaskIds : []),
+      ...(Array.isArray(cloudData.deletedTaskIds) ? cloudData.deletedTaskIds : []),
+      ...(Array.isArray(cloudData.folder && cloudData.folder.deletedTaskIds) ? cloudData.folder.deletedTaskIds : [])
+    ]);
+    folder.deletedTaskIds = Array.from(remoteDeletedTasks).slice(-200);
+
+    const remoteDeletedCats = new Set([
+      ...(Array.isArray(folder.deletedCategoryIds) ? folder.deletedCategoryIds : []),
+      ...(Array.isArray(cloudData.deletedCategoryIds) ? cloudData.deletedCategoryIds : []),
+      ...(Array.isArray(cloudData.folder && cloudData.folder.deletedCategoryIds) ? cloudData.folder.deletedCategoryIds : [])
+    ]);
+    folder.deletedCategoryIds = Array.from(remoteDeletedCats).slice(-100);
+
+    // Merge incoming chat messages respecting reset timestamps (Bug #4)
     if (cloudData.folder && Array.isArray(cloudData.folder.chat)) {
-      const remoteChat = cloudData.folder.chat;
-      const localChat = Array.isArray(folder.chat) ? folder.chat : [];
-
-      const isRemoteReset = remoteChat.length === 1 &&
-                            remoteChat[0].isSystem &&
-                            (!localChat.length || (remoteChat[0].createdAt || 0) > (localChat[0].createdAt || 0));
-
-      if (isRemoteReset) {
-        folder.chat = remoteChat;
-      } else {
-        const chatMap = new Map();
-        localChat.forEach(m => {
-          if (m && (m.id || m.text)) {
-            chatMap.set(m.id || (`${m.senderEmail || 'u'}-${m.createdAt || 0}`), m);
-          }
-        });
-        remoteChat.forEach(m => {
-          if (m && (m.id || m.text)) {
-            chatMap.set(m.id || (`${m.senderEmail || 'u'}-${m.createdAt || 0}`), m);
-          }
-        });
-        folder.chat = Array.from(chatMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-      }
+      const prevIds = new Set((Array.isArray(folder.chat) ? folder.chat : []).map(m => m && m.id).filter(Boolean));
+      folder.chat = mergeChatMessages(folder.chat, cloudData.folder.chat, folder.chatResetAt || 0);
+      var newArrivedMsgs = folder.chat.filter(m => m && m.id && !prevIds.has(m.id));
+    } else {
+      var newArrivedMsgs = [];
     }
 
     // Update real-time typing indicators
     if (cloudData.typing && typeof cloudData.typing === 'object') {
       state.typingMap = state.typingMap || {};
-      state.typingMap[folderId] = cloudData.typing;
+      state.typingMap[folderId] = Object.assign(
+        state.typingMap[folderId] && state.typingMap[folderId].__ai__ ? { __ai__: state.typingMap[folderId].__ai__ } : {},
+        cloudData.typing
+      );
       renderTypingIndicator(folderId);
     } else if (state.typingMap && state.typingMap[folderId]) {
-      state.typingMap[folderId] = {};
+      const aiTyping = state.typingMap[folderId].__ai__;
+      state.typingMap[folderId] = aiTyping ? { __ai__: aiTyping } : {};
       renderTypingIndicator(folderId);
     }
 
+    // Remove deleted tasks & sync ALL task fields (Bug #9)
+    if (remoteDeletedTasks.size) {
+      state.tasks = state.tasks.filter(t => !(t && t.folderId === folderId && remoteDeletedTasks.has(t.id)));
+    }
     if (Array.isArray(cloudData.tasks)) {
       cloudData.tasks.forEach(remoteTask => {
+        if (!remoteTask || !remoteTask.id || remoteDeletedTasks.has(remoteTask.id)) return;
+        const normPrio = remoteTask.priority === 'normal' ? 'medium' : (remoteTask.priority || 'medium');
         const localTask = state.tasks.find(t => t.id === remoteTask.id);
         if (localTask) {
           const wasCompleted = !!localTask.completed;
           localTask.title = remoteTask.title;
+          localTask.notes = remoteTask.notes || '';
+          localTask.priority = normPrio;
+          localTask.dueDate = remoteTask.dueDate || '';
+          localTask.categoryId = remoteTask.categoryId || null;
+          localTask.starred = !!remoteTask.starred;
           localTask.completed = !!remoteTask.completed;
-          localTask.completedAt = remoteTask.completedAt;
-          localTask.completedBy = remoteTask.completedBy;
+          localTask.completedAt = remoteTask.completedAt || null;
+          localTask.completedBy = remoteTask.completedBy || null;
           localTask.createdBy = remoteTask.createdBy || localTask.createdBy;
           localTask.memberCompleted = !!remoteTask.memberCompleted;
+          if (Array.isArray(remoteTask.attachments)) localTask.attachments = remoteTask.attachments;
+          if (remoteTask.aiStatus) localTask.aiStatus = remoteTask.aiStatus;
+          if (remoteTask.aiProvider) localTask.aiProvider = remoteTask.aiProvider;
+          if (remoteTask.aiSummary) localTask.aiSummary = remoteTask.aiSummary;
+          if (remoteTask.aiOutput !== undefined) localTask.aiOutput = remoteTask.aiOutput;
+          if (Array.isArray(remoteTask.aiSteps)) localTask.aiSteps = remoteTask.aiSteps;
           if (wasCompleted && !localTask.completed) {
             removeCompletionHistoryForTask(localTask.id);
           }
         } else {
-          state.tasks.push(remoteTask);
+          state.tasks.push(Object.assign({}, remoteTask, { priority: normPrio }));
         }
       });
       syncHistoryFromTasks();
     }
 
+    // Remove deleted categories & sync new/moved ones (Bug #9)
+    if (remoteDeletedCats.size) {
+      state.categories = state.categories.filter(c => !(c && c.folderId === folderId && remoteDeletedCats.has(c.id)));
+    }
     if (Array.isArray(cloudData.categories)) {
       cloudData.categories.forEach(remoteCat => {
+        if (!remoteCat || !remoteCat.id || remoteDeletedCats.has(remoteCat.id)) return;
         const localCat = state.categories.find(c => c.id === remoteCat.id);
         if (!localCat) {
           state.categories.push(remoteCat);
@@ -5831,25 +7002,24 @@
     }
 
     saveState(true);
-    renderAll();
 
-    // LIVE CHAT UPDATE & REAL-TIME AUDIO NOTIFICATION!
-    const incomingChat = Array.isArray(folder.chat) ? folder.chat : [];
-    const hasNewMessages = incomingChat.length > prevChatCount;
+    // LIVE CHAT UPDATE & REAL-TIME AUDIO NOTIFICATION (Bug #7)
     const userIdentity = getCurrentUserIdentity(folder);
-    const lastMsg = incomingChat[incomingChat.length - 1];
-    const isMine = lastMsg && userIdentity && (lastMsg.senderEmail || '').toLowerCase() === (userIdentity.email || '').toLowerCase();
+    const hasNewOtherMsg = newArrivedMsgs.some(m =>
+      m && !m.isSystem &&
+      (m.senderEmail || '').toLowerCase() !== (userIdentity.email || '').toLowerCase()
+    );
 
-    if (state.isChatOpen && (!state.activeCollabFolderId || state.activeCollabFolderId === folderId)) {
-      renderProjectChat(folder);
+    if (state.isChatOpen && state.activeCollabFolderId === folderId) {
+      markChatRead(folderId);
+      renderProjectChat(folder, false);
       renderTypingIndicator(folderId);
-      if (hasNewMessages && !isMine && !lastMsg?.isSystem) {
-        SoundFX.chatReceive();
-      }
-    } else if (hasNewMessages && !isMine && !lastMsg?.isSystem) {
-      if (dom.chatUnreadDot) dom.chatUnreadDot.style.display = 'block';
+      if (hasNewOtherMsg) SoundFX.chatReceive();
+    } else if (hasNewOtherMsg) {
       SoundFX.chatReceive();
     }
+
+    renderAll();
   }
 
   // ==========================================
@@ -5875,6 +7045,7 @@
       dom.settingsSoundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
     }
     updateSettingsHistoryStatus();
+    syncAiSettingsUI();
     if (dom.settingsModal) {
       dom.settingsModal.classList.add('open');
     }
@@ -5901,7 +7072,9 @@
       if (f && Array.isArray(f.members)) {
         let changed = false;
         f.members.forEach(m => {
-          if ((userEmail && m.email && m.email.toLowerCase() === userEmail.toLowerCase()) || m.role === 'host') {
+          const isMyEmail = userEmail && m.email && m.email.toLowerCase() === userEmail.toLowerCase();
+          const isLocalOwnedHost = !f.isJoined && m.role === 'host';
+          if (isMyEmail || isLocalOwnedHost) {
             m.name = newName;
             changed = true;
           }
@@ -5944,14 +7117,17 @@
     showToast(t('toast_lang_changed'), 'info');
   }
 
-  // BACKUP, IMPORT, EXPORT
-  function exportData() {
+  // BACKUP, IMPORT, EXPORT (including hydrated attachment blobs; API keys are NEVER exported)
+  async function exportData() {
+    const hydratedTasks = window.TaskerAttachments
+      ? await window.TaskerAttachments.hydrateTasksForExport(state.tasks)
+      : state.tasks;
     const payload = {
-      version: 2,
+      version: 3,
       exportDate: new Date().toISOString(),
       folders: state.folders,
       categories: state.categories,
-      tasks: state.tasks,
+      tasks: hydratedTasks,
       history: state.history,
       historyClearedAt: state.historyClearedAt || 0
     };
@@ -5968,13 +7144,15 @@
   function importData(file) {
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = async (e) => {
       try {
         const parsed = JSON.parse(e.target.result);
         if (parsed.folders && parsed.categories && parsed.tasks) {
           state.folders = parsed.folders;
           state.categories = parsed.categories;
-          state.tasks = parsed.tasks;
+          state.tasks = window.TaskerAttachments
+            ? await window.TaskerAttachments.ingestImportedTasks(parsed.tasks)
+            : parsed.tasks;
           if (typeof parsed.historyClearedAt === 'number') {
             state.historyClearedAt = parsed.historyClearedAt;
           }
@@ -6061,6 +7239,16 @@
     }
     if (dom.sidebarCloseBtn) {
       dom.sidebarCloseBtn.addEventListener('click', closeMobileSidebar);
+    }
+    if (dom.mobileStatsBtn) {
+      dom.mobileStatsBtn.addEventListener('click', () => {
+        const total = state.tasks.length;
+        const done = state.tasks.filter(t => t.completed).length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+        showToast(`⚡ Progress: ${done}/${total} tasks done (${pct}%)`, 'info');
+        const pill = document.getElementById('productivityScorePill');
+        if (pill && pill.scrollIntoView) pill.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     }
 
     // System views buttons
@@ -6370,7 +7558,7 @@
     if (whitelistForm) {
       whitelistForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const folder = getActiveFolder();
+        const folder = (state.inviteModalFolderId && state.folders.find(f => f && f.id === state.inviteModalFolderId)) || getActiveFolder();
         const emailInput = dom.whitelistEmailInput || dom.inviteEmailInput;
         const roleSelect = dom.whitelistRoleSelect || dom.inviteRoleSelect;
         const email = emailInput ? emailInput.value : '';
@@ -6443,21 +7631,12 @@
       });
 
       dom.chatMessageInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
           e.preventDefault();
           const text = dom.chatMessageInput.value;
           if (text && text.trim()) {
-            sendChatMessage(getActiveFolder(), text);
+            sendChatMessage(getCurrentViewCollabFolder(), text);
           }
-        }
-      });
-    }
-    if (dom.chatSendBtn) {
-      dom.chatSendBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const text = dom.chatMessageInput ? dom.chatMessageInput.value : '';
-        if (text && text.trim()) {
-          sendChatMessage(getActiveFolder(), text);
         }
       });
     }
@@ -6487,6 +7666,232 @@
     });
 
     setupVoiceInput();
+
+    // Quick Add Attachments (button, file input, drag-and-drop, clipboard paste)
+    if (dom.entryAttachBtn && dom.entryAttachmentInput) {
+      dom.entryAttachBtn.addEventListener('click', () => dom.entryAttachmentInput.click());
+      dom.entryAttachmentInput.addEventListener('change', (e) => {
+        handleIncomingFiles(e.target.files, 'entry');
+        e.target.value = '';
+      });
+    }
+    if (dom.quickEntryCard) {
+      dom.quickEntryCard.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dom.quickEntryCard.classList.add('is-dragover');
+      });
+      dom.quickEntryCard.addEventListener('dragleave', (e) => {
+        if (!dom.quickEntryCard.contains(e.relatedTarget)) {
+          dom.quickEntryCard.classList.remove('is-dragover');
+        }
+      });
+      dom.quickEntryCard.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dom.quickEntryCard.classList.remove('is-dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleIncomingFiles(e.dataTransfer.files, 'entry');
+        }
+      });
+    }
+    if (dom.taskMessageInput) {
+      dom.taskMessageInput.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.files;
+        if (items && items.length) {
+          handleIncomingFiles(items, 'entry');
+        }
+      });
+    }
+
+    // Edit Task Modal Attachments (dropzone, click, drag-and-drop, paste)
+    if (dom.editTaskAttachmentDropzone && dom.editTaskAttachmentInput) {
+      dom.editTaskAttachmentDropzone.addEventListener('click', () => dom.editTaskAttachmentInput.click());
+      dom.editTaskAttachmentDropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          dom.editTaskAttachmentInput.click();
+        }
+      });
+      dom.editTaskAttachmentInput.addEventListener('change', (e) => {
+        handleIncomingFiles(e.target.files, 'edit');
+        e.target.value = '';
+      });
+      dom.editTaskAttachmentDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dom.editTaskAttachmentDropzone.classList.add('is-dragover');
+      });
+      dom.editTaskAttachmentDropzone.addEventListener('dragleave', () => {
+        dom.editTaskAttachmentDropzone.classList.remove('is-dragover');
+      });
+      dom.editTaskAttachmentDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dom.editTaskAttachmentDropzone.classList.remove('is-dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleIncomingFiles(e.dataTransfer.files, 'edit');
+        }
+      });
+    }
+    if (dom.taskEditModal) {
+      dom.taskEditModal.addEventListener('paste', (e) => {
+        if (!dom.taskEditModal.classList.contains('open')) return;
+        const files = e.clipboardData && e.clipboardData.files;
+        if (files && files.length) handleIncomingFiles(files, 'edit');
+      });
+    }
+
+    // Header AI Toggle Pill & Chat AI Mode Chip
+    if (dom.toggleProjectAiBtn) {
+      dom.toggleProjectAiBtn.addEventListener('click', () => {
+        const activeFolder = getActiveFolder();
+        if (activeFolder) toggleFolderAI(activeFolder);
+      });
+    }
+    if (dom.chatAiModeBtn) {
+      dom.chatAiModeBtn.addEventListener('click', () => {
+        const folder = getCurrentViewCollabFolder();
+        if (!folder || !folder.aiEnabled) return;
+        folder.aiChatMode = folder.aiChatMode === 'mention' ? 'all' : 'mention';
+        saveState(false, true);
+        renderProjectChat(folder);
+      });
+    }
+
+    // Settings AI Integrations & MCP Key Controls
+    if (dom.settingsAiInteractToggle && window.TaskerAI) {
+      dom.settingsAiInteractToggle.addEventListener('change', (e) => {
+        window.TaskerAI.saveConfig({ interactiveEnabled: !!e.target.checked });
+        showToast(e.target.checked ? '🤖 AI Interaction enabled!' : 'AI Interaction disabled.', 'info');
+        renderAll();
+      });
+    }
+    if (dom.settingsAiAutoCompleteToggle && window.TaskerAI) {
+      dom.settingsAiAutoCompleteToggle.addEventListener('change', (e) => {
+        window.TaskerAI.saveConfig({ autoCompleteTasks: !!e.target.checked });
+      });
+    }
+    if (dom.settingsAiProviderSelect && window.TaskerAI) {
+      dom.settingsAiProviderSelect.addEventListener('change', (e) => {
+        window.TaskerAI.saveConfig({ provider: e.target.value });
+        syncAiSettingsUI();
+        renderAll();
+      });
+    }
+    document.querySelectorAll('[data-toggle-secret]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = document.getElementById(btn.dataset.toggleSecret);
+        if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    const showAiTestResult = (ok, text) => {
+      if (!dom.settingsAiTestResult) return;
+      dom.settingsAiTestResult.style.display = 'block';
+      dom.settingsAiTestResult.className = `ai-test-result ${ok ? 'ok' : 'err'}`;
+      dom.settingsAiTestResult.textContent = text;
+    };
+
+    if (dom.settingsGeminiKeyInput && window.TaskerAI) {
+      dom.settingsGeminiKeyInput.addEventListener('input', (e) => window.TaskerAI.saveSecrets({ geminiKey: e.target.value.trim() }));
+    }
+    if (dom.settingsGeminiModelInput && window.TaskerAI) {
+      dom.settingsGeminiModelInput.addEventListener('change', (e) => window.TaskerAI.saveConfig({ geminiModel: e.target.value }));
+    }
+    if (dom.testGeminiKeyBtn && window.TaskerAI) {
+      dom.testGeminiKeyBtn.addEventListener('click', async () => {
+        window.TaskerAI.saveSecrets({ geminiKey: (dom.settingsGeminiKeyInput.value || '').trim() });
+        window.TaskerAI.saveConfig({ provider: 'gemini', geminiModel: dom.settingsGeminiModelInput.value });
+        showAiTestResult(true, 'Testing Gemini connection...');
+        const res = await window.TaskerAI.testConnection('gemini');
+        showAiTestResult(res.ok, res.ok ? `✅ Connected to ${res.model}!` : `❌ ${res.error}`);
+        syncAiSettingsUI();
+      });
+    }
+
+    if (dom.settingsClaudeKeyInput && window.TaskerAI) {
+      dom.settingsClaudeKeyInput.addEventListener('input', (e) => window.TaskerAI.saveSecrets({ claudeKey: e.target.value.trim() }));
+    }
+    if (dom.settingsClaudeModelInput && window.TaskerAI) {
+      dom.settingsClaudeModelInput.addEventListener('change', (e) => window.TaskerAI.saveConfig({ claudeModel: e.target.value }));
+    }
+    if (dom.testClaudeKeyBtn && window.TaskerAI) {
+      dom.testClaudeKeyBtn.addEventListener('click', async () => {
+        window.TaskerAI.saveSecrets({ claudeKey: (dom.settingsClaudeKeyInput.value || '').trim() });
+        window.TaskerAI.saveConfig({ provider: 'claude', claudeModel: dom.settingsClaudeModelInput.value });
+        showAiTestResult(true, 'Testing Claude connection...');
+        const res = await window.TaskerAI.testConnection('claude');
+        showAiTestResult(res.ok, res.ok ? `✅ Connected to ${res.model}!` : `❌ ${res.error}`);
+        syncAiSettingsUI();
+      });
+    }
+
+    if (dom.settingsAntigravityUrlInput && window.TaskerAI) {
+      dom.settingsAntigravityUrlInput.addEventListener('input', (e) => window.TaskerAI.saveConfig({ antigravityUrl: e.target.value.trim() }));
+    }
+    if (dom.settingsAntigravityTokenInput && window.TaskerAI) {
+      dom.settingsAntigravityTokenInput.addEventListener('input', (e) => window.TaskerAI.saveSecrets({ antigravityToken: e.target.value.trim() }));
+    }
+    if (dom.testAntigravityBtn && window.TaskerAI) {
+      dom.testAntigravityBtn.addEventListener('click', async () => {
+        window.TaskerAI.saveConfig({ provider: 'antigravity', antigravityUrl: (dom.settingsAntigravityUrlInput.value || '').trim() });
+        window.TaskerAI.saveSecrets({ antigravityToken: (dom.settingsAntigravityTokenInput.value || '').trim() });
+        showAiTestResult(true, 'Testing Antigravity local bridge...');
+        const res = await window.TaskerAI.testConnection('antigravity');
+        showAiTestResult(res.ok, res.ok ? `✅ Bridge online (${res.model})` : `❌ ${res.error}`);
+      });
+    }
+
+    if (dom.generateMcpKeyBtn && window.TaskerAI) {
+      dom.generateMcpKeyBtn.addEventListener('click', async () => {
+        const res = await window.TaskerAI.generateMcpKey();
+        syncAiSettingsUI();
+        if (window.CloudSync) {
+          if (typeof window.CloudSync.startMcpBridge === 'function') window.CloudSync.startMcpBridge(res.keyHash);
+          if (typeof window.CloudSync.syncMcpWorkspace === 'function') {
+            window.CloudSync.syncMcpWorkspace(res.keyHash, {
+              tasks: state.tasks,
+              folders: state.folders,
+              categories: state.categories,
+              history: state.history,
+              historyClearedAt: state.historyClearedAt || 0
+            });
+          }
+        }
+        showToast('🔑 MCP API Key generated!', 'success');
+      });
+    }
+    if (dom.revokeMcpKeyBtn && window.TaskerAI) {
+      dom.revokeMcpKeyBtn.addEventListener('click', async () => {
+        if (!window.confirm('Revoke your Tasker Up! MCP API Key? Connected agents will lose access.')) return;
+        const oldHash = window.TaskerAI.revokeMcpKey();
+        if (oldHash && window.CloudSync && typeof window.CloudSync.revokeMcpBridge === 'function') {
+          await window.CloudSync.revokeMcpBridge(oldHash);
+        }
+        syncAiSettingsUI();
+        showToast('MCP API Key revoked.', 'info');
+      });
+    }
+    if (dom.copyMcpKeyBtn && dom.mcpApiKeyDisplay) {
+      dom.copyMcpKeyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dom.mcpApiKeyDisplay.value).then(() => showToast('Copied API key!', 'success'));
+        }
+      });
+    }
+    if (dom.mcpClientTabs) {
+      dom.mcpClientTabs.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderMcpSnippet(btn.dataset.mcpClient));
+      });
+    }
+    if (dom.copyMcpConfigBtn && dom.mcpConfigPreview) {
+      dom.copyMcpConfigBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dom.mcpConfigPreview.textContent).then(() => showToast('Copied MCP config JSON!', 'success'));
+        }
+      });
+    }
+
+    window.addEventListener('tasker:cloud-ready', () => {
+      ensureCollabListeners();
+    });
 
     // Cloud Sync event bridges
     window.addEventListener('tasker:get-workspace', (e) => {
@@ -6550,7 +7955,7 @@
             }
             mergedFolders[idx].isJoined = cf.isJoined;
             if (cf.members && cf.members.length) mergedFolders[idx].members = cf.members;
-            if (cf.chat && cf.chat.length) mergedFolders[idx].chat = cf.chat;
+            mergedFolders[idx].chat = mergeChatMessages(mergedFolders[idx].chat, cf.chat, Math.max(mergedFolders[idx].chatResetAt || 0, cf.chatResetAt || 0));
           }
         });
 
@@ -6605,6 +8010,7 @@
         mergeHistoryEntries(history);
       }
       syncHistoryFromTasks();
+      ensureCollabListeners();
       saveState(true);
       renderAll();
     });
@@ -6685,15 +8091,7 @@
     renderAll();
 
     // Attach real-time cloud listeners for all collaborative projects
-    if (window.CloudSync && typeof window.CloudSync.listenToCollaborativeProject === 'function') {
-      state.folders.forEach(f => {
-        if (isFolderCollaborative(f)) {
-          window.CloudSync.listenToCollaborativeProject(f.id, (cloudData) => {
-            handleSharedProjectIncomingSync(f.id, cloudData);
-          });
-        }
-      });
-    }
+    ensureCollabListeners();
 
     // Periodic sweep for expired typing indicators (every 1 second)
     setInterval(() => {
@@ -6720,6 +8118,8 @@
     checkUrlJoinInvitation,
     generateProjectInviteLink,
     serializeProjectPackage,
+    toggleFolderAI,
+    runAiOnTask,
     renderAll
   };
 
