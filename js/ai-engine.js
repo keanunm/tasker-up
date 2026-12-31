@@ -191,6 +191,78 @@
     return '// claude_desktop_config.json or .mcp.json (Claude)\n' + JSON.stringify(obj, null, 2);
   }
 
+  function getMcpSetupPrompt(clientName, apiKeyOverride = null) {
+    const sec = getSecrets();
+    const key = apiKeyOverride || sec.mcpApiKey || 'YOUR_TASKER_UP_API_KEY';
+    const projectId = (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.projectId) || 'tasker-up';
+
+    if (clientName === 'antigravity') {
+      return [
+        'Please hook up my Tasker Up! MCP server for Antigravity automatically:',
+        '1. Find my local "tasker-up" repo (or clone https://github.com/keanunm/tasker-up.git if I do not have it yet) and confirm Node.js 18+ and the absolute path to mcp/tasker-up-mcp.mjs.',
+        '2. Safely merge this entry into ~/.gemini/config/mcp_config.json (and ~/.gemini/antigravity-ide/mcp_config.json if it exists), keeping any existing mcpServers intact:',
+        '   {',
+        '     "mcpServers": {',
+        '       "tasker-up": {',
+        '         "command": "node",',
+        '         "args": ["<ABSOLUTE_PATH_TO>/mcp/tasker-up-mcp.mjs"],',
+        '         "env": {',
+        `           "TASKER_UP_API_KEY": "${key}",`,
+        `           "TASKER_UP_PROJECT_ID": "${projectId}"`,
+        '         }',
+        '       }',
+        '     }',
+        '   }',
+        '3. Verify the stdio MCP handshake (initialize + tools/list should show all 12 tools) and call list_tasks to confirm Firestore access (if 403, guide me to publish match /mcp_workspaces/{keyHash} { allow read, write: if keyHash.size() == 64; } in Firebase Rules).',
+        '4. Start node "<ABSOLUTE_PATH_TO>/tools/watch_mcp_chat.mjs" watch --timeout 86400 in the background so you can reply live to my Tasker Up! Chat messages and complete tasks automatically.'
+      ].join('\n');
+    }
+
+    if (clientName === 'gemini') {
+      return [
+        'Please configure the Tasker Up! MCP server for Gemini CLI automatically:',
+        '1. Find my local "tasker-up" repo (or clone https://github.com/keanunm/tasker-up.git if missing) and verify Node.js 18+ plus the absolute path to mcp/tasker-up-mcp.mjs.',
+        '2. Safely merge this "tasker-up" server into ~/.gemini/settings.json under "mcpServers" without overwriting existing settings or servers:',
+        '   {',
+        '     "mcpServers": {',
+        '       "tasker-up": {',
+        '         "command": "node",',
+        '         "args": ["<ABSOLUTE_PATH_TO>/mcp/tasker-up-mcp.mjs"],',
+        '         "env": {',
+        `           "TASKER_UP_API_KEY": "${key}",`,
+        `           "TASKER_UP_PROJECT_ID": "${projectId}"`,
+        '         }',
+        '       }',
+        '     }',
+        '   }',
+        '3. Verify mcp/tasker-up-mcp.mjs responds over stdio to initialize and tools/list (all 12 tools) and remind me to run /mcp or restart Gemini CLI to load tasker-up.',
+        `4. Test list_tasks (if Firestore returns 403, tell me to allow match /mcp_workspaces/{keyHash} { allow read, write: if keyHash.size() == 64; } in Firebase Console project ${projectId}).`
+      ].join('\n');
+    }
+
+    return [
+      'Please connect the Tasker Up! MCP server for Claude (Claude Code / Claude Desktop) automatically:',
+      '1. Find my local "tasker-up" repo (or clone https://github.com/keanunm/tasker-up.git if missing) and verify Node.js 18+ plus the absolute path to mcp/tasker-up-mcp.mjs.',
+      '2. Register "tasker-up" with my existing servers intact:',
+      '   - In Claude Code: add via claude mcp add-json or .mcp.json at the project root.',
+      '   - In Claude Desktop: merge into %APPDATA%/Claude/claude_desktop_config.json (Windows) or ~/Library/Application Support/Claude/claude_desktop_config.json (macOS):',
+      '   {',
+      '     "mcpServers": {',
+      '       "tasker-up": {',
+      '         "command": "node",',
+      '         "args": ["<ABSOLUTE_PATH_TO>/mcp/tasker-up-mcp.mjs"],',
+      '         "env": {',
+      `           "TASKER_UP_API_KEY": "${key}",`,
+      `           "TASKER_UP_PROJECT_ID": "${projectId}"`,
+      '         }',
+      '       }',
+      '     }',
+      '   }',
+      '3. Verify mcp/tasker-up-mcp.mjs responds to initialize and tools/list (all 12 tools) and test list_tasks.',
+      `4. If Firestore returns 403, remind me to publish match /mcp_workspaces/{keyHash} { allow read, write: if keyHash.size() == 64; } in Firebase project ${projectId}, then restart Claude Desktop / Claude Code.`
+    ].join('\n');
+  }
+
   // ==========================================
   // JSON / ACTION BLOCK EXTRACTION HELPERS
   // ==========================================
@@ -657,6 +729,7 @@
     generateMcpKey,
     revokeMcpKey,
     getMcpConfigSnippet,
+    getMcpSetupPrompt,
     callLLM,
     testConnection,
     executeTask,

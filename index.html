@@ -16,7 +16,7 @@
   <link rel="alternate icon" href="favicon.svg">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=4.5">
+  <link rel="stylesheet" href="css/style.css?v=4.6">
 </head>
 <body class="theme-dark">
   <!-- Subtle ambient background glow -->
@@ -926,8 +926,15 @@
                   <button type="button" class="view-btn" data-mcp-client="gemini">Gemini CLI</button>
                   <button type="button" class="view-btn" data-mcp-client="claude">Claude</button>
                 </div>
+                <div class="mcp-prompt-card">
+                  <div class="mcp-prompt-header">
+                    <span class="mcp-prompt-label">✨ One-Paste AI Auto-Setup Prompt <em>(paste straight into your AI!)</em></span>
+                    <button type="button" class="primary-btn mcp-sm-btn" id="copyMcpPromptBtn">✨ Copy AI Setup Prompt</button>
+                  </div>
+                  <pre class="mcp-config-box mcp-prompt-box" id="mcpPromptPreview"></pre>
+                </div>
                 <pre class="mcp-config-box" id="mcpConfigPreview"></pre>
-                <button type="button" class="secondary-btn mcp-copy-cfg-btn" id="copyMcpConfigBtn">Copy MCP Config</button>
+                <button type="button" class="secondary-btn mcp-copy-cfg-btn" id="copyMcpConfigBtn">Copy Raw JSON Config</button>
               </div>
             </details>
           </div>
@@ -1383,8 +1390,15 @@
           <div class="ai-guide-step-card">
             <span class="ai-guide-step-num">3</span>
             <div class="ai-guide-step-content">
-              <h4>Copy the MCP Config Snippet</h4>
-              <p>Select the tab for <strong>Antigravity</strong>, <strong>Gemini CLI</strong>, or <strong>Claude</strong> and click <strong>Copy MCP Config</strong>.</p>
+              <h4>Copy the AI Auto-Setup Prompt (or Raw JSON)</h4>
+              <p>Select your AI below, click <strong>✨ Copy AI Setup Prompt</strong>, and paste it straight into Antigravity, Gemini CLI, or Claude so it hooks itself up automatically!</p>
+              <div class="view-mode-toggle mcp-client-tabs" id="guideMcpPromptTabs" style="margin-top: 8px;">
+                <button type="button" class="view-btn active" data-guide-mcp-client="antigravity">🚀 Antigravity</button>
+                <button type="button" class="view-btn" data-guide-mcp-client="gemini">✨ Gemini CLI</button>
+                <button type="button" class="view-btn" data-guide-mcp-client="claude">🧠 Claude</button>
+              </div>
+              <pre class="ai-guide-code mcp-prompt-box" id="guideMcpPromptPreview"></pre>
+              <button type="button" class="primary-btn mcp-sm-btn" id="guideCopyMcpPromptBtn" style="margin-top: 8px;">✨ Copy AI Setup Prompt</button>
             </div>
           </div>
 
@@ -1466,9 +1480,9 @@ python tools/antigravity_bridge.py</pre>
 
   <!-- APPLICATION SCRIPTS -->
   <script src="js/firebase-config.js?v=2.3"></script>
-  <script src="js/attachments.js?v=4.5"></script>
-  <script src="js/ai-engine.js?v=4.5"></script>
-  <script src="js/cloud-sync.js?v=4.5"></script>
-  <script src="js/app.js?v=4.5"></script>
+  <script src="js/attachments.js?v=4.6"></script>
+  <script src="js/ai-engine.js?v=4.6"></script>
+  <script src="js/cloud-sync.js?v=4.6"></script>
+  <script src="js/app.js?v=4.6"></script>
 </body>
 </html>

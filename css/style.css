@@ -5157,6 +5157,38 @@ input:checked + .collab-slider {
   overflow-x: auto;
   max-height: 180px;
 }
+.mcp-prompt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(99, 102, 241, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+.mcp-prompt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mcp-prompt-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #a5f3fc;
+}
+.mcp-prompt-label em {
+  font-weight: 500;
+  color: var(--text-dim);
+}
+.mcp-prompt-box {
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 190px;
+  overflow-y: auto;
+  border-color: rgba(34, 211, 238, 0.35);
+}
 .mcp-copy-cfg-btn {
   align-self: flex-start;
   padding: 6px 12px;

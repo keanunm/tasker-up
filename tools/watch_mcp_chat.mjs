@@ -287,12 +287,13 @@ async function runWatch(creds, flags) {
           pendingProject,
           pendingTasks
         }, null, 2));
-        process.exit(0);
+        return;
       }
     } catch (err) {
       if (String(err && err.message).includes('403')) {
         console.error(err.message);
-        process.exit(1);
+        process.exitCode = 1;
+        return;
       }
       // Transient network hiccup — keep polling
     }
@@ -300,7 +301,7 @@ async function runWatch(creds, flags) {
   }
 
   console.log(JSON.stringify({ event: 'timeout' }));
-  process.exit(0);
+  return;
 }
 
 async function main() {
@@ -314,11 +315,15 @@ async function main() {
   }
 
   if (cmd === 'reply') {
-    if (!flags.text) {
-      console.error('Missing --text "..."');
-      process.exit(1);
+    const replyText = flags['text-file']
+      ? fs.readFileSync(String(flags['text-file']), 'utf8').trim()
+      : (flags.text ? String(flags.text) : '');
+    if (!replyText) {
+      console.error('Missing --text "..." or --text-file <path>');
+      process.exitCode = 1;
+      return;
     }
-    const args = { reply: String(flags.text) };
+    const args = { reply: replyText };
     if (flags['folder-id']) args.folderId = String(flags['folder-id']);
     if (flags['folder-name']) args.folderName = String(flags['folder-name']);
     if (flags['reply-to']) args.replyToId = String(flags['reply-to']);
@@ -329,14 +334,18 @@ async function main() {
   }
 
   if (cmd === 'deliver') {
-    if (!flags['task-id'] || !flags.deliverable) {
-      console.error('Missing --task-id and/or --deliverable');
-      process.exit(1);
+    const deliverableText = flags['deliverable-file']
+      ? fs.readFileSync(String(flags['deliverable-file']), 'utf8').trim()
+      : (flags.deliverable ? String(flags.deliverable) : '');
+    if (!flags['task-id'] || !deliverableText) {
+      console.error('Missing --task-id and/or --deliverable / --deliverable-file');
+      process.exitCode = 1;
+      return;
     }
     const args = {
       taskId: String(flags['task-id']),
       summary: flags.summary ? String(flags.summary) : 'Antigravity Deliverable',
-      deliverable: String(flags.deliverable),
+      deliverable: deliverableText,
       autoComplete: !flags['no-autocomplete']
     };
     if (flags.steps) {

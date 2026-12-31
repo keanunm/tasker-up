@@ -1290,6 +1290,7 @@
   let removedEditAttachmentIds = [];
   let lastTypingFolderId = null;
   let activeMcpClient = 'antigravity';
+  let activeGuideMcpClient = 'antigravity';
 
   // ==========================================
   // 3. AUDIO SYNTHESIZER (WEB AUDIO API)
@@ -1945,6 +1946,11 @@
     mcpClientTabs: document.getElementById('mcpClientTabs'),
     mcpConfigPreview: document.getElementById('mcpConfigPreview'),
     copyMcpConfigBtn: document.getElementById('copyMcpConfigBtn'),
+    mcpPromptPreview: document.getElementById('mcpPromptPreview'),
+    copyMcpPromptBtn: document.getElementById('copyMcpPromptBtn'),
+    guideMcpPromptTabs: document.getElementById('guideMcpPromptTabs'),
+    guideMcpPromptPreview: document.getElementById('guideMcpPromptPreview'),
+    guideCopyMcpPromptBtn: document.getElementById('guideCopyMcpPromptBtn'),
     inviteAiTeammateCard: document.getElementById('inviteAiTeammateCard'),
     inviteAiStatusDesc: document.getElementById('inviteAiStatusDesc'),
     modalProjectAiProviderSelect: document.getElementById('modalProjectAiProviderSelect'),
@@ -3370,6 +3376,19 @@
     });
   }
 
+  function renderGuideMcpPrompt(clientName = null) {
+    if (!window.TaskerAI || !dom.guideMcpPromptPreview) return;
+    if (clientName) activeGuideMcpClient = clientName;
+    if (dom.guideMcpPromptTabs) {
+      dom.guideMcpPromptTabs.querySelectorAll('[data-guide-mcp-client]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.guideMcpClient === activeGuideMcpClient);
+      });
+    }
+    dom.guideMcpPromptPreview.textContent = typeof window.TaskerAI.getMcpSetupPrompt === 'function'
+      ? window.TaskerAI.getMcpSetupPrompt(activeGuideMcpClient)
+      : window.TaskerAI.getMcpConfigSnippet(activeGuideMcpClient);
+  }
+
   function renderMcpSnippet(clientName = null) {
     if (!window.TaskerAI || !dom.mcpConfigPreview) return;
     if (clientName) activeMcpClient = clientName;
@@ -3379,6 +3398,10 @@
       });
     }
     dom.mcpConfigPreview.textContent = window.TaskerAI.getMcpConfigSnippet(activeMcpClient);
+    if (dom.mcpPromptPreview && typeof window.TaskerAI.getMcpSetupPrompt === 'function') {
+      dom.mcpPromptPreview.textContent = window.TaskerAI.getMcpSetupPrompt(activeMcpClient);
+    }
+    renderGuideMcpPrompt();
   }
 
   function switchAiGuideTab(tabName = 'quick') {
@@ -3398,6 +3421,7 @@
   function openAiGuideModal(initialTab = 'quick') {
     if (!dom.aiGuideModal) return;
     switchAiGuideTab(initialTab);
+    renderGuideMcpPrompt(activeGuideMcpClient);
     dom.aiGuideModal.classList.add('open');
   }
 
@@ -8324,6 +8348,25 @@
       dom.copyMcpConfigBtn.addEventListener('click', () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(dom.mcpConfigPreview.textContent).then(() => showToast('Copied MCP config JSON!', 'success'));
+        }
+      });
+    }
+    if (dom.copyMcpPromptBtn && dom.mcpPromptPreview) {
+      dom.copyMcpPromptBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dom.mcpPromptPreview.textContent).then(() => showToast('✨ Copied AI setup prompt! Paste it into your AI.', 'success'));
+        }
+      });
+    }
+    if (dom.guideMcpPromptTabs) {
+      dom.guideMcpPromptTabs.querySelectorAll('[data-guide-mcp-client]').forEach(btn => {
+        btn.addEventListener('click', () => renderGuideMcpPrompt(btn.dataset.guideMcpClient));
+      });
+    }
+    if (dom.guideCopyMcpPromptBtn && dom.guideMcpPromptPreview) {
+      dom.guideCopyMcpPromptBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(dom.guideMcpPromptPreview.textContent).then(() => showToast('✨ Copied AI setup prompt! Paste it into your AI.', 'success'));
         }
       });
     }

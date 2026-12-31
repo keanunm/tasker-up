@@ -112,6 +112,87 @@ Lets external **Antigravity App/CLI**, **Gemini CLI**, or **Claude Desktop / Cla
    }
    ```
 
+#### ✨ One-Paste Auto-Setup Prompts (Antigravity, Gemini CLI & Claude)
+
+Prefer letting your AI hook itself up? Generate your key in **Settings → AI Assistant → Advanced**, replace `YOUR_TASKER_UP_API_KEY`, and paste the matching prompt straight into your AI *(also available with 1-click **Copy AI Setup Prompt** buttons inside Tasker Up!)*:
+
+<details>
+<summary><b>🚀 Antigravity (App / CLI / IDE Extension)</b></summary>
+
+```text
+Please hook up my Tasker Up! MCP server for Antigravity automatically:
+1. Find my local "tasker-up" repo (or clone https://github.com/keanunm/tasker-up.git if I do not have it yet) and confirm Node.js 18+ and the absolute path to mcp/tasker-up-mcp.mjs.
+2. Safely merge this entry into ~/.gemini/config/mcp_config.json (and ~/.gemini/antigravity-ide/mcp_config.json if it exists), keeping any existing mcpServers intact:
+   {
+     "mcpServers": {
+       "tasker-up": {
+         "command": "node",
+         "args": ["<ABSOLUTE_PATH_TO>/mcp/tasker-up-mcp.mjs"],
+         "env": {
+           "TASKER_UP_API_KEY": "YOUR_TASKER_UP_API_KEY",
+           "TASKER_UP_PROJECT_ID": "tasker-up"
+         }
+       }
+     }
+   }
+3. Verify the stdio MCP handshake (initialize + tools/list should show all 12 tools) and call list_tasks to confirm Firestore access (if 403, guide me to publish match /mcp_workspaces/{keyHash} { allow read, write: if keyHash.size() == 64; } in Firebase Rules).
+4. Start node "<ABSOLUTE_PATH_TO>/tools/watch_mcp_chat.mjs" watch --timeout 86400 in the background so you can reply live to my Tasker Up! Chat messages and complete tasks automatically.
+```
+
+</details>
+
+<details>
+<summary><b>✨ Gemini CLI</b></summary>
+
+```text
+Please configure the Tasker Up! MCP server for Gemini CLI automatically:
+1. Find my local "tasker-up" repo (or clone https://github.com/keanunm/tasker-up.git if missing) and verify Node.js 18+ plus the absolute path to mcp/tasker-up-mcp.mjs.
+2. Safely merge this "tasker-up" server into ~/.gemini/settings.json under "mcpServers" without overwriting existing settings or servers:
+   {
+     "mcpServers": {
+       "tasker-up": {
+         "command": "node",
+         "args": ["<ABSOLUTE_PATH_TO>/mcp/tasker-up-mcp.mjs"],
+         "env": {
+           "TASKER_UP_API_KEY": "YOUR_TASKER_UP_API_KEY",
+           "TASKER_UP_PROJECT_ID": "tasker-up"
+         }
+       }
+     }
+   }
+3. Verify mcp/tasker-up-mcp.mjs responds over stdio to initialize and tools/list (all 12 tools) and remind me to run /mcp or restart Gemini CLI to load tasker-up.
+4. Test list_tasks (if Firestore returns 403, tell me to allow match /mcp_workspaces/{keyHash} { allow read, write: if keyHash.size() == 64; } in Firebase Console project tasker-up).
+```
+
+</details>
+
+<details>
+<summary><b>🧠 Claude (Claude Code / Claude Desktop)</b></summary>
+
+```text
+Please connect the Tasker Up! MCP server for Claude (Claude Code / Claude Desktop) automatically:
+1. Find my local "tasker-up" repo (or clone https://github.com/keanunm/tasker-up.git if missing) and verify Node.js 18+ plus the absolute path to mcp/tasker-up-mcp.mjs.
+2. Register "tasker-up" with my existing servers intact:
+   - In Claude Code: add via claude mcp add-json or .mcp.json at the project root.
+   - In Claude Desktop: merge into %APPDATA%/Claude/claude_desktop_config.json (Windows) or ~/Library/Application Support/Claude/claude_desktop_config.json (macOS):
+   {
+     "mcpServers": {
+       "tasker-up": {
+         "command": "node",
+         "args": ["<ABSOLUTE_PATH_TO>/mcp/tasker-up-mcp.mjs"],
+         "env": {
+           "TASKER_UP_API_KEY": "YOUR_TASKER_UP_API_KEY",
+           "TASKER_UP_PROJECT_ID": "tasker-up"
+         }
+       }
+     }
+   }
+3. Verify mcp/tasker-up-mcp.mjs responds to initialize and tools/list (all 12 tools) and test list_tasks.
+4. If Firestore returns 403, remind me to publish match /mcp_workspaces/{keyHash} { allow read, write: if keyHash.size() == 64; } in Firebase project tasker-up, then restart Claude Desktop / Claude Code.
+```
+
+</details>
+
 ---
 
 ### Option 3 (Optional): Local Antigravity Python SDK Bridge
