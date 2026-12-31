@@ -2026,24 +2026,51 @@
   // ==========================================
   // 7. TOAST NOTIFICATIONS
   // ==========================================
-  function showToast(message, type = 'info') {
+  function showToast(message, type = 'info', options = null) {
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
-    
+
     let icon = 'ℹ️';
     if (type === 'success') icon = '✅';
     if (type === 'warning') icon = '⚠️';
     if (type === 'error') icon = '🛑';
 
-    toast.innerHTML = `<span>${icon}</span><span>${escapeHtml(message)}</span>`;
-    dom.toastContainer.appendChild(toast);
+    const iconEl = document.createElement('span');
+    iconEl.textContent = icon;
+    const msgEl = document.createElement('span');
+    msgEl.textContent = message;
+    toast.appendChild(iconEl);
+    toast.appendChild(msgEl);
 
-    setTimeout(() => {
+    let dismissed = false;
+    const dismissToast = () => {
+      if (dismissed) return;
+      dismissed = true;
       toast.style.transition = 'all 0.3s ease';
       toast.style.opacity = '0';
       toast.style.transform = 'translateX(50px)';
       setTimeout(() => toast.remove(), 300);
-    }, 3200);
+    };
+
+    if (options && options.actionLabel && typeof options.onAction === 'function') {
+      const actBtn = document.createElement('button');
+      actBtn.type = 'button';
+      actBtn.className = 'toast-undo-btn';
+      actBtn.textContent = options.actionLabel;
+      let fired = false;
+      actBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (fired) return;
+        fired = true;
+        options.onAction();
+        dismissToast();
+      });
+      toast.appendChild(actBtn);
+    }
+
+    dom.toastContainer.appendChild(toast);
+    const duration = (options && Number(options.duration)) || 3200;
+    setTimeout(dismissToast, duration);
   }
 
   // ==========================================
@@ -4321,6 +4348,78 @@
   /**
    * Create single Task DOM node
    */
+  const NOTE_CHECKLIST_RE = /^(\s*(?:[-*]\s*)?)\[([ xX])\](\s+)(.+)$/;
+
+  function linkifyEscapedText(rawStr) {
+    const escaped = escapeHtml(rawStr || '');
+    return escaped.replace(/(https?:\/\/[^\s<>&"']+)/gi, (url) => {
+      return `<a class="task-note-link" href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${url}</a>`;
+    });
+  }
+
+  function parseNoteSubtaskStats(notes) {
+    if (!notes || typeof notes !== 'string') return { total: 0, done: 0 };
+    let total = 0;
+    let done = 0;
+    notes.split(/\r?\n/).forEach(line => {
+      const m = line.match(NOTE_CHECKLIST_RE);
+      if (m) {
+        total++;
+        if (m[2].toLowerCase() === 'x') done++;
+      }
+    });
+    return { total, done };
+  }
+
+  function renderInteractiveTaskNotes(container, task, isVisitor) {
+    if (!container || !task || !task.notes) return;
+    const lines = String(task.notes).split(/\r?\n/);
+    let currentChecklistWrap = null;
+
+    lines.forEach((line, lineIdx) => {
+      const m = line.match(NOTE_CHECKLIST_RE);
+      if (m) {
+        if (!currentChecklistWrap) {
+          currentChecklistWrap = document.createElement('div');
+          currentChecklistWrap.className = 'task-note-checklist';
+          container.appendChild(currentChecklistWrap);
+        }
+        const isChecked = m[2].toLowerCase() === 'x';
+        const label = document.createElement('label');
+        label.className = `task-note-check-item${isChecked ? ' is-checked' : ''}`;
+        label.addEventListener('click', (e) => e.stopPropagation());
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = isChecked;
+        cb.disabled = !!isVisitor;
+        cb.addEventListener('change', () => {
+          const allLines = String(task.notes || '').split(/\r?\n/);
+          const lm = (allLines[lineIdx] || '').match(NOTE_CHECKLIST_RE);
+          if (lm) {
+            allLines[lineIdx] = `${lm[1]}[${cb.checked ? 'x' : ' '}]${lm[3]}${lm[4]}`;
+            task.notes = allLines.join('\n');
+            saveState(false, true);
+            SoundFX.chipSelect();
+            renderAll();
+          }
+        });
+
+        const textSpan = document.createElement('span');
+        textSpan.innerHTML = linkifyEscapedText(m[4]);
+        label.appendChild(cb);
+        label.appendChild(textSpan);
+        currentChecklistWrap.appendChild(label);
+      } else {
+        currentChecklistWrap = null;
+        if (line.trim().length === 0) return;
+        const p = document.createElement('div');
+        p.innerHTML = linkifyEscapedText(line);
+        container.appendChild(p);
+      }
+    });
+  }
+
   function createTaskElement(task) {
     const el = document.createElement('div');
     const isMemberDone = !!task.memberCompleted;
@@ -4380,6 +4479,11 @@
       ? `<span class="tag-badge due-badge" title="${atts.length} ${t('attach_count_label')}">📎 ${atts.length}</span>`
       : '';
 
+    const subtaskStats = parseNoteSubtaskStats(task.notes);
+    const subtaskBadgeHtml = subtaskStats.total > 0
+      ? `<span class="tag-badge due-badge subtask-progress-badge${subtaskStats.done === subtaskStats.total ? ' all-done' : ''}" title="Subtasks completed">☑️ ${subtaskStats.done}/${subtaskStats.total}</span>`
+      : '';
+
     const aiWorkingHtml = task.aiStatus === 'working'
       ? `<span class="tag-badge task-ai-working-badge">🤖 ${escapeHtml(t('ai_working'))}</span>`
       : '';
@@ -4397,7 +4501,7 @@
 
       <div class="task-body">
         <span class="task-title">${escapeHtml(task.title)}</span>
-        ${task.notes ? `<div class="task-notes">${escapeHtml(task.notes)}</div>` : ''}
+        ${task.notes ? '<div class="task-notes"></div>' : ''}
         ${atts.length > 0 ? '<div class="task-attachments-row"></div>' : ''}
         ${(task.aiOutput || (Array.isArray(task.aiSteps) && task.aiSteps.length)) ? `
           <div class="task-ai-card">
@@ -4420,6 +4524,7 @@
           ${categoryBadgeHtml}
           ${priorityBadgeHtml}
           ${dueBadgeHtml}
+          ${subtaskBadgeHtml}
           ${attCountBadgeHtml}
           ${aiWorkingHtml}
           ${completedBadgeHtml}
@@ -4441,6 +4546,12 @@
         </button>` : ''}
       </div>
     `;
+
+    // Render interactive subtask checklists & clickable links inside task notes
+    const notesContainer = el.querySelector('.task-notes');
+    if (notesContainer && task.notes) {
+      renderInteractiveTaskNotes(notesContainer, task, isVisitor);
+    }
 
     // Render attachment thumbnails & file chips
     const attRow = el.querySelector('.task-attachments-row');
@@ -4605,7 +4716,10 @@
     if (!rawMsg && !pendingAtts.length) return;
 
     const effectiveMsg = rawMsg || (pendingAtts[0].name || 'Attached file').replace(/\.[^.]+$/, '');
-    const parsed = parseConversationalMessage(effectiveMsg);
+    const msgLines = effectiveMsg.split(/\r?\n/);
+    const firstLineMsg = (msgLines[0] || '').trim() || effectiveMsg;
+    const extraNotes = msgLines.slice(1).join('\n').trim();
+    const parsed = parseConversationalMessage(firstLineMsg);
 
     if (!parsed.title) {
       showToast('Please type a task message', 'warning');
@@ -4693,7 +4807,7 @@
     const newTask = {
       id: 'task-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
       title: parsed.title,
-      notes: '',
+      notes: extraNotes,
       folderId: targetFolderId || null,
       categoryId: targetCategoryId || null,
       priority: targetPriority,
@@ -4809,6 +4923,43 @@
     renderAll();
   }
 
+  let lastDeletedTaskSnapshot = null;
+
+  function finalizePendingDeleteCleanup() {
+    if (!lastDeletedTaskSnapshot) return;
+    const prev = lastDeletedTaskSnapshot;
+    if (prev.cleanupTimer) clearTimeout(prev.cleanupTimer);
+    if (prev.attachmentIds && prev.attachmentIds.length && window.TaskerAttachments) {
+      window.TaskerAttachments.deleteMany(prev.attachmentIds);
+    }
+    lastDeletedTaskSnapshot = null;
+  }
+
+  function undoLastDeletedTask() {
+    if (!lastDeletedTaskSnapshot) return false;
+    const snap = lastDeletedTaskSnapshot;
+    if (snap.cleanupTimer) clearTimeout(snap.cleanupTimer);
+    lastDeletedTaskSnapshot = null;
+
+    if (snap.folderId) {
+      const folder = state.folders.find(f => f && f.id === snap.folderId);
+      if (folder && Array.isArray(folder.deletedTaskIds)) {
+        folder.deletedTaskIds = folder.deletedTaskIds.filter(id => id !== snap.task.id);
+      }
+    }
+
+    if (!state.tasks.some(t => t && t.id === snap.task.id)) {
+      const insertAt = Math.min(Math.max(0, snap.index), state.tasks.length);
+      state.tasks.splice(insertAt, 0, snap.task);
+    }
+
+    saveState(false, true);
+    SoundFX.add();
+    showToast('↩ Task restored!', 'success');
+    renderAll();
+    return true;
+  }
+
   function deleteTask(taskId) {
     const idx = state.tasks.findIndex(t => t.id === taskId);
     if (idx === -1) return;
@@ -4819,18 +4970,42 @@
       return;
     }
 
+    // Finalize any earlier pending attachment cleanup before replacing snapshot
+    finalizePendingDeleteCleanup();
+
+    const taskClone = JSON.parse(JSON.stringify(task));
+    const attachmentIds = (Array.isArray(task.attachments) ? task.attachments : [])
+      .map(a => a && a.id)
+      .filter(Boolean);
+
     if (folder && isFolderCollaborative(folder)) {
       if (!Array.isArray(folder.deletedTaskIds)) folder.deletedTaskIds = [];
       if (!folder.deletedTaskIds.includes(task.id)) folder.deletedTaskIds.push(task.id);
-    }
-    if (window.TaskerAttachments && Array.isArray(task.attachments) && task.attachments.length) {
-      window.TaskerAttachments.deleteMany(task.attachments.map(a => a && a.id).filter(Boolean));
     }
 
     state.tasks.splice(idx, 1);
     saveState(false, true);
     SoundFX.delete();
-    showToast('Task deleted', 'info');
+
+    const snap = {
+      task: taskClone,
+      index: idx,
+      folderId: task.folderId || null,
+      attachmentIds,
+      cleanupTimer: null
+    };
+    snap.cleanupTimer = setTimeout(() => {
+      if (lastDeletedTaskSnapshot === snap) {
+        finalizePendingDeleteCleanup();
+      }
+    }, 7000);
+    lastDeletedTaskSnapshot = snap;
+
+    showToast(t('toast_task_deleted'), 'info', {
+      actionLabel: '↩ Undo',
+      duration: 7000,
+      onAction: undoLastDeletedTask
+    });
     renderAll();
   }
 
@@ -7996,7 +8171,7 @@
       }
     });
 
-    // Escape key closes modals and dropdowns
+    // Escape key + zero-clutter power keyboard shortcuts (/, Ctrl+K, N, Ctrl+Z)
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (dom.aiGuideModal && dom.aiGuideModal.classList.contains('open')) {
@@ -8009,6 +8184,44 @@
         closeTaskEditModal();
         closeSettingsModal();
         closeInviteModal();
+        return;
+      }
+
+      const anyModalOpen = Boolean(document.querySelector('.modal-backdrop.open'));
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !anyModalOpen) {
+        e.preventDefault();
+        if (dom.taskSearchInput) {
+          dom.taskSearchInput.focus();
+          dom.taskSearchInput.select();
+        }
+        return;
+      }
+
+      if (isTyping || anyModalOpen || e.altKey) return;
+
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && lastDeletedTaskSnapshot) {
+        e.preventDefault();
+        undoLastDeletedTask();
+        return;
+      }
+
+      if (!e.ctrlKey && !e.metaKey && e.key === '/') {
+        e.preventDefault();
+        if (dom.taskSearchInput) {
+          dom.taskSearchInput.focus();
+          dom.taskSearchInput.select();
+        }
+        return;
+      }
+
+      if (!e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'n') {
+        if (dom.taskMessageInput && state.activeView && state.activeView.type !== 'history') {
+          e.preventDefault();
+          dom.taskMessageInput.focus();
+        }
       }
     });
 

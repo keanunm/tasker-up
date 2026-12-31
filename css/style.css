@@ -5189,6 +5189,69 @@ input:checked + .collab-slider {
   overflow-y: auto;
   border-color: rgba(34, 211, 238, 0.35);
 }
+
+/* ==========================================================================
+   ZERO-CLUTTER POWER FEATURES: UNDO TOAST, LIVE NOTE CHECKLISTS & LINKS
+   ========================================================================== */
+.toast-undo-btn {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(99, 102, 241, 0.25);
+  border: 1px solid rgba(129, 140, 248, 0.55);
+  color: #e0e7ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--trans-fast);
+}
+.toast-undo-btn:hover {
+  background: rgba(99, 102, 241, 0.45);
+  border-color: #a5b4fc;
+  color: #fff;
+}
+.task-note-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0;
+}
+.task-note-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.task-note-check-item input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: #06b6d4;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.task-note-check-item.is-checked span {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+.task-notes a.task-note-link {
+  color: #67e8f9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+.task-notes a.task-note-link:hover {
+  color: #a5f3fc;
+}
+.subtask-progress-badge.all-done {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
 .mcp-copy-cfg-btn {
   align-self: flex-start;
   padding: 6px 12px;
